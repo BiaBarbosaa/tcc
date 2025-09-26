@@ -57,10 +57,11 @@ const styles = StyleSheet.create({
     },
     titulo: {
         fontSize: 34,
-        fontWeight: "bold",
-        color: "#FFF9F9",
+        // fontWeight: "bold",
+       color: "#FFF9F9",
         textAlign: "center",
         marginBottom: 5,
+        fontFamily: 'DancingScript-VariableFont_wght',
     },
     texto: {
         fontSize: 17,

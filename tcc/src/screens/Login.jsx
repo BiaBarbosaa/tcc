@@ -48,7 +48,8 @@ function Login({ navigation }) {
                 {/* <Icon name="eye-with-line" size={30} style={styles.icone} /> */}
 
                 <View>
-                    <TouchableOpacity onPress={() => navigation.navigate(" ")}>
+                                                                        {/* mudar aq dps pra ir pra Home */}
+                    <TouchableOpacity onPress={() => navigation.navigate("AdicionarHabito")}>
                         <LinearGradient
                             colors={['#FF6B9E', '#9966CC']}
                             start={{ x: 0, y: 0 }}
@@ -101,7 +102,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 25,
         paddingHorizontal: 20,
-        paddingRight: 50, // Espaço para o ícone
+        paddingRight: 50, 
         fontSize: 16,
     },
     containerSenha: {
@@ -111,11 +112,10 @@ const styles = StyleSheet.create({
     },
     containerLinha: {
         width: "100%",
-        // height: "7%", // Remove esta linha
         flexDirection: "row",
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: 15, // Adiciona margem superior para espaçamento
+        marginTop: 15, 
     },
     titulo: {
         fontSize: 30,

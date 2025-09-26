@@ -76,11 +76,10 @@ const styles = StyleSheet.create({
     },
     containerLinha: {
         width: "100%",
-        // height: "7%", // Remove esta linha
         flexDirection: "row",
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: 15, // Adiciona margem superior para espaçamento
+        marginTop: 15, 
     },
     titulo: {
         fontSize: 30,
@@ -155,7 +154,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 25,
         paddingHorizontal: 20,
-        paddingRight: 50, // Espaço para o ícone
+        paddingRight: 50,
         fontSize: 16,
     },
     iconeContainer: {

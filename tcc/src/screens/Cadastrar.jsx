@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from "@react-native-vector-icons/ionicons";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+
 
 function Cadastrar({ navigation }) {
     const [nomeCompleto, setNomeCompleto] = useState("");
@@ -9,12 +11,14 @@ function Cadastrar({ navigation }) {
     const [senha, setSenha] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
 
-    //*pesquisar isso pra colocar a fonte
+    //*fonte
     const toggleMostrarSenha = () => {
         setMostrarSenha(!mostrarSenha);
     };
 
     return (
+       // <SafeAreaView>
+        <SafeAreaProvider>
         <LinearGradient
             colors={['#89CFF0', '#FF6B9E', '#9966CC']}
             start={{ x: 1, y: 0 }}
@@ -62,7 +66,7 @@ function Cadastrar({ navigation }) {
                 </View>
 
                 <View>
-                    <TouchableOpacity onPress={() => navigation.navigate(" ")}>
+                    <TouchableOpacity onPress={() => navigation.navigate("AdicionarHabito")}>
                         <LinearGradient
                             colors={['#FF6B9E', '#9966CC']}
                             start={{ x: 0, y: 0 }}
@@ -81,6 +85,8 @@ function Cadastrar({ navigation }) {
                 </View>
             </View>
         </LinearGradient>
+        </SafeAreaProvider>
+       // </SafeAreaView>
     );
 }
 
@@ -121,13 +127,11 @@ const styles = StyleSheet.create({
         marginBottom: 15,
         fontSize: 16,
     },
-    // Container para o input de senha
     containerSenha: {
         position: 'relative',
         width: "100%",
         marginBottom: 15,
     },
-    // Input de senha sem margin bottom
     inputSenha: {
         height: 50,
         width: "100%",
@@ -135,10 +139,9 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 25,
         paddingHorizontal: 20,
-        paddingRight: 50, // Espaço para o ícone
+        paddingRight: 50, 
         fontSize: 16,
     },
-    // Container do ícone
     iconeContainer: {
         position: 'absolute',
         right: 15,
