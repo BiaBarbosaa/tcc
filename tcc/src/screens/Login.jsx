@@ -48,8 +48,7 @@ function Login({ navigation }) {
                 {/* <Icon name="eye-with-line" size={30} style={styles.icone} /> */}
 
                 <View>
-                                                                        {/* mudar aq dps pra ir pra Home */}
-                    <TouchableOpacity onPress={() => navigation.navigate("AdicionarHabito")}>
+                    <TouchableOpacity onPress={() => navigation.navigate("MainTabs")}>
                         <LinearGradient
                             colors={['#FF6B9E', '#9966CC']}
                             start={{ x: 0, y: 0 }}

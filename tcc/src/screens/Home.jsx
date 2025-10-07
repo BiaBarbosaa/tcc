@@ -22,7 +22,7 @@ function Home({ navigation }) {
 
                 <View style={styles.containerLinha}>
                     <Text style={styles.texto}>Já tem uma conta?</Text>
-                    <TouchableOpacity onPress={() => navigation.navigate("Login")}>
+                    <TouchableOpacity onPress={() => navigation.navigate("AdicionarHabito")}>
                         <Text style={styles.textoLink}> Entrar</Text>
                     </TouchableOpacity>
                 </View>
