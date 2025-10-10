@@ -48,7 +48,7 @@ function Login({ navigation }) {
                 {/* <Icon name="eye-with-line" size={30} style={styles.icone} /> */}
 
                 <View>
-                    <TouchableOpacity onPress={() => navigation.navigate("MainTabs")}>
+                    <TouchableOpacity onPress={() => navigation.navigate("Home")}>
                         <LinearGradient
                             colors={['#FF6B9E', '#9966CC']}
                             start={{ x: 0, y: 0 }}

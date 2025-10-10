@@ -6,6 +6,7 @@ import Login from "./src/screens/Login";
 import RedefinirSenha from "./src/screens/RedefinirSenha";
 import Perfil from "./src/screens/Perfil";
 import Historico from "./src/screens/Historico";
+import Home from "./src/screens/Home";
 import Rotas from "./src/components/Rotas"; 
 
 const Stack = createNativeStackNavigator();
@@ -36,7 +37,7 @@ function App() {
         />
         {/* Substitua as telas individuais pelo Tab Navigator */}
         <Stack.Screen 
-          name="MainTabs" 
+          name="Home" 
           component={Rotas} 
           options={{ headerShown: false }} 
         />

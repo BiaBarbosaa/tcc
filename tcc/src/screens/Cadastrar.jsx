@@ -66,7 +66,7 @@ function Cadastrar({ navigation }) {
                 </View>
 
                 <View>
-                    <TouchableOpacity onPress={() => navigation.navigate("MainTabs")}>
+                    <TouchableOpacity onPress={() => navigation.navigate("Home")}>
                         <LinearGradient
                             colors={['#FF6B9E', '#9966CC']}
                             start={{ x: 0, y: 0 }}

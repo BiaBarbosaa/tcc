@@ -12,6 +12,7 @@ export default function Rotas() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
+        tabBarShowLabel: false, 
         tabBarIcon: ({ size, color }) => {
           let icone_nome;
           if (route.name === "Home") {
@@ -19,11 +20,11 @@ export default function Rotas() {
           } else if (route.name === "AdicionarHabito") {
             icone_nome = "add-circle";
           } else if (route.name === "Perfil") {
-            icone_nome = "person"; 
+            icone_nome = "person";
           } else if (route.name === "Historico") {
-            icone_nome = "time"; 
+            icone_nome = "time";
           }
-          
+
           return <Icon name={icone_nome} size={size} color={color} />;
         },
         tabBarActiveTintColor: "#000000",
@@ -33,25 +34,21 @@ export default function Rotas() {
         },
       })}
     >
-      <Tab.Screen 
-        name="Home" 
+      <Tab.Screen
+        name="Home"
         component={Home}
-        options={{ tabBarLabel: "Início" }}
       />
-      <Tab.Screen 
-         name="AdicionarHabito" 
+      <Tab.Screen
+        name="AdicionarHabito"
         component={AdicionarHabito}
-        options={{ tabBarLabel: "Adicionar" }}
       />
-      <Tab.Screen 
-        name="Perfil" 
-        component={Perfil} 
-        options={{ tabBarLabel: "Perfil" }}
+      <Tab.Screen
+        name="Perfil"
+        component={Perfil}
       />
-      <Tab.Screen 
-        name="Historico" 
-        component={Historico} 
-        options={{ tabBarLabel: "Histórico" }}
+      <Tab.Screen
+        name="Historico"
+        component={Historico}
       />
     </Tab.Navigator>
   );
