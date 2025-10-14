@@ -1,8 +1,7 @@
 import React, { useState, useRef, useMemo } from "react";
-import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity,} from 'react-native';
+import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity, } from 'react-native';
 import moment from 'moment';
 import Swiper from 'react-native-swiper';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 const { width } = Dimensions.get('window');
 
@@ -12,9 +11,7 @@ function Home({ navigation }) {
     const [week, setWeek] = useState(0);
     const [value, setValue] = useState(new Date());
 
-    /**
-     * Create an array of weekdays for previous, current, and next weeks.
-     */
+
     const weeks = useMemo(() => {
         const start = moment().add(week, 'weeks').startOf('week');
 
@@ -30,9 +27,6 @@ function Home({ navigation }) {
         });
     }, [week]);
 
-    /**
-     * Create an array of days for yesterday, today, and tomorrow.
-     */
     const days = useMemo(() => {
         return [
             moment(value).subtract(1, 'day').toDate(),
@@ -49,23 +43,23 @@ function Home({ navigation }) {
 
     // Função para formatar a data do header
     const getHeaderDate = () => {
+        // linha de baixo da data
+        const subDate = value.toLocaleDateString('pt-BR', {
+            day: 'numeric',
+            month: 'long'
+        });
+
         if (isToday(value)) {
             return {
                 main: 'Hoje',
-                sub: value.toLocaleDateString('pt-BR', {
-                    day: 'numeric',
-                    month: 'long'
-                })
+                sub: subDate
             };
         }
-        
         return {
             main: value.toLocaleDateString('pt-BR', {
-                weekday: 'short',
-                day: 'numeric',
-                month: 'long'
+                weekday: 'long', 
             }),
-            sub: null
+            sub: subDate 
         };
     };
 
@@ -93,7 +87,6 @@ function Home({ navigation }) {
         setTimeout(() => {
             const nextValue = moment(value).add(ind - 1, 'days');
 
-            // Adjust week picker if needed
             if (moment(value).week() !== nextValue.week()) {
                 setWeek(
                     moment(value).isBefore(nextValue) ? week + 1 : week - 1,
@@ -111,19 +104,13 @@ function Home({ navigation }) {
         setValue(date);
     };
 
-    const handleButtonPress = () => {
-        console.log('Botão pressionado');
-        // Adicione aqui a navegação ou ação desejada
-        // navigation.navigate('DetalhesHistorico');
-    };
-
     const headerDate = getHeaderDate();
 
     return (
         <SafeAreaView style={styles.safeArea}>
             <View style={styles.container}>
                 <View style={styles.header}>
-                    <Text style={[styles.dateHeader, isToday(value) && styles.todayHeader]}>
+                    <Text style={[styles.dateHeader, styles.todayHeader]}>
                         {headerDate.main}
                     </Text>
                     {headerDate.sub && (
@@ -132,7 +119,6 @@ function Home({ navigation }) {
                         </Text>
                     )}
                 </View>
-
                 <View style={styles.picker}>
                     <Swiper
                         index={1}
@@ -176,7 +162,6 @@ function Home({ navigation }) {
                         ))}
                     </Swiper>
                 </View>
-
                 <Swiper
                     index={1}
                     ref={contentSwiper}
@@ -197,19 +182,6 @@ function Home({ navigation }) {
                         );
                     })}
                 </Swiper>
-
-                <View style={styles.footer}>
-                    <TouchableOpacity onPress={handleButtonPress}>
-                        <View style={styles.btn}>
-                            <MaterialCommunityIcons
-                                color="#fff"
-                                name="history"
-                                size={22}
-                                style={styles.btnIcon} />
-                            <Text style={styles.btnText}>Ver Detalhes</Text>
-                        </View>
-                    </TouchableOpacity>
-                </View>
             </View>
         </SafeAreaView>
     );

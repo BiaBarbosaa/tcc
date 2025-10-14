@@ -18,16 +18,16 @@ export default function Rotas() {
           if (route.name === "Home") {
             icone_nome = "home";
           } else if (route.name === "AdicionarHabito") {
-            icone_nome = "add-circle";
+            icone_nome = "add-circle-outline";
           } else if (route.name === "Perfil") {
-            icone_nome = "person";
+            icone_nome = "user-circle";
           } else if (route.name === "Historico") {
-            icone_nome = "time";
+            icone_nome = "film-outline";
           }
 
           return <Icon name={icone_nome} size={size} color={color} />;
         },
-        tabBarActiveTintColor: "#000000",
+        tabBarActiveTintColor: "#e00505",
         tabBarInactiveTintColor: "#000000",
         tabBarStyle: {
           backgroundColor: "#ffffff",
