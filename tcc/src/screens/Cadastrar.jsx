@@ -10,48 +10,8 @@ function Cadastrar({ navigation }) {
     const [senha, setSenha] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
 
-    // Definindo as mensagens de erro
-    const MESSAGE = {
-        email: "Por favor, insira um email válido",
-        senha: "A senha deve ter pelo menos 8 caracteres",
-        nomeCompleto: "Por favor, insira seu nome completo"
-    };
-
-    // Função para mostrar mensagens
-    const showMessage = (message) => {
-        Alert.alert("Erro", message);
-    };
-
     const toggleMostrarSenha = () => {
         setMostrarSenha(!mostrarSenha);
-    };
-
-    const signIn = () => {
-        const strongRegex = new RegExp("^[a-zA-Z0-9]+@[a-zA-Z0-9]+\.[a-zA-Z0-9.]+$");
-        
-        // Validação do nome completo
-        if (nomeCompleto.trim().length < 2) {
-            showMessage(MESSAGE.nomeCompleto);
-            return false;
-        }
-        
-        // Validação do email
-        if (!strongRegex.test(email)) {
-            showMessage(MESSAGE.email);
-            return false;
-        } 
-        
-        // Validação da senha
-        if (senha.length < 8) {
-            showMessage(MESSAGE.senha);
-            return false;
-        }
-
-        // Se chegou até aqui, todos os dados são válidos
-        Alert.alert("Sucesso", "Conta criada com sucesso!", [
-            { text: "OK", onPress: () => navigation.navigate("Home") }
-        ]);
-        return true;
     };
 
     return (
@@ -105,7 +65,7 @@ function Cadastrar({ navigation }) {
                     </View>
 
                     <View>
-                        <TouchableOpacity onPress={signIn}>
+                        <TouchableOpacity>
                             <LinearGradient
                                 colors={['#FF6B9E', '#9966CC']}
                                 start={{ x: 0, y: 0 }}
@@ -117,7 +77,7 @@ function Cadastrar({ navigation }) {
 
                         <View style={styles.containerLinha}>
                             <Text style={styles.texto}>Já tem uma conta?</Text>
-                            <TouchableOpacity onPress={() => navigation.navigate("Login")}>
+                            <TouchableOpacity onPress={() => navigation.navigate("Home")}>
                                 <Text style={styles.textoLink}> Entrar</Text>
                             </TouchableOpacity>
                         </View>

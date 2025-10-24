@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image,ScrollView } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient'
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
@@ -11,6 +11,7 @@ function AdicionarHabito({ navigation }) {
 
 
     return (
+        <ScrollView>
         <SafeAreaProvider>
             <SafeAreaView style={{ flex: 1 }}>
                 <LinearGradient
@@ -87,6 +88,7 @@ function AdicionarHabito({ navigation }) {
                 </View>
             </SafeAreaView>
         </SafeAreaProvider>
+        </ScrollView>
 
     );
 }
@@ -127,9 +129,9 @@ const styles = StyleSheet.create({
         marginTop: 10,
     },
         containerMenor1: {
-            width: "90%",
+            width: "100%",
         height: "35%",
-      //backgroundColor: "#ec06ba",
+    //  backgroundColor: "#ec06ba",
          //marginTop: 20,
         marginBottom: 5,
         flexDirection: 'row',
@@ -137,9 +139,9 @@ const styles = StyleSheet.create({
 
         },
         containerMenor2: {
-            width: "90%",
+            width: "100%",
             height: "35%",
-           //backgroundColor: "#ec0653",
+          // backgroundColor: "#ec0653",
              marginTop: 10,
             marginBottom: 5,
             flexDirection: 'row',
@@ -190,17 +192,19 @@ const styles = StyleSheet.create({
         marginBottom: 10,
         alignItems: "center",
         justifyContent: "center",
+        paddingLeft:20,
+        paddingRight:20,
     },
     containerFreq: {
         width: "100%",
         height: "25%",
-    //  backgroundColor: "#9966cc7a",
+    // backgroundColor: "#9966cc7a",
         borderRadius: 20,
     },
     linhaFreq1: {
         width: "100%",
         height: "50%",
-     //  backgroundColor: "#f23775",
+     // backgroundColor: "#f23775",
         flexDirection: 'row',
         borderRadius: 20,
         marginBottom: 7,
@@ -209,9 +213,10 @@ const styles = StyleSheet.create({
     linhaFreq2: {
         width: "100%",
         height: "50%",
-        //   backgroundColor: "#f06c98",
+       //   backgroundColor: "#f06c98",
         flexDirection: 'row',
         borderRadius: 20,
+        
     },
     freq: {
         width: "50%",
@@ -221,7 +226,7 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         alignItems: "center",
         justifyContent: "center",
-        //marginLeft:7,
+        //marginLeft:5,
     },
    
 

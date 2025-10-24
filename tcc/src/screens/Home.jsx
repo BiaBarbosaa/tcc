@@ -1,5 +1,7 @@
-import React, { useState, useRef, useMemo } from "react";
-import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity, } from 'react-native';
+// Fontes: https://www.youtube.com/watch?v=zkNADBWGtBQ&list=PLWXwBPsA4Gx0XmaS6Zpc-kwpmRb1un7m8&index=9 // calendario
+import React, { useState, useRef, useMemo, useEffect } from "react";
+import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity,FlatList} from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import moment from 'moment';
 import Swiper from 'react-native-swiper';
 
@@ -10,8 +12,25 @@ function Home({ navigation }) {
     const contentSwiper = useRef(null);
     const [week, setWeek] = useState(0);
     const [value, setValue] = useState(new Date());
+    const [habitos, setHabitos] = useState([]);
 
+    // cores intercaladas no adicionar habitos
+    const cores = ['#FF6B9E', '#9966CC', '#89CFF0'];
 
+    // pega os habitos cadastrados, do asyncstorage 
+    useEffect(() => {
+        const carregarHabitos = async () => {
+            try {
+                const data = await AsyncStorage.getItem('@habitos');
+                if (data) setHabitos(JSON.parse(data));
+            } catch (error) {
+                console.log('Erro ao carregar hábitos:', error);
+            }
+        };
+        carregarHabitos();
+    }, []);
+
+    // carrega o carrosel de datas
     const weeks = useMemo(() => {
         const start = moment().add(week, 'weeks').startOf('week');
 
@@ -35,14 +54,14 @@ function Home({ navigation }) {
         ];
     }, [value]);
 
-    // Função para verificar se é hoje
+    // função q verifica se é hoje
     const isToday = (date) => {
         const today = new Date();
         return date.toDateString() === today.toDateString();
     };
 
-    // Função para formatar a data do header
-    const getHeaderDate = () => {
+     // função para formatar a data do header
+     const getHeaderDate = () => {
         // linha de baixo da data
         const subDate = value.toLocaleDateString('pt-BR', {
             day: 'numeric',
@@ -103,55 +122,36 @@ function Home({ navigation }) {
     const handleDatePress = (date) => {
         setValue(date);
     };
-
     const headerDate = getHeaderDate();
 
     return (
         <SafeAreaView style={styles.safeArea}>
-            <View style={styles.container}>
-                <View style={styles.header}>
-                    <Text style={[styles.dateHeader, styles.todayHeader]}>
-                        {headerDate.main}
+        <View style={styles.container}>
+            <View style={styles.header}>
+                <Text style={[styles.dateHeader, styles.todayHeader]}>
+                    {headerDate.main}
+                </Text>
+                {headerDate.sub && (
+                    <Text style={styles.subDateHeader}>
+                        {headerDate.sub}
                     </Text>
-                    {headerDate.sub && (
-                        <Text style={styles.subDateHeader}>
-                            {headerDate.sub}
-                        </Text>
-                    )}
-                </View>
+                )}
+            </View>
+
+                {/* Seletor de datas */}
                 <View style={styles.picker}>
-                    <Swiper
-                        index={1}
-                        ref={swiper}
-                        loop={false}
-                        showsPagination={false}
-                        onIndexChanged={handleWeekChange}>
+                    <Swiper index={1} ref={swiper} loop={false} showsPagination={false} onIndexChanged={handleWeekChange}>
                         {weeks.map((dates, index) => (
                             <View style={styles.itemRow} key={index}>
                                 {dates.map((item, dateIndex) => {
-                                    const isActive =
-                                        value.toDateString() === item.date.toDateString();
+                                    const isActive = value.toDateString() === item.date.toDateString();
                                     return (
-                                        <TouchableWithoutFeedback
-                                            key={dateIndex}
-                                            onPress={() => handleDatePress(item.date)}>
-                                            <View
-                                                style={[
-                                                    styles.item,
-                                                    isActive && styles.itemActive,
-                                                ]}>
-                                                <Text
-                                                    style={[
-                                                        styles.itemWeekday,
-                                                        isActive && styles.itemWeekdayActive,
-                                                    ]}>
+                                        <TouchableWithoutFeedback key={dateIndex} onPress={() => handleDatePress(item.date)}>
+                                            <View style={[styles.item, isActive && styles.itemActive]}>
+                                                <Text style={[styles.itemWeekday, isActive && styles.itemWeekdayActive]}>
                                                     {item.weekday}
                                                 </Text>
-                                                <Text
-                                                    style={[
-                                                        styles.itemDate,
-                                                        isActive && styles.itemDateActive,
-                                                    ]}>
+                                                <Text style={[styles.itemDate, isActive && styles.itemDateActive]}>
                                                     {item.date.getDate()}
                                                 </Text>
                                             </View>
@@ -162,25 +162,36 @@ function Home({ navigation }) {
                         ))}
                     </Swiper>
                 </View>
-                <Swiper
-                    index={1}
-                    ref={contentSwiper}
-                    loop={false}
-                    showsPagination={false}
-                    onIndexChanged={handleDayChange}>
-                    {days.map((day, index) => {
-                        return (
-                            <View key={index} style={styles.dayContainer}>
+                <Swiper index={1} ref={contentSwiper} loop={false} showsPagination={false} onIndexChanged={handleDayChange}>
+                    {days.map((day, index) => (
+                        <View key={index} style={styles.dayContainer}>
+                            {habitos.length === 0 ? (
+                                // qnd não há hábitos
                                 <View style={styles.placeholder}>
                                     <View style={styles.placeholderInset}>
                                         <Text style={styles.placeholderText}>
-                                            Dados do histórico para {day.toLocaleDateString('pt-BR')}
+                                            Nenhum hábito cadastrado ainda. Adicione um novo!
                                         </Text>
+                                        <TouchableOpacity style={styles.btnAdd} onPress={() => navigation.navigate("AdicionarHabito")}>
+                                            <Text style={styles.btnText}>+ Novo Hábito</Text>
+                                        </TouchableOpacity>
                                     </View>
                                 </View>
-                            </View>
-                        );
-                    })}
+                            ) : (
+                                // qnd tem hábitos cadastrados
+                                <FlatList
+                                    data={habitos}
+                                    keyExtractor={(item) => item.id.toString()}
+                                    renderItem={({ item, index }) => (
+                                        <View style={[styles.cardHabito, { backgroundColor: cores[index % cores.length] }]}>
+                                            <Text style={styles.textHabito}>{item.titulo}</Text>
+                                            <Text style={styles.freqHabito}>{item.frequencia}</Text>
+                                        </View>
+                                    )}
+                                />
+                            )}
+                        </View>
+                    ))}
                 </Swiper>
             </View>
         </SafeAreaView>
@@ -188,6 +199,56 @@ function Home({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+    safeArea: { flex: 1, backgroundColor: '#fff' },
+    container: { flex: 1 },
+    header: {
+        paddingHorizontal: 16,
+        backgroundColor: '#34ff30',
+        minHeight: 50,
+        alignItems: "center",
+        justifyContent: "center",
+        paddingVertical: 10,
+    },
+    dateHeader: { fontSize: 20, fontWeight: '600', color: '#1E1E1E', textTransform: 'capitalize' },
+    todayHeader: { color: '#1E1E1E', fontWeight: 'bold' },
+    subDateHeader: { fontSize: 16, fontWeight: '500', color: '#1E1E1E', marginTop: 4, textTransform: 'capitalize' },
+    picker: { maxHeight: 74, paddingVertical: 12, backgroundColor: '#f5df6f' },
+    itemRow: { width, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 12 },
+    item: {
+        flex: 1,
+        height: 50,
+        marginHorizontal: 4,
+        paddingVertical: 6,
+        borderWidth: 1,
+        borderRadius: 8,
+        borderColor: '#e3e3e3',
+        alignItems: 'center',
+        backgroundColor: '#4ccfff',
+    },
+    itemActive: { backgroundColor: '#111', borderColor: '#111' },
+    itemWeekday: { fontSize: 13, color: '#737373', marginBottom: 4 },
+    itemWeekdayActive: { color: '#fff' },
+    itemDate: { fontSize: 15, fontWeight: '600', color: '#111' },
+    itemDateActive: { color: '#fff' },
+    dayContainer: { flex: 1, paddingHorizontal: 16, paddingVertical: 24 },
+    placeholder: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+    placeholderInset: { borderWidth: 2, borderColor: '#38f200', borderStyle: 'dashed', borderRadius: 9, padding: 20, alignItems: 'center' },
+    placeholderText: { fontSize: 16, color: '#de1b1b', textAlign: 'center', marginBottom: 10 },
+    btnAdd: { backgroundColor: '#007aff', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 8 },
+    btnText: { color: '#fff', fontWeight: 'bold' },
+    cardHabito: {
+        padding: 16,
+        borderRadius: 10,
+        marginBottom: 10,
+    },
+    textHabito: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
+    freqHabito: { color: '#fff', fontSize: 14, marginTop: 4 },
+
+
+
+    
+   
+    
     safeArea: {
         flex: 1,
         backgroundColor: '#fff',
