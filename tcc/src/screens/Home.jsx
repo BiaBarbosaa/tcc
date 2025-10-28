@@ -1,6 +1,6 @@
 // Fontes: https://www.youtube.com/watch?v=zkNADBWGtBQ&list=PLWXwBPsA4Gx0XmaS6Zpc-kwpmRb1un7m8&index=9 // calendario
 import React, { useState, useRef, useMemo, useEffect } from "react";
-import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity,FlatList} from 'react-native';
+import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity, FlatList } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import moment from 'moment';
 import Swiper from 'react-native-swiper';
@@ -60,8 +60,8 @@ function Home({ navigation }) {
         return date.toDateString() === today.toDateString();
     };
 
-     // função para formatar a data do header
-     const getHeaderDate = () => {
+    // função para formatar a data do header
+    const getHeaderDate = () => {
         // linha de baixo da data
         const subDate = value.toLocaleDateString('pt-BR', {
             day: 'numeric',
@@ -76,9 +76,9 @@ function Home({ navigation }) {
         }
         return {
             main: value.toLocaleDateString('pt-BR', {
-                weekday: 'long', 
+                weekday: 'long',
             }),
-            sub: subDate 
+            sub: subDate
         };
     };
 
@@ -126,19 +126,18 @@ function Home({ navigation }) {
 
     return (
         <SafeAreaView style={styles.safeArea}>
-        <View style={styles.container}>
-            <View style={styles.header}>
-                <Text style={[styles.dateHeader, styles.todayHeader]}>
-                    {headerDate.main}
-                </Text>
-                {headerDate.sub && (
-                    <Text style={styles.subDateHeader}>
-                        {headerDate.sub}
+            <View style={styles.container}>
+                <View style={styles.header}>
+                    <Text style={[styles.dateHeader, styles.todayHeader]}>
+                        {headerDate.main}
                     </Text>
-                )}
-            </View>
+                    {headerDate.sub && (
+                        <Text style={styles.subDateHeader}>
+                            {headerDate.sub}
+                        </Text>
+                    )}
+                </View>
 
-                {/* Seletor de datas */}
                 <View style={styles.picker}>
                     <Swiper index={1} ref={swiper} loop={false} showsPagination={false} onIndexChanged={handleWeekChange}>
                         {weeks.map((dates, index) => (
@@ -209,11 +208,33 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         paddingVertical: 10,
     },
-    dateHeader: { fontSize: 20, fontWeight: '600', color: '#1E1E1E', textTransform: 'capitalize' },
-    todayHeader: { color: '#1E1E1E', fontWeight: 'bold' },
-    subDateHeader: { fontSize: 16, fontWeight: '500', color: '#1E1E1E', marginTop: 4, textTransform: 'capitalize' },
-    picker: { maxHeight: 74, paddingVertical: 12, backgroundColor: '#f5df6f' },
-    itemRow: { width, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 12 },
+    dateHeader: {
+        fontSize: 20,
+        fontWeight: '600',
+        color: '#1E1E1E',
+        textTransform: 'capitalize'
+    },
+    todayHeader: {
+        color: '#1E1E1E',
+        fontWeight: 'bold'
+    },
+    subDateHeader: {
+        fontSize: 16,
+        fontWeight: '500',
+        color: '#1E1E1E',
+        marginTop: 4,
+        textTransform: 'capitalize'
+    },
+    picker: {
+        maxHeight: 74,
+        paddingVertical: 12,
+        backgroundColor: '#f5df6f'
+    },
+    itemRow: {
+        width, flexDirection: 'row',
+        ustifyContent: 'space-between',
+        paddingHorizontal: 12
+    },
     item: {
         flex: 1,
         height: 50,
@@ -225,41 +246,86 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: '#4ccfff',
     },
-    itemActive: { backgroundColor: '#111', borderColor: '#111' },
-    itemWeekday: { fontSize: 13, color: '#737373', marginBottom: 4 },
-    itemWeekdayActive: { color: '#fff' },
-    itemDate: { fontSize: 15, fontWeight: '600', color: '#111' },
-    itemDateActive: { color: '#fff' },
-    dayContainer: { flex: 1, paddingHorizontal: 16, paddingVertical: 24 },
-    placeholder: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-    placeholderInset: { borderWidth: 2, borderColor: '#38f200', borderStyle: 'dashed', borderRadius: 9, padding: 20, alignItems: 'center' },
-    placeholderText: { fontSize: 16, color: '#de1b1b', textAlign: 'center', marginBottom: 10 },
-    btnAdd: { backgroundColor: '#007aff', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 8 },
-    btnText: { color: '#fff', fontWeight: 'bold' },
+    itemActive: {
+        backgroundColor: '#111',
+        borderColor: '#111'
+    },
+    itemWeekday: {
+        fontSize: 13,
+        color: '#737373',
+        marginBottom: 4
+    },
+    itemWeekdayActive: {
+        color: '#fff'
+    },
+    itemDate: {
+        fontSize: 15,
+        fontWeight: '600',
+        color: '#111'
+    },
+    itemDateActive: {
+        color: '#fff'
+    },
+    dayContainer: {
+        flex: 1,
+        paddingHorizontal: 16,
+        paddingVertical: 24
+    },
+    placeholder: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    placeholderInset: {
+        borderWidth: 2,
+        borderColor: '#38f200',
+        borderStyle: 'dashed',
+        borderRadius: 9,
+        padding: 20,
+        alignItems: 'center'
+    },
+    placeholderText: {
+        fontSize: 16,
+        color: '#de1b1b',
+        textAlign: 'center',
+        marginBottom: 10
+    },
+    btnAdd: {
+        backgroundColor: '#007aff',
+        paddingHorizontal: 16,
+        paddingVertical: 10,
+        borderRadius: 8
+    },
+    btnText: {
+        color: '#fff',
+        fontWeight: 'bold'
+    },
     cardHabito: {
         padding: 16,
         borderRadius: 10,
         marginBottom: 10,
     },
-    textHabito: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
-    freqHabito: { color: '#fff', fontSize: 14, marginTop: 4 },
-
-
-
-    
-   
-    
+    textHabito: {
+        color: '#fff',
+        fontSize: 18,
+        fontWeight: 'bold'
+    },
+    freqHabito: {
+        color: '#fff',
+        fontSize: 14,
+        marginTop: 4
+    },
     safeArea: {
         flex: 1,
         backgroundColor: '#fff',
     },
     container: {
         flex: 1,
-       // paddingVertical: 24,
+        // paddingVertical: 24,
     },
     header: {
         paddingHorizontal: 16,
-      //  marginBottom: 20,
+        //  marginBottom: 20,
         backgroundColor: '#34ff30',
         minHeight: 50,
         alignItems: "center",
