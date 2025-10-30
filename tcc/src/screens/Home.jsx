@@ -8,43 +8,47 @@ import Swiper from 'react-native-swiper';
 const { width } = Dimensions.get('window');
 
 function Home({ navigation }) {
+    //parte dos dias
+    // Swipers da semana e um dos dias
     const swiper = useRef(null);
     const contentSwiper = useRef(null);
-    const [week, setWeek] = useState(0);
-    const [value, setValue] = useState(new Date());
-    const [habitos, setHabitos] = useState([]);
 
-    // cores intercaladas no adicionar habitos
+    // estados principais
+    const [week, setWeek] = useState(0); // controla qual semana está sendo exibida
+    const [value, setValue] = useState(new Date()); // data atual selecionada
+    const [habitos, setHabitos] = useState([]); // lista de hábitos armazenados
+
+    // cores usadas alternadamente nos hábitos
     const cores = ['#FF6B9E', '#9966CC', '#89CFF0'];
 
-    // pega os habitos cadastrados, do asyncstorage 
+    // useEffect para carregar os hábitos salvos no AsyncStorage
     useEffect(() => {
         const carregarHabitos = async () => {
             try {
                 const data = await AsyncStorage.getItem('@habitos');
+                // se existir algo salvo, transforma em objeto e coloca no estado
                 if (data) setHabitos(JSON.parse(data));
             } catch (error) {
                 console.log('Erro ao carregar hábitos:', error);
             }
         };
         carregarHabitos();
-    }, []);
+    }, []); // executa apenas uma vez ao montar o componente
 
-    // carrega o carrosel de datas
+    // cria uma estrutura de 3 semanas para permitir deslizar entre elas
     const weeks = useMemo(() => {
         const start = moment().add(week, 'weeks').startOf('week');
 
         return [-1, 0, 1].map(adj => {
             return Array.from({ length: 7 }).map((_, index) => {
                 const date = moment(start).add(adj, 'week').add(index, 'day');
-
                 return {
-                    weekday: date.format('ddd'),
+                    weekday: date.format('ddd'), 
                     date: date.toDate(),
                 };
             });
         });
-    }, [week]);
+    }, [week]); 
 
     const days = useMemo(() => {
         return [
@@ -54,20 +58,21 @@ function Home({ navigation }) {
         ];
     }, [value]);
 
-    // função q verifica se é hoje
+    // função que verifica se a data é o dia de hoje
     const isToday = (date) => {
         const today = new Date();
         return date.toDateString() === today.toDateString();
     };
 
-    // função para formatar a data do header
+    // dps formata a data exibida no cabeçalho superior
     const getHeaderDate = () => {
-        // linha de baixo da data
+        // mostra o dia e mês 
         const subDate = value.toLocaleDateString('pt-BR', {
             day: 'numeric',
             month: 'long'
         });
 
+        // se for hoje, mostra "Hoje"
         if (isToday(value)) {
             return {
                 main: 'Hoje',
@@ -83,9 +88,7 @@ function Home({ navigation }) {
     };
 
     const handleWeekChange = (ind) => {
-        if (ind === 1) {
-            return;
-        }
+        if (ind === 1) return;
 
         const index = ind - 1;
         setValue(moment(value).add(index, 'week').toDate());
@@ -99,26 +102,22 @@ function Home({ navigation }) {
     };
 
     const handleDayChange = (ind) => {
-        if (ind === 1) {
-            return;
-        }
+        if (ind === 1) return;
 
         setTimeout(() => {
             const nextValue = moment(value).add(ind - 1, 'days');
-
             if (moment(value).week() !== nextValue.week()) {
                 setWeek(
                     moment(value).isBefore(nextValue) ? week + 1 : week - 1,
                 );
             }
-
             setValue(nextValue.toDate());
+
             if (contentSwiper.current) {
                 contentSwiper.current.scrollTo(1, false);
             }
         }, 10);
     };
-
     const handleDatePress = (date) => {
         setValue(date);
     };
@@ -137,9 +136,14 @@ function Home({ navigation }) {
                         </Text>
                     )}
                 </View>
-
                 <View style={styles.picker}>
-                    <Swiper index={1} ref={swiper} loop={false} showsPagination={false} onIndexChanged={handleWeekChange}>
+                    <Swiper
+                        index={1}
+                        ref={swiper}
+                        loop={false}
+                        showsPagination={false}
+                        onIndexChanged={handleWeekChange}
+                    >
                         {weeks.map((dates, index) => (
                             <View style={styles.itemRow} key={index}>
                                 {dates.map((item, dateIndex) => {
@@ -161,23 +165,30 @@ function Home({ navigation }) {
                         ))}
                     </Swiper>
                 </View>
-                <Swiper index={1} ref={contentSwiper} loop={false} showsPagination={false} onIndexChanged={handleDayChange}>
+                <Swiper
+                    index={1}
+                    ref={contentSwiper}
+                    loop={false}
+                    showsPagination={false}
+                    onIndexChanged={handleDayChange}
+                >
                     {days.map((day, index) => (
                         <View key={index} style={styles.dayContainer}>
                             {habitos.length === 0 ? (
-                                // qnd não há hábitos
                                 <View style={styles.placeholder}>
                                     <View style={styles.placeholderInset}>
                                         <Text style={styles.placeholderText}>
                                             Nenhum hábito cadastrado ainda. Adicione um novo!
                                         </Text>
-                                        <TouchableOpacity style={styles.btnAdd} onPress={() => navigation.navigate("AdicionarHabito")}>
+                                        <TouchableOpacity
+                                            style={styles.btnAdd}
+                                            onPress={() => navigation.navigate("AdicionarHabito")}
+                                        >
                                             <Text style={styles.btnText}>+ Novo Hábito</Text>
                                         </TouchableOpacity>
                                     </View>
                                 </View>
                             ) : (
-                                // qnd tem hábitos cadastrados
                                 <FlatList
                                     data={habitos}
                                     keyExtractor={(item) => item.id.toString()}
@@ -202,7 +213,7 @@ const styles = StyleSheet.create({
     container: { flex: 1 },
     header: {
         paddingHorizontal: 16,
-        backgroundColor: '#34ff30',
+       // backgroundColor: '#34ff30',
         minHeight: 50,
         alignItems: "center",
         justifyContent: "center",
@@ -228,7 +239,7 @@ const styles = StyleSheet.create({
     picker: {
         maxHeight: 74,
         paddingVertical: 12,
-        backgroundColor: '#f5df6f'
+      //  backgroundColor: '#f5df6f'
     },
     itemRow: {
         width, flexDirection: 'row',
@@ -278,7 +289,7 @@ const styles = StyleSheet.create({
     },
     placeholderInset: {
         borderWidth: 2,
-        borderColor: '#38f200',
+      //  borderColor: '#38f200',
         borderStyle: 'dashed',
         borderRadius: 9,
         padding: 20,
@@ -326,7 +337,7 @@ const styles = StyleSheet.create({
     header: {
         paddingHorizontal: 16,
         //  marginBottom: 20,
-        backgroundColor: '#34ff30',
+       // backgroundColor: '#34ff30',
         minHeight: 50,
         alignItems: "center",
         justifyContent: "center",
@@ -360,7 +371,7 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#f5df6f',
+     //  backgroundColor: '#f5df6f',
 
     },
     footer: {
@@ -372,7 +383,6 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         paddingVertical: 24,
     },
-    /** Item */
     item: {
         flex: 1,
         height: 50,
@@ -384,7 +394,7 @@ const styles = StyleSheet.create({
         borderColor: '#e3e3e3',
         flexDirection: 'column',
         alignItems: 'center',
-        backgroundColor: '#4ccfff',
+     //   backgroundColor: '#4ccfff',
     },
     itemActive: {
         backgroundColor: '#111',
