@@ -6,7 +6,8 @@ const controllerSenai = require('../controllers/controllerSenai');
 router.post('/login', controllerSenai.loginUsuario);
 // rota de cadastro
 router.post('/cadastrar', controllerSenai.cadastrarUsuario);
-
+// rota de cadastro habito
+// router.post('/cadastrarHabito', controllerSenai.cadastrarHabito);
 
 // listar receita
 router.get('/listar', controllerSenai.listarReceita);

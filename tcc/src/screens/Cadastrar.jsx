@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
     },
     container: {
         width: '80%',
-        height: "70%", // aumentei um pouco para caber o picker
+        height: "70%", 
         backgroundColor: "rgba(255, 255, 255, 0.4)",
         borderRadius: 30,
         padding: 20,

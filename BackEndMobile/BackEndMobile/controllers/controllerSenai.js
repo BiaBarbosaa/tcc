@@ -37,6 +37,24 @@ const controllerSenai = {
         }
     },
     
+     // cadastrar habito
+    // cadastrarHabito: async (req, res) => {
+    //     const { usuario_id, titulo, frequencia } = req.body;
+    
+    //     try {
+    //         const resultado = await modelSenai.cadastrar(usuario_id, titulo, frequencia);
+    
+    //         if (resultado.affectedRows > 0) {
+    //             res.status(201).json({ msg: "habito cadastrada com sucesso" });
+    //         } else {
+    //             res.status(400).json({ msg: "Falha ao realizar o cadastro" });
+    //         }
+    //     } catch (erro) {
+    //         console.error('Erro ao cadastrar receita:', erro);
+    //         res.status(500).json({ error: 'Erro ao tentar cadastrar receita' });
+    //     }
+    // },
+
     //listar
     listarReceita: async (req, res) => {
         try {

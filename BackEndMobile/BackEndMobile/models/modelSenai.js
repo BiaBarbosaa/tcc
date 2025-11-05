@@ -28,7 +28,21 @@ const modelSenai = {
             throw error;
         }
     },
+    // cadastrar habito
+// cadastrar: async (usuario_id, titulo, frequencia) => {
+//         try {
 
+//             const result = await executeQuery(
+//                 "INSERT INTO  cadastrar_habito (usuario_id, titulo, frequencia) VALUES (?, ?, ?)",
+//                 [usuario_id, titulo, frequencia]
+//             );
+
+//             return result;
+
+//         } catch (error) {
+//             throw error;
+//         }
+//     },
     
 
    
