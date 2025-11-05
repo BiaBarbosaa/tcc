@@ -2,16 +2,52 @@ import React, { useState } from "react";
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from "@react-native-vector-icons/ionicons";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { Picker } from '@react-native-picker/picker';
+import axios from 'axios';
 
 function Cadastrar({ navigation }) {
-    const [nomeCompleto, setNomeCompleto] = useState("");
+    const [nome, setNome] = useState("");
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
+    const [sexo, setSexo] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
 
-    const toggleMostrarSenha = () => {
-        setMostrarSenha(!mostrarSenha);
+    const toggleMostrarSenha = () => setMostrarSenha(!mostrarSenha);
+
+    const handleCadastrar = async () => {
+        if (!nome || !email || !senha || !sexo) {
+            Alert.alert("Erro", "Todos os campos são obrigatórios!");
+            return;
+        }
+
+        const formData = { nome, email, senha, sexo };
+
+        try {
+            const response = await axios.post('http://10.0.2.2:3002/cadastrar', formData);
+            if (response.status === 201) {
+                Alert.alert("Sucesso", "Cadastro efetuado com sucesso!");
+                // Limpa os campos
+                setNome('');
+                setEmail('');
+                setSenha('');
+                setSexo('');
+                navigation.navigate("Home"); // MND PARA A HOME DEPOIS DO CADASTRO
+            }
+        } catch (error) {
+            if (error.response) {
+                if (error.response.status === 403) {
+                    Alert.alert("Erro", "Erro de autenticação ao cadastrar!");
+                } else {
+                    console.log(error);
+                    Alert.alert("Erro", "Erro ao cadastrar.");
+                }
+            } else if (error.request) {
+                Alert.alert("Erro", "Não foi possível conectar-se ao servidor. Verifique a API.");
+            } else {
+                Alert.alert("Erro", "Erro inesperado: " + error.message);
+            }
+        }
     };
 
     return (
@@ -27,8 +63,8 @@ function Cadastrar({ navigation }) {
                     
                     <TextInput 
                         style={styles.input} 
-                        value={nomeCompleto} 
-                        onChangeText={setNomeCompleto} 
+                        value={nome} 
+                        onChangeText={setNome} 
                         placeholder="Nome completo" 
                         placeholderTextColor="#FFF9F9" 
                     />
@@ -42,6 +78,19 @@ function Cadastrar({ navigation }) {
                         keyboardType="email-address"
                         autoCapitalize="none"
                     />
+
+                    <View style={styles.pickerContainer}>
+                        <Picker
+                            selectedValue={sexo}
+                            onValueChange={(itemValue) => setSexo(itemValue)}
+                            style={styles.picker}
+                            dropdownIconColor="#FFF9F9"
+                        >
+                            <Picker.Item label="Selecione o sexo" value="" />
+                            <Picker.Item label="Feminino" value="feminino" />
+                            <Picker.Item label="Masculino" value="masculino" />
+                        </Picker>
+                    </View>
                     
                     <View style={styles.containerSenha}>
                         <TextInput 
@@ -65,7 +114,7 @@ function Cadastrar({ navigation }) {
                     </View>
 
                     <View>
-                        <TouchableOpacity>
+                        <TouchableOpacity onPress={handleCadastrar}>
                             <LinearGradient
                                 colors={['#FF6B9E', '#9966CC']}
                                 start={{ x: 0, y: 0 }}
@@ -87,8 +136,6 @@ function Cadastrar({ navigation }) {
         </SafeAreaProvider>
     );
 }
-       // </SafeAreaView>
-
 
 const styles = StyleSheet.create({
     fundo: {
@@ -98,7 +145,7 @@ const styles = StyleSheet.create({
     },
     container: {
         width: '80%',
-        height: "60%",
+        height: "70%", // aumentei um pouco para caber o picker
         backgroundColor: "rgba(255, 255, 255, 0.4)",
         borderRadius: 30,
         padding: 20,
@@ -126,6 +173,18 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         marginBottom: 15,
         fontSize: 16,
+    },
+    pickerContainer: {
+        borderWidth: 1,
+        borderColor: "#FFF9F9",
+        borderRadius: 25,
+        marginBottom: 15,
+        overflow: 'hidden',
+    },
+    picker: {
+        height: 50,
+        color: "#FFF9F9",
+        width: "100%",
     },
     containerSenha: {
         position: 'relative',
