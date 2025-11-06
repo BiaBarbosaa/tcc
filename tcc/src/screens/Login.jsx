@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import Icon from "@react-native-vector-icons/ionicons";
+import Icon from '@react-native-vector-icons/ionicons'; 
+import axios from 'axios';
 
 function Login({ navigation }) {
     const [email, setEmail] = useState("");
@@ -12,6 +13,31 @@ function Login({ navigation }) {
         setMostrarSenha(!mostrarSenha);
     };
 
+    const handleLogin = async () => {
+        if (!email || !senha) {
+            Alert.alert("Erro", "Preencha email e senha!");
+            return;
+        }
+
+        try {
+            const response = await axios.post("http://10.0.2.2:3002/login", {
+                email,
+                senha
+            });
+
+            if (response.status === 200) {
+                Alert.alert("Sucesso", response.data.msg);
+                navigation.navigate("Home", { usuario: response.data.usuario });
+            }
+        } catch (error) {
+            if (error.response && error.response.status === 401) {
+                Alert.alert("Erro", "Email ou senha incorretos");
+            } else {
+                Alert.alert("Erro", "Não foi possível realizar o login");
+                console.error(error);
+            }
+        }
+    };
 
     return (
         <LinearGradient
@@ -22,61 +48,61 @@ function Login({ navigation }) {
 
             <View style={styles.container}>
                 <Text style={styles.titulo}>Entrar</Text>
-                <TextInput style={styles.input} value={email} onChangeText={setEmail} placeholder="E-mail" placeholderTextColor="#FFF9F9" />
+                <TextInput
+                    style={styles.input}
+                    value={email}
+                    onChangeText={setEmail}
+                    placeholder="E-mail"
+                    placeholderTextColor="#FFF9F9"
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                />
 
                 <View style={styles.containerSenha}>
-                <TextInput
-                    style={styles.inputSenha}
-                    value={senha}
-                    onChangeText={setSenha}
-                    placeholder="Senha"
-                    placeholderTextColor="#FFF9F9"
-                    secureTextEntry={!mostrarSenha}
-                />
-                <TouchableOpacity
-                    style={styles.iconeContainer}
-                    onPress={toggleMostrarSenha}
-                >
-                    <Icon
-                        name={mostrarSenha ? "eye" : "eye-off"}
-                        size={24}
-                        style={styles.icone}
+                    <TextInput
+                        style={styles.inputSenha}
+                        value={senha}
+                        onChangeText={setSenha}
+                        placeholder="Senha"
+                        placeholderTextColor="#FFF9F9"
+                        secureTextEntry={!mostrarSenha}
                     />
-                </TouchableOpacity>
-                </View>
-
-                {/* <Icon name="eye-with-line" size={30} style={styles.icone} /> */}
-
-                <View>
-                    <TouchableOpacity onPress={() => navigation.navigate("Home")}>
-                        <LinearGradient
-                            colors={['#FF6B9E', '#9966CC']}
-                            start={{ x: 0, y: 0 }}
-                            end={{ x: 1, y: 0 }}
-                            style={styles.botaoCriarConta}>
-                            <Text style={styles.textoBotao}>Entrar</Text>
-                        </LinearGradient>
+                    <TouchableOpacity
+                        style={styles.iconeContainer}
+                        onPress={toggleMostrarSenha}
+                    >
+                        <Icon
+                            name={mostrarSenha ? "eye" : "eye-off"}
+                            size={24}
+                            style={styles.icone}
+                        />
                     </TouchableOpacity>
-
-
-                    <View style={styles.containerLinha}>
-                        <Text style={styles.texto}>Não tem uma conta?</Text>
-                        <TouchableOpacity onPress={() => navigation.navigate("Cadastrar")}>
-                            <Text style={styles.textoLink}> Cadastrar</Text>
-                        </TouchableOpacity>
-                    </View>
                 </View>
 
-            </View>
-            <View style={styles.containerLinha}>
-                <Text style={styles.texto}>Esqueceu sua senha?</Text>
-                <TouchableOpacity onPress={() => navigation.navigate("RedefinirSenha")}>
-                    <Text style={styles.textoLink}> Redefinir</Text>
+                <TouchableOpacity onPress={handleLogin}>
+                    <LinearGradient
+                        colors={['#FF6B9E', '#9966CC']}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 0 }}
+                        style={styles.botaoCriarConta}>
+                        <Text style={styles.textoBotao}>Entrar</Text>
+                    </LinearGradient>
                 </TouchableOpacity>
+
+                <View style={styles.containerLinha}>
+                    <Text style={styles.texto}>Não tem uma conta?</Text>
+                    <TouchableOpacity onPress={() => navigation.navigate("Cadastrar")}>
+                        <Text style={styles.textoLink}> Cadastrar</Text>
+                    </TouchableOpacity>
+                </View>
+
+                <View style={styles.containerLinha}>
+                    <Text style={styles.texto}>Esqueceu sua senha?</Text>
+                    <TouchableOpacity onPress={() => navigation.navigate("RedefinirSenha")}>
+                        <Text style={styles.textoLink}> Redefinir</Text>
+                    </TouchableOpacity>
+                </View>
             </View>
-
-
-
         </LinearGradient>
     );
 }
@@ -89,7 +115,6 @@ const styles = StyleSheet.create({
     },
     container: {
         width: '80%',
-        height: "50%",
         backgroundColor: "rgba(255, 255, 255, 0.4)",
         borderRadius: 30,
         padding: 20,
@@ -103,6 +128,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         paddingRight: 50, 
         fontSize: 16,
+        color: "#FFF9F9",
     },
     containerSenha: {
         position: 'relative',
@@ -140,8 +166,7 @@ const styles = StyleSheet.create({
         top: 13,
         padding: 5,
     },
-    botaoEntrar: {
-        backgroundColor: "#f6429c",
+    botaoCriarConta: {
         borderRadius: 30,
         height: 50,
         justifyContent: 'center',
@@ -160,28 +185,15 @@ const styles = StyleSheet.create({
         fontSize: 17,
         color: "#FFF9F9",
         textAlign: "center",
-        //marginVertical: 10,
     },
     textoLink: {
         fontSize: 17,
         color: "#FFF9F9",
-        textAlign: "center",
         fontWeight: "bold",
-        //marginVertical: 10,
+        textAlign: "center",
     },
     icone: {
         color: "rgba(255, 255, 255, 0.63)",
-    },
-    botaoCriarConta: {
-        backgroundColor: "#f6429c",
-        borderRadius: 30,
-        height: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginTop: 20,
-        width: '100%',
-        overflow: 'visible',
-        marginBottom: 10,
     },
 });
 
