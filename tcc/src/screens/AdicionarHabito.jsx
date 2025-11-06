@@ -11,7 +11,7 @@ function AdicionarHabito({ navigation }) {
 
     // função que salvar o hábito no AsyncStorage 
     const salvarHabito = async () => {
-       
+
 
         try {
             // busca hábitos existentes salvos anteriormente
@@ -152,42 +152,117 @@ function AdicionarHabito({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-    cabecalho: { width: '100%', height: "25%", alignItems: "center", justifyContent: "center" },
-    titulo: { color: "#FFF9F9", fontSize: 23 },
-    texto: { fontSize: 17, color: "#1E1E1E", marginTop: 5 },
-    textoFreq: { fontSize: 15, color: "#1E1E1E" },
-    textoFreqSelecionado: { color: "#fff" },
-    containerConteudo: { flex: 1, padding: 25 },
+    cabecalho: {
+        width: '100%',
+        height: "25%",
+        alignItems: "center",
+        justifyContent: "center"
+    },
+    titulo: {
+        color: "#FFF9F9",
+        fontSize: 23
+    },
+    texto: {
+        fontSize: 17,
+        color: "#1E1E1E",
+        marginTop: 5
+    },
+    textoFreq: {
+        fontSize: 15,
+        color: "#1E1E1E"
+    },
+    textoFreqSelecionado: {
+        color: "#fff"
+    },
+    containerConteudo: {
+        flex: 1,
+        padding: 25
+    },
     input: {
-        height: 50, width: "100%", borderRadius: 10, paddingHorizontal: 20,
-        marginBottom: 15, fontSize: 16, backgroundColor: "#ff6b9f87", marginTop: 10,
+        height: 50,
+        width: "100%",
+        borderRadius: 10,
+        paddingHorizontal: 20,
+        marginBottom: 15,
+        fontSize: 16,
+        backgroundColor: "#ff6b9f87",
+        marginTop: 10,
     },
-    containerMenor1: { width: "90%", height: "35%", flexDirection: 'row', marginBottom: 5 },
+    containerMenor1: {
+        width: "90%",
+        height: "35%",
+        flexDirection: 'row',
+        marginBottom: 5
+    },
     circulo: {
-        width: 50, height: 50, borderRadius: 25, backgroundColor: "#9966CC",
-        alignItems: "center", justifyContent: "center", marginHorizontal: 5,
+        width: 50,
+        height: 50,
+        borderRadius: 25,
+        backgroundColor: "#9966CC",
+        alignItems: "center",
+        justifyContent: "center",
+        marginHorizontal: 5,
     },
-    imagem: { width: 30, height: 30, tintColor: "#fff" },
+    imagem: {
+        width: 30,
+        height: 30,
+        tintColor: "#fff"
+    },
     botaoAdicionar: {
-        borderRadius: 30, height: 50, width: '80%',
-        alignItems: "center", justifyContent: "center",
+        borderRadius: 30,
+        height: 50,
+        width: '80%',
+        alignItems: "center",
+        justifyContent: "center",
     },
     containerBotao: {
-        width: '100%', alignItems: "center", justifyContent: "center", marginTop: 30,
+        width: '100%',
+        alignItems: "center",
+        justifyContent: "center",
+        marginTop: 30,
     },
-    textoBotao: { fontSize: 18, color: "#FFF9F9", fontWeight: "bold" },
+    textoBotao: {
+        fontSize: 18,
+        color: "#FFF9F9",
+        fontWeight: "bold"
+    },
     containerIcone: {
-        width: "100%", height: "25%", backgroundColor: "#9966cc7a",
-        borderRadius: 20, marginTop: 10, alignItems: "center", justifyContent: "center",
+        width: "100%",
+        height: "25%",
+        backgroundColor: "#9966cc7a",
+        borderRadius: 20,
+        marginTop: 10,
+        alignItems: "center",
+        justifyContent: "center",
     },
-    containerFreq: { width: "100%", height: "25%", marginTop: 10 },
-    linhaFreq1: { width: "100%", height: "50%", flexDirection: 'row', marginBottom: 7 },
-    linhaFreq2: { width: "100%", height: "50%", flexDirection: 'row' },
+    containerFreq: {
+        width: "100%",
+        height: "25%",
+        marginTop: 10
+    },
+    linhaFreq1: {
+        width: "100%",
+        height: "50%",
+        flexDirection: 'row',
+        marginBottom: 7
+    },
+    linhaFreq2: {
+        width: "100%",
+        height: "50%",
+        flexDirection: 'row'
+    },
     freq: {
-        width: "50%", height: "100%", backgroundColor: "#C3E6F7",
-        borderRadius: 10, alignItems: "center", justifyContent: "center", marginRight: 5,
+        width: "50%",
+        height: "100%",
+        backgroundColor: "#C3E6F7",
+        borderRadius: 10,
+        alignItems: "center",
+        justifyContent: "center",
+        marginRight: 5,
     },
-    freqSelecionado: { backgroundColor: "#9966CC" },
+    freqSelecionado: {
+        backgroundColor: "#9966CC"
+    },
     cabecalho: {
         width: '100%',
         height: "25%",
@@ -209,8 +284,6 @@ const styles = StyleSheet.create({
     containerConteudo: {
         flex: 1,
         padding: 25,
-
-
     },
     input: {
         height: 50,
@@ -251,9 +324,6 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         marginHorizontal: 5, // Espaçamento horizontal fixo
     },
-
-
-
     botaoAdicionar: {
         borderRadius: 30,
         height: 50,

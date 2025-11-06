@@ -19,7 +19,7 @@ function Home({ navigation }) {
     const [habitos, setHabitos] = useState([]); // lista de hábitos armazenados
 
     // cores usadas alternadamente nos hábitos
-    const cores = ['#FF6B9E', '#9966CC', '#89CFF0'];
+    const cores = ['#FFAECA', '#C3E6F7', '#C4A6E1',];
 
     // useEffect para carregar os hábitos salvos no AsyncStorage
     useEffect(() => {
@@ -43,12 +43,12 @@ function Home({ navigation }) {
             return Array.from({ length: 7 }).map((_, index) => {
                 const date = moment(start).add(adj, 'week').add(index, 'day');
                 return {
-                    weekday: date.format('ddd'), 
+                    weekday: date.format('ddd'),
                     date: date.toDate(),
                 };
             });
         });
-    }, [week]); 
+    }, [week]);
 
     const days = useMemo(() => {
         return [
@@ -209,11 +209,16 @@ function Home({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-    safeArea: { flex: 1, backgroundColor: '#fff' },
-    container: { flex: 1 },
+    safeArea: {
+        flex: 1,
+        backgroundColor: '#fff'
+    },
+    container: {
+        flex: 1
+    },
     header: {
         paddingHorizontal: 16,
-       // backgroundColor: '#34ff30',
+        // backgroundColor: '#34ff30',
         minHeight: 50,
         alignItems: "center",
         justifyContent: "center",
@@ -239,7 +244,7 @@ const styles = StyleSheet.create({
     picker: {
         maxHeight: 74,
         paddingVertical: 12,
-      //  backgroundColor: '#f5df6f'
+        //  backgroundColor: '#f5df6f'
     },
     itemRow: {
         width, flexDirection: 'row',
@@ -289,7 +294,7 @@ const styles = StyleSheet.create({
     },
     placeholderInset: {
         borderWidth: 2,
-      //  borderColor: '#38f200',
+        //  borderColor: '#38f200',
         borderStyle: 'dashed',
         borderRadius: 9,
         padding: 20,
@@ -337,7 +342,7 @@ const styles = StyleSheet.create({
     header: {
         paddingHorizontal: 16,
         //  marginBottom: 20,
-       // backgroundColor: '#34ff30',
+        // backgroundColor: '#34ff30',
         minHeight: 50,
         alignItems: "center",
         justifyContent: "center",
@@ -371,7 +376,7 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
         flexDirection: 'row',
         alignItems: 'center',
-     //  backgroundColor: '#f5df6f',
+        //  backgroundColor: '#f5df6f',
 
     },
     footer: {
@@ -394,7 +399,7 @@ const styles = StyleSheet.create({
         borderColor: '#e3e3e3',
         flexDirection: 'column',
         alignItems: 'center',
-     //   backgroundColor: '#4ccfff',
+        //   backgroundColor: '#4ccfff',
     },
     itemActive: {
         backgroundColor: '#111',
@@ -424,7 +429,6 @@ const styles = StyleSheet.create({
     itemDateActive: {
         color: '#fff',
     },
-    /** Placeholder */
     placeholder: {
         flexGrow: 1,
         flexShrink: 1,
@@ -449,7 +453,6 @@ const styles = StyleSheet.create({
         color: '#de1b1b',
         textAlign: 'center',
     },
-    /** Button */
     btn: {
         flexDirection: 'row',
         alignItems: 'center',
