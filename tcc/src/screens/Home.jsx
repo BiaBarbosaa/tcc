@@ -1,7 +1,6 @@
 // Fontes: https://www.youtube.com/watch?v=zkNADBWGtBQ&list=PLWXwBPsA4Gx0XmaS6Zpc-kwpmRb1un7m8&index=9 // calendario
-import React, { useState, useRef, useMemo, useEffect } from "react";
+import React, { useState, useRef, useMemo } from "react";
 import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity, FlatList } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import moment from 'moment';
 import Swiper from 'react-native-swiper';
 
@@ -16,24 +15,12 @@ function Home({ navigation }) {
     // estados principais
     const [week, setWeek] = useState(0); // controla qual semana está sendo exibida
     const [value, setValue] = useState(new Date()); // data atual selecionada
-    const [habitos, setHabitos] = useState([]); // lista de hábitos armazenados
+    const [habitos, setHabitos] = useState([]); // lista de hábitos (vazia por enquanto, virá do backend)
 
     // cores usadas alternadamente nos hábitos
     const cores = ['#FF6B9E', '#9966CC', '#89CFF0'];
 
-    // useEffect para carregar os hábitos salvos no AsyncStorage
-    useEffect(() => {
-        const carregarHabitos = async () => {
-            try {
-                const data = await AsyncStorage.getItem('@habitos');
-                // se existir algo salvo, transforma em objeto e coloca no estado
-                if (data) setHabitos(JSON.parse(data));
-            } catch (error) {
-                console.log('Erro ao carregar hábitos:', error);
-            }
-        };
-        carregarHabitos();
-    }, []); // executa apenas uma vez ao montar o componente
+   
 
     // cria uma estrutura de 3 semanas para permitir deslizar entre elas
     const weeks = useMemo(() => {
@@ -118,9 +105,11 @@ function Home({ navigation }) {
             }
         }, 10);
     };
+    
     const handleDatePress = (date) => {
         setValue(date);
     };
+    
     const headerDate = getHeaderDate();
 
     return (

@@ -2,7 +2,7 @@ const executeQuery = require('../services/query');
 const modelSenai = {
 
     //cadastrar user
-    cadastrar: async (nome, email, senha, sexo) => {
+    cadastrarUsuario: async (nome, email, senha, sexo) => {
         try {
 
             const result = await executeQuery(
@@ -17,75 +17,66 @@ const modelSenai = {
         }
     },
     // Login
-    login: async (email, senha) => {
+    loginUsuario: async (email, senha) => {
         try {
             const result = await executeQuery(
                 "SELECT * FROM cadastrar_usuario WHERE email = ? AND senha = ?",
                 [email, senha]
             );
-            return result; // retorna um array, vazio se não achar usuário
+            return result;
         } catch (error) {
             throw error;
         }
     },
     // cadastrar habito
-// cadastrar: async (usuario_id, titulo, frequencia) => {
-//         try {
-
-//             const result = await executeQuery(
-//                 "INSERT INTO  cadastrar_habito (usuario_id, titulo, frequencia) VALUES (?, ?, ?)",
-//                 [usuario_id, titulo, frequencia]
-//             );
-
-//             return result;
-
-//         } catch (error) {
-//             throw error;
-//         }
-//     },
-    
-
-   
-
-
-    
-    
-
-    //Listar
-    listar: async () => {
-
+    cadastrarHabito: async (usuario_id, titulo, frequencia) => {
         try {
 
-            const result = await executeQuery("SELECT id,nome, tempo_preparo, ingredientes, modo_preparo FROM receita")
-            return result;
-        }
-        catch (error) {
-            throw error;
-        }
-    },
+            const result = await executeQuery(
+                "INSERT INTO  cadastrar_habito (usuario_id, titulo, frequencia) VALUES (?, ?, ?)",
+                [usuario_id, titulo, frequencia]
+            );
 
-    //Listar usuário por ID
-    listarPorID: async (id) => {
-        return await executeQuery('SELECT id FROM receita WHERE id=?', [id]);
-    },
-
-    //Atualizar
-    atualizar: async (nome, tempo_preparo, ingredientes, modo_preparo, id) => {
-        try {
-            const result = await executeQuery("UPDATE receita SET  nome=?, tempo_preparo=?, ingredientes=?, modo_preparo=? WHERE id=?",
-                [nome, tempo_preparo, ingredientes, modo_preparo,id])
             return result;
+
         } catch (error) {
             throw error;
         }
     },
 
-    //Deletar
-    deletar: async (id) => {
-        const result = await executeQuery("DELETE FROM receita WHERE id=?", [id])
+// listar habitos por usuario id
+listarHabitoPorIDUsuario: async (usuario_id) => {
+    try {
+        const result = await executeQuery(
+            'SELECT id, titulo, frequencia FROM cadastrar_habito WHERE usuario_id = ?',
+            [usuario_id]
+        );
         return result;
+    } catch (error) {
+        throw error;
+    }
+},
 
-    },
+
+
+
+    //Atualizar
+    // atualizarHabito: async (titulo, frequencia, id) => {
+    //     try {
+    //         const result = await executeQuery("UPDATE cadastrar_habito SET  titulo=?, frequencia=? WHERE id=?",
+    //             [titulo, frequencia,id])
+    //         return result;
+    //     } catch (error) {
+    //         throw error;
+    //     }
+    // },
+
+    //Deletar
+    // deletarHabito: async (id) => {
+    //     const result = await executeQuery("DELETE FROM cadastrar_habito WHERE id=?", [id])
+    //     return result;
+
+    // },
 };
 
 module.exports = modelSenai;

@@ -32,7 +32,7 @@ function Cadastrar({ navigation }) {
                 setEmail('');
                 setSenha('');
                 setSexo('');
-                navigation.navigate("Home"); // MND PARA A HOME DEPOIS DO CADASTRO
+                navigation.navigate("Login"); 
             }
         } catch (error) {
             if (error.response) {
@@ -126,7 +126,7 @@ function Cadastrar({ navigation }) {
 
                         <View style={styles.containerLinha}>
                             <Text style={styles.texto}>Já tem uma conta?</Text>
-                            <TouchableOpacity onPress={() => navigation.navigate("Home")}>
+                            <TouchableOpacity onPress={() => navigation.navigate("Login")}>
                                 <Text style={styles.textoLink}> Entrar</Text>
                             </TouchableOpacity>
                         </View>

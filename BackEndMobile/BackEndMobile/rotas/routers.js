@@ -1,21 +1,16 @@
 const express = require('express');
-const router = express.Router(); // cria um router
+const router = express.Router(); 
 const controllerSenai = require('../controllers/controllerSenai');
 
-// rota de login
-router.post('/login', controllerSenai.loginUsuario);
-// rota de cadastro
-router.post('/cadastrar', controllerSenai.cadastrarUsuario);
-// rota de cadastro habito
-// router.post('/cadastrarHabito', controllerSenai.cadastrarHabito);
 
-// listar receita
-router.get('/listar', controllerSenai.listarReceita);
+router.post('/login', controllerSenai.loginUsuario); // rota de login
+router.post('/cadastrar', controllerSenai.cadastrarUsuario); // rota de cadastro
+router.post('/cadastrarHabito', controllerSenai.cadastrarHabito); // rota de cadastro habito
+router.get('/habitos/:usuario_id', controllerSenai.listarHabitoPorIDUsuario);//listar habitos por usuario id
 
-// atualizar receita
-router.put('/atualizar/:id', controllerSenai.atualizar);
 
-//  deletar receita
-router.delete('/deletar/:id', controllerSenai.deletar);
+// router.delete('/deletarHabito/:id', controllerSenai.deletarHabito);//  deletar habito
+// router.put('/atualizar/:id', controllerSenai.atualizarHabito);// atualizar habito
+
 
 module.exports = router;

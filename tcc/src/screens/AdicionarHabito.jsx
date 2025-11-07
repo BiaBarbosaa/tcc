@@ -1,38 +1,50 @@
 import React, { useState } from "react";
-import {StyleSheet,Text,View,TextInput,TouchableOpacity,Image,ScrollView,} from "react-native";
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image, ScrollView, Alert,} from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Picker } from "@react-native-picker/picker";
+import axios from "axios";
+import AsyncStorage from "@react-native-async-storage/async-storage"; 
 
 function AdicionarHabito({ navigation }) {
-  const [tituloHabito, setTituloHabito] = useState("");
-  const [frequenciaSelecionada, setFrequenciaSelecionada] = useState("");
+  const [titulo, setTitulo] = useState("");
+  const [frequencia, setFrequencia] = useState("");
   const [diasSelecionados, setDiasSelecionados] = useState([]);
 
- 
+  const handleCadastrarHabito = async () => {
+    if (!titulo || !frequencia) {
+      Alert.alert("Erro", "Todos os campos são obrigatórios!");
+      return;
+    }
 
-  const salvarHabito = async () => {
     try {
-      const data = await AsyncStorage.getItem("@habitos");
-      const habitosExistentes = data ? JSON.parse(data) : [];
+      const usuario_id = await AsyncStorage.getItem("id"); 
 
-      const novoHabito = {
-        id: Date.now(),
-        titulo: tituloHabito,
-        frequencia: frequenciaSelecionada,
-        diasPersonalizados: diasSelecionados,
+      const formData = {
+        titulo: titulo,
+        frequencia: frequencia,
+        usuario_id: usuario_id,
       };
 
-      const novaLista = [...habitosExistentes, novoHabito];
-      await AsyncStorage.setItem("@habitos", JSON.stringify(novaLista));
+      const response = await axios.post( "http://10.0.2.2:3002/cadastrarHabito", formData );
 
-      setTituloHabito("");
-      setFrequenciaSelecionada("");
-      setDiasSelecionados([]);
-      navigation.navigate("Home");
+      if (response.status === 201) {
+        Alert.alert("Sucesso", "Cadastro efetuado com sucesso!");
+        setTitulo("");
+        setFrequencia("");
+        navigation.navigate("Home");
+      }
     } catch (error) {
-      console.log("Erro ao salvar hábito:", error);
+      if (error.response && error.response.status === 403) {
+        Alert.alert("Erro", "Erro de autenticação ao cadastrar!");
+      } else if (error.request) {
+        Alert.alert(
+          "Erro",
+          "Não foi possível conectar-se ao servidor. Verifique a API."
+        );
+      } else {
+        Alert.alert("Erro", "Erro inesperado: " + error.message);
+      }
+      console.error(error);
     }
   };
 
@@ -53,31 +65,78 @@ function AdicionarHabito({ navigation }) {
             <Text style={styles.texto}>Título do Hábito</Text>
             <TextInput
               style={styles.input}
-              value={tituloHabito}
-              onChangeText={setTituloHabito}
+              value={titulo}
+              onChangeText={setTitulo}
             />
 
             <Text style={styles.texto}>Escolher Ícone</Text>
             <View style={styles.containerIcone}>
               <View style={styles.containerMenor1}>
-                {[...Array(5)].map((_, i) => (
-                  <View key={i} style={styles.circulo}>
+               
+                  <View  style={styles.circulo}>
                     <Image
                       source={require("../../res/img/icon_livro.png")}
                       style={styles.imagem}
                     />
                   </View>
-                ))}
+                  <View  style={styles.circulo}>
+                    <Image
+                      source={require("../../res/img/icon_copo.png")}
+                      style={styles.imagem}
+                    />
+                  </View>
+                  <View  style={styles.circulo}>
+                    <Image
+                      source={require("../../res/img/icon_halter.png")}
+                      style={styles.imagem}
+                    />
+                  </View>
+                  <View  style={styles.circulo}>
+                    <Image
+                      source={require("../../res/img/icon_reciclagem.png")}
+                      style={styles.imagem}
+                    />
+                  </View>
+                  <View  style={styles.circulo}>
+                    <Image
+                      source={require("../../res/img/icon_camera.png")}
+                      style={styles.imagem}
+                    />
+                  </View>
+               
               </View>
               <View style={styles.containerMenor2}>
-                {[...Array(5)].map((_, i) => (
-                  <View key={i} style={styles.circulo}>
+                
+                  <View  style={styles.circulo}>
                     <Image
-                      source={require("../../res/img/icon_livro.png")}
+                      source={require("../../res/img/icon_verdura.png")}
                       style={styles.imagem}
                     />
                   </View>
-                ))}
+                  <View  style={styles.circulo}>
+                    <Image
+                      source={require("../../res/img/icon_dormir.png")}
+                      style={styles.imagem}
+                    />
+                  </View>
+                  <View  style={styles.circulo}>
+                    <Image
+                      source={require("../../res/img/icon_vassoura.png")}
+                      style={styles.imagem}
+                    />
+                  </View>
+                  <View  style={styles.circulo}>
+                    <Image
+                      source={require("../../res/img/icon_fruta.png")}
+                      style={styles.imagem}
+                    />
+                  </View>
+                  <View  style={styles.circulo}>
+                    <Image
+                      source={require("../../res/img/icon_folha.png")}
+                      style={styles.imagem}
+                    />
+                  </View>
               </View>
             </View>
 
@@ -87,14 +146,14 @@ function AdicionarHabito({ navigation }) {
                 <TouchableOpacity
                   style={[
                     styles.freq,
-                    frequenciaSelecionada === "diariamente" && styles.freqSelecionado,
+                    frequencia === "diariamente" && styles.freqSelecionado,
                   ]}
-                  onPress={() => setFrequenciaSelecionada("diariamente")}
+                  onPress={() => setFrequencia("diariamente")}
                 >
                   <Text
                     style={[
                       styles.textoFreq,
-                      frequenciaSelecionada === "diariamente" && styles.textoFreqSelecionado,
+                      frequencia === "diariamente" && styles.textoFreqSelecionado,
                     ]}
                   >
                     Diariamente
@@ -104,14 +163,14 @@ function AdicionarHabito({ navigation }) {
                 <TouchableOpacity
                   style={[
                     styles.freq,
-                    frequenciaSelecionada === "personalizado" && styles.freqSelecionado,
+                    frequencia === "personalizado" && styles.freqSelecionado,
                   ]}
-                  onPress={() => setFrequenciaSelecionada("personalizado")}
+                  onPress={() => setFrequencia("personalizado")}
                 >
                   <Text
                     style={[
                       styles.textoFreq,
-                      frequenciaSelecionada === "personalizado" && styles.textoFreqSelecionado,
+                      frequencia === "personalizado" && styles.textoFreqSelecionado,
                     ]}
                   >
                     Personalizado
@@ -119,20 +178,18 @@ function AdicionarHabito({ navigation }) {
                 </TouchableOpacity>
               </View>
 
-              
-
               <View style={styles.linhaFreq2}>
                 <TouchableOpacity
                   style={[
                     styles.freq,
-                    frequenciaSelecionada === "fimDeSemana" && styles.freqSelecionado,
+                    frequencia === "fimDeSemana" && styles.freqSelecionado,
                   ]}
-                  onPress={() => setFrequenciaSelecionada("fimDeSemana")}
+                  onPress={() => setFrequencia("fimDeSemana")}
                 >
                   <Text
                     style={[
                       styles.textoFreq,
-                      frequenciaSelecionada === "fimDeSemana" && styles.textoFreqSelecionado,
+                      frequencia === "fimDeSemana" && styles.textoFreqSelecionado,
                     ]}
                   >
                     Fim de Semana
@@ -142,14 +199,14 @@ function AdicionarHabito({ navigation }) {
                 <TouchableOpacity
                   style={[
                     styles.freq,
-                    frequenciaSelecionada === "segSex" && styles.freqSelecionado,
+                    frequencia === "segSex" && styles.freqSelecionado,
                   ]}
-                  onPress={() => setFrequenciaSelecionada("segSex")}
+                  onPress={() => setFrequencia("segSex")}
                 >
                   <Text
                     style={[
                       styles.textoFreq,
-                      frequenciaSelecionada === "segSex" && styles.textoFreqSelecionado,
+                      frequencia === "segSex" && styles.textoFreqSelecionado,
                     ]}
                   >
                     Seg à Sex
@@ -158,7 +215,7 @@ function AdicionarHabito({ navigation }) {
               </View>
             </View>
 
-            <TouchableOpacity onPress={salvarHabito}>
+            <TouchableOpacity onPress={handleCadastrarHabito}>
               <View style={styles.containerBotao}>
                 <LinearGradient
                   colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
@@ -178,12 +235,33 @@ function AdicionarHabito({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  cabecalho: { width: "100%", height: "25%", alignItems: "center", justifyContent: "center" },
-  titulo: { color: "#FFF9F9", fontSize: 23 },
-  texto: { fontSize: 17, color: "#1E1E1E", marginTop: 5 },
-  textoFreq: { fontSize: 15, color: "#1E1E1E" },
-  textoFreqSelecionado: { color: "#fff" },
-  containerConteudo: { flex: 1, padding: 25 },
+  cabecalho: {
+    width: "100%",
+    height: "25%",
+    alignItems: "center",
+    justifyContent: "center"
+  },
+  titulo: {
+    color: "#FFF9F9",
+    fontSize: 23
+  },
+  texto: {
+    fontSize: 17,
+    color: "#1E1E1E",
+    marginTop: 5
+  },
+  textoFreq: {
+    fontSize: 15,
+    color: "#1E1E1E"
+  },
+  textoFreqSelecionado: {
+    color: "#fff"
+  },
+  containerConteudo: {
+    flex: 1,
+    padding: 25
+    
+  },
   input: {
     height: 50,
     width: "100%",
@@ -194,21 +272,91 @@ const styles = StyleSheet.create({
     backgroundColor: "#ff6b9f87",
     marginTop: 10,
   },
-  containerIcone: { width: "100%", height: "25%", backgroundColor: "#9966cc7a", borderRadius: 20, marginTop: 10, alignItems: "center", justifyContent: "center" },
-  containerMenor1: { width: "100%", flexDirection: "row", marginBottom: 5 },
-  containerMenor2: { width: "100%", flexDirection: "row" },
-  circulo: { width: 50, height: 50, borderRadius: 25, backgroundColor: "#9966CC", alignItems: "center", justifyContent: "center", marginHorizontal: 5 },
-  imagem: { width: 30, height: 30, tintColor: "#fff" },
-  containerFreq: { width: "100%", marginTop: 10 },
-  linhaFreq1: { width: "100%", flexDirection: "row", marginBottom: 7 },
-  linhaFreq2: { width: "100%", flexDirection: "row", marginTop: 8 },
-  freq: { flex: 1, height: 48, backgroundColor: "#C3E6F7", borderRadius: 10, alignItems: "center", justifyContent: "center", marginHorizontal: 5 },
-  freqSelecionado: { backgroundColor: "#9966CC" },
-  botaoAdicionar: { borderRadius: 30, height: 50, width: "80%", alignItems: "center", justifyContent: "center" },
-  containerBotao: { width: "100%", alignItems: "center", justifyContent: "center", marginTop: 30 },
-  textoBotao: { fontSize: 18, color: "#FFF9F9", fontWeight: "bold" },
-  dropdown: { marginTop: 10, backgroundColor: "#f9f9f9", borderRadius: 8, padding: 10 },
-  label: { marginBottom: 5 },
+  containerIcone: {
+    width: "100%",
+    height: "25%",
+    backgroundColor: "#9966cc7a",
+    borderRadius: 20,
+    marginTop: 10,
+    alignItems: "center",
+    justifyContent: "center"
+  },
+  containerMenor1: {
+    width: "100%",
+    flexDirection: "row",
+    marginBottom: 5
+  },
+  containerMenor2: {
+    width: "100%",
+    flexDirection: "row"
+  },
+  circulo: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: "#9966CC",
+    alignItems: "center",
+    justifyContent: "center",
+    marginHorizontal: 5
+  },
+  imagem: {
+    width: 30,
+    height: 30,
+    // tintColor: "#fff"
+  },
+  containerFreq: {
+    width: "100%",
+    marginTop: 10
+  },
+  linhaFreq1: {
+    width: "100%",
+    flexDirection: "row",
+    marginBottom: 7
+  },
+  linhaFreq2: {
+    width: "100%",
+    flexDirection: "row",
+    marginTop: 1
+  },
+  freq: {
+    flex: 1,
+    height: 48,
+    backgroundColor: "#C3E6F7",
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+    marginHorizontal: 3
+  },
+  freqSelecionado: {
+    backgroundColor: "#9966CC"
+  },
+  botaoAdicionar: {
+    borderRadius: 30,
+    height: 50,
+    width: "80%",
+    alignItems: "center",
+    justifyContent: "center"
+  },
+  containerBotao: {
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 30
+  },
+  textoBotao: {
+    fontSize: 18,
+    color: "#FFF9F9",
+    fontWeight: "bold"
+  },
+  dropdown: {
+    marginTop: 10,
+    backgroundColor: "#f9f9f9",
+    borderRadius: 8,
+    padding: 10
+  },
+  label: {
+    marginBottom: 5
+  },
 });
 
 export default AdicionarHabito;

@@ -9,6 +9,7 @@ import Historico from "./src/screens/Historico";
 import Home from "./src/screens/Home";
 import Rotas from "./src/components/Rotas"; 
 
+
 const Stack = createNativeStackNavigator();
 
 function App() {

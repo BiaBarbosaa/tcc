@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import Icon from '@react-native-vector-icons/ionicons'; 
+import Icon from '@react-native-vector-icons/ionicons';
 import axios from 'axios';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 function Login({ navigation }) {
     const [email, setEmail] = useState("");
@@ -25,8 +26,14 @@ function Login({ navigation }) {
                 senha
             });
 
+            // console.log(response.data.usuario.id);
+            // AsyncStorage.setItem("id",response) 
+            const idUsuario = response.data.usuario.id;
+            console.log(idUsuario);
+            await AsyncStorage.setItem("id", String(idUsuario))
+
             if (response.status === 200) {
-                Alert.alert("Sucesso", response.data.msg);
+
                 navigation.navigate("Home", { usuario: response.data.usuario });
             }
         } catch (error) {
@@ -126,7 +133,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 25,
         paddingHorizontal: 20,
-        paddingRight: 50, 
+        paddingRight: 50,
         fontSize: 16,
         color: "#FFF9F9",
     },
@@ -140,7 +147,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: 15, 
+        marginTop: 15,
     },
     titulo: {
         fontSize: 30,
