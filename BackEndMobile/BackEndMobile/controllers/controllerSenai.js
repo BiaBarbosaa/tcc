@@ -57,7 +57,7 @@ const controllerSenai = {
 
 
 
- 
+
     // listar habitos por usuario id
     listarHabitoPorIDUsuario: async (req, res) => {
         const { usuario_id } = req.params; // ou req.body, dependendo da rota
@@ -75,80 +75,86 @@ const controllerSenai = {
             res.status(500).json({ error: "Erro ao obter a lista de hábitos" });
         }
     },
+    // listar todos os hábitos
+    listarTodosHabitos: async (req, res) => {
+        try {
+            const habitos = await modelSenai.listarTodosHabitos();
 
+            if (habitos.length > 0) {
+                res.status(200).json(habitos);
+            } else {
+                res.status(200).json([]);
+            }
+        } catch (erro) {
+            console.error('Erro ao listar hábitos:', erro);
+            res.status(500).json({ error: "Erro ao obter lista de hábitos" });
+        }
+    },
 
+ // listar habitos por ID
+ listarHabitoID: async (req, res) => {
+    const { id } = req.params; 
 
+    try {
+        const habitos = await modelSenai.listarHabitoID(id);
 
+        if (habitos.length > 0) {
+            res.status(200).json(habitos);
+        } else {
+            res.status(200).json([]); // retorna array vazio se não tiver hábitos
+        }
+    } catch (erro) {
+        console.error('Erro ao listar hábitos:', erro);
+        res.status(500).json({ error: "Erro ao obter a lista de hábitos" });
+    }
+},
+    // atualizar habito
+    atualizarHabito: async (req, res) => {
+        const { titulo, frequencia} = req.body;
 
+        try {
+            const consulta = await modelSenai.listarHabitoID(req.params.id);
 
-
-
-
-
-
-
-
-
-
-
-    //listar
-    // listarHabito: async (req, res) => {
-    //     try {
-    //         const cadastrar_habito = await modelSenai.listarHabito();
-    //         res.status(200).json(cadastrar_habito);
-    //     }
-    //     catch (erro) {
-    //         res.status(500).json({ error: "Erro ao obter a lista de habitos" });
-    //     }
-    // },
-
-
-    // atualizar
-    // atualizarHabito: async (req, res) => {
-    //     const { titulo, frequencia} = req.body;
-
-    //     try {
-    //         const consulta = await modelSenai.listarHabitoPorID(req.params.id);
-
-    //         if (consulta.length > 0) {
-    //             await modelSenai.atualizar(titulo, frequencia,  req.params.id);
-    //             res.status(200).json({ msg: "Dados atualizados com sucesso!!!" });
-    //         }
-    //         else {
-    //             res.status(404).json({ msg: `O ID ${req.params.id} não existe na base de dados` })
-    //         }
-    //     }
-    //     catch (erro) {
-    //         res.status(500).json({ error: 'Erro ao tentar atualizar' });
-    //     }
-    // },
+            if (consulta.length > 0) {
+                await modelSenai.atualizarHabito(titulo, frequencia,  req.params.id);
+                res.status(200).json({ msg: "Dados atualizados com sucesso!!!" });
+            }
+            else {
+                res.status(404).json({ msg: `O ID ${req.params.id} não existe na base de dados` })
+            }
+        }
+        catch (erro) {
+            console.log(erro)
+            res.status(500).json({ error: 'Erro ao tentar atualizar' });
+        }
+    },
 
     //deletar
-    // deletarHabito: async (req, res) => {
-    //     try {
+    deletarHabito: async (req, res) => {
+        try {
 
-    //         const consulta = await modelSenai.listarHabitoPorID(req.params.id)
+            const consulta = await modelSenai.listarHabitoID(req.params.id)
 
-    //         if (consulta.length > 0) {
+            if (consulta.length > 0) {
 
-    //             const resultado = await modelSenai.deletarHabito(req.params.id);
+                const resultado = await modelSenai.deletarHabito(req.params.id);
 
-    //             if (resultado.affectedRows > 0) {
-    //                 res.status(204).end()
-    //             }
-    //             else {
-    //                 res.status(404).json({ msg: "Erro ao deletar o usuário" })
-    //             }
-    //         }
-    //         else {
-    //             res.status(404).json({ msg: "O ID não existe na base de dados" })
-    //         }
-    //     }
-    //     catch (erro) {
-    //         console.log(erro)
-    //         res.status(500).json({ error: 'Erro ao tentar deletar' });
-    //     }
-    // },
+                if (resultado.affectedRows > 0) {
+                    res.status(204).end()
+                }
+                else {
+                    res.status(404).json({ msg: "Erro ao deletar o usuário" })
+                }
+            }
+            else {
+                res.status(404).json({ msg: "O ID não existe na base de dados" })
+            }
+        }
+        catch (erro) {
+            console.log(erro)
+            res.status(500).json({ error: 'Erro ao tentar deletar' });
+        }
+    },
 };
 
 module.exports = controllerSenai;

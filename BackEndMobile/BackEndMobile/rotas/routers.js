@@ -7,10 +7,11 @@ router.post('/login', controllerSenai.loginUsuario); // rota de login
 router.post('/cadastrar', controllerSenai.cadastrarUsuario); // rota de cadastro
 router.post('/cadastrarHabito', controllerSenai.cadastrarHabito); // rota de cadastro habito
 router.get('/habitos/:usuario_id', controllerSenai.listarHabitoPorIDUsuario);//listar habitos por usuario id
+router.get('/habitos', controllerSenai.listarTodosHabitos);
+router.get('/habitosID/:id', controllerSenai.listarHabitoID);
+router.put('/atualizar/:id', controllerSenai.atualizarHabito);// atualizar habito
+router.delete('/deletarHabito/:id', controllerSenai.deletarHabito);//  deletar habito
 
-
-// router.delete('/deletarHabito/:id', controllerSenai.deletarHabito);//  deletar habito
-// router.put('/atualizar/:id', controllerSenai.atualizarHabito);// atualizar habito
 
 
 module.exports = router;

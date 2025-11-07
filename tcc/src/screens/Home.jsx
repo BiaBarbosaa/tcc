@@ -1,12 +1,16 @@
 // Fontes: https://www.youtube.com/watch?v=zkNADBWGtBQ&list=PLWXwBPsA4Gx0XmaS6Zpc-kwpmRb1un7m8&index=9 // calendario
-import React, { useState, useRef, useMemo } from "react";
+import React, { useState, useRef, useMemo, useEffect } from "react";
 import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity, FlatList } from 'react-native';
 import moment from 'moment';
 import Swiper from 'react-native-swiper';
+import axios from 'axios';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
 
 const { width } = Dimensions.get('window');
 
 function Home({ navigation }) {
+
     //parte dos dias
     // Swipers da semana e um dos dias
     const swiper = useRef(null);
@@ -18,9 +22,9 @@ function Home({ navigation }) {
     const [habitos, setHabitos] = useState([]); // lista de hábitos (vazia por enquanto, virá do backend)
 
     // cores usadas alternadamente nos hábitos
-    const cores = ['#FF6B9E', '#9966CC', '#89CFF0'];
+    // const cores = ['#FF6B9E', '#9966CC', '#89CFF0'];
 
-   
+
 
     // cria uma estrutura de 3 semanas para permitir deslizar entre elas
     const weeks = useMemo(() => {
@@ -30,12 +34,12 @@ function Home({ navigation }) {
             return Array.from({ length: 7 }).map((_, index) => {
                 const date = moment(start).add(adj, 'week').add(index, 'day');
                 return {
-                    weekday: date.format('ddd'), 
+                    weekday: date.format('ddd'),
                     date: date.toDate(),
                 };
             });
         });
-    }, [week]); 
+    }, [week]);
 
     const days = useMemo(() => {
         return [
@@ -105,12 +109,70 @@ function Home({ navigation }) {
             }
         }, 10);
     };
-    
+
     const handleDatePress = (date) => {
         setValue(date);
     };
-    
+
     const headerDate = getHeaderDate();
+
+    const carregarHabitos = async () => {
+        try {
+            const usuario_id = await AsyncStorage.getItem("id"); 
+            if (!usuario_id) {
+                console.log("Nenhum ID de usuário encontrado");
+                return;
+            }
+
+            const response = await axios.get(`http://10.0.2.2:3002/habitos/${usuario_id}`); 
+            const sortedData = response.data.sort((a, b) => a.id - b.id);
+            setHabitos(sortedData);
+        } catch (error) {
+            console.error("Erro ao carregar hábitos:", error);
+        }
+    };
+
+    useEffect(() => {
+        carregarHabitos();
+    }, []);
+    const handleEditar = (id) => {
+        navigation.navigate('EditarHabito', { id });
+      };
+
+    const renderHabito = ({ item }) => (
+        <TouchableOpacity
+            style={styles.receitaCard}
+            activeOpacity={0.7}
+            onPress={() => handleEditar(item.id)}
+
+        >
+            <View style={styles.receitaContent}>
+                <View style={styles.receitaInfo}>
+                    <Text style={styles.receitaNome}>
+                        {item.titulo}
+                    </Text>
+                    <View style={styles.receitaDetalhes}>
+                        <Text style={styles.receitaTempo}>Tempo de preparo: {item.frequencia}</Text>
+                    </View>
+                </View>
+
+                <View style={styles.acoesBotoes}>
+                    <TouchableOpacity
+                        style={styles.botaoAcao}
+                        onPress={() => handleEditar(item.id)}
+                    >
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                        style={styles.botaoAcao}
+                        onPress={() => handleExcluir(item.id, item.nome)}
+                    >
+                    </TouchableOpacity>
+                </View>
+            </View>
+        </TouchableOpacity>
+    );
+
+
 
     return (
         <SafeAreaView style={styles.safeArea}>
@@ -180,14 +242,20 @@ function Home({ navigation }) {
                             ) : (
                                 <FlatList
                                     data={habitos}
-                                    keyExtractor={(item) => item.id.toString()}
-                                    renderItem={({ item, index }) => (
-                                        <View style={[styles.cardHabito, { backgroundColor: cores[index % cores.length] }]}>
-                                            <Text style={styles.textHabito}>{item.titulo}</Text>
-                                            <Text style={styles.freqHabito}>{item.frequencia}</Text>
-                                        </View>
-                                    )}
+                                    renderItem={renderHabito}
+                                    keyExtractor={item => item.id.toString()}
+                                    showsVerticalScrollIndicator={false}
                                 />
+                                // <FlatList
+                                //     data={habitos}
+                                //     keyExtractor={(item) => item.id.toString()}
+                                //     renderItem={({ item, index }) => (
+                                //         <View style={[styles.cardHabito, { backgroundColor: cores[index % cores.length] }]}>
+                                //             <Text style={styles.textHabito}>{item.titulo}</Text>
+                                //             <Text style={styles.freqHabito}>{item.frequencia}</Text>
+                                //         </View>
+                                //     )}
+                                // />
                             )}
                         </View>
                     ))}
@@ -202,7 +270,7 @@ const styles = StyleSheet.create({
     container: { flex: 1 },
     header: {
         paddingHorizontal: 16,
-       // backgroundColor: '#34ff30',
+        // backgroundColor: '#34ff30',
         minHeight: 50,
         alignItems: "center",
         justifyContent: "center",
@@ -228,7 +296,7 @@ const styles = StyleSheet.create({
     picker: {
         maxHeight: 74,
         paddingVertical: 12,
-      //  backgroundColor: '#f5df6f'
+        //  backgroundColor: '#f5df6f'
     },
     itemRow: {
         width, flexDirection: 'row',
@@ -278,7 +346,7 @@ const styles = StyleSheet.create({
     },
     placeholderInset: {
         borderWidth: 2,
-      //  borderColor: '#38f200',
+        //  borderColor: '#38f200',
         borderStyle: 'dashed',
         borderRadius: 9,
         padding: 20,
@@ -326,7 +394,7 @@ const styles = StyleSheet.create({
     header: {
         paddingHorizontal: 16,
         //  marginBottom: 20,
-       // backgroundColor: '#34ff30',
+        // backgroundColor: '#34ff30',
         minHeight: 50,
         alignItems: "center",
         justifyContent: "center",
@@ -360,7 +428,7 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
         flexDirection: 'row',
         alignItems: 'center',
-     //  backgroundColor: '#f5df6f',
+        //  backgroundColor: '#f5df6f',
 
     },
     footer: {
@@ -383,7 +451,7 @@ const styles = StyleSheet.create({
         borderColor: '#e3e3e3',
         flexDirection: 'column',
         alignItems: 'center',
-     //   backgroundColor: '#4ccfff',
+        //   backgroundColor: '#4ccfff',
     },
     itemActive: {
         backgroundColor: '#111',
@@ -459,6 +527,56 @@ const styles = StyleSheet.create({
         fontWeight: '600',
         color: '#fff',
     },
+    ///////
+    receitaCard: {
+        backgroundColor: "#ff0682",
+        borderRadius: 20,
+        borderWidth: 1,
+        borderColor: '#EBEBEB',
+        marginBottom: 12,
+        elevation: 2,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.1,
+        shadowRadius: 2,
+      },
+      receitaContent: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        padding: 15,
+      },
+      receitaInfo: {
+        flex: 1,
+      },
+      receitaNome: {
+        fontSize: 20,
+        fontWeight: "semi-bold",
+        color: "#000",
+        marginBottom: 5,
+      },
+      receitaDetalhes: {
+        flexDirection: 'row',
+        alignItems: 'center',
+      },
+      receitaTempo: {
+        fontSize: 13,
+        color: "#697474",
+        marginLeft: 5,
+      },
+      acoesBotoes: {
+        flexDirection: 'row',
+        gap: 8,
+      },
+      botaoAcao: {
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        backgroundColor: "#F8F8F8",
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderWidth: 1,
+        borderColor: '#EBEBEB',
+      },
 });
 
 export default Home;

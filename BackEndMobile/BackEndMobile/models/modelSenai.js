@@ -44,39 +44,53 @@ const modelSenai = {
         }
     },
 
-// listar habitos por usuario id
-listarHabitoPorIDUsuario: async (usuario_id) => {
-    try {
-        const result = await executeQuery(
-            'SELECT id, titulo, frequencia FROM cadastrar_habito WHERE usuario_id = ?',
-            [usuario_id]
-        );
+    // listar habitos por usuario id
+    listarHabitoPorIDUsuario: async (usuario_id) => {
+        try {
+            const result = await executeQuery(
+                'SELECT id, titulo, frequencia FROM cadastrar_habito WHERE usuario_id = ?',
+                [usuario_id]
+            );
+            return result;
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    // listar todos os hábitos
+    listarTodosHabitos: async () => {
+        try {
+            const result = await executeQuery(
+                "SELECT id, usuario_id, titulo, frequencia FROM cadastrar_habito"
+            );
+            return result;
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    //Listar habito por ID
+    listarHabitoID: async (id) => {
+        return await executeQuery('SELECT * FROM cadastrar_habito WHERE id=?', [id]);
+    },
+
+    //Atualizar habito
+    atualizarHabito: async (titulo, frequencia, id) => {
+        try {
+            const result = await executeQuery("UPDATE cadastrar_habito SET  titulo=?, frequencia=? WHERE id=?",
+                [titulo, frequencia,id])
+            return result;
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    //Deletar habito
+    deletarHabito: async (id) => {
+        const result = await executeQuery("DELETE FROM cadastrar_habito WHERE id=?", [id])
         return result;
-    } catch (error) {
-        throw error;
-    }
-},
 
-
-
-
-    //Atualizar
-    // atualizarHabito: async (titulo, frequencia, id) => {
-    //     try {
-    //         const result = await executeQuery("UPDATE cadastrar_habito SET  titulo=?, frequencia=? WHERE id=?",
-    //             [titulo, frequencia,id])
-    //         return result;
-    //     } catch (error) {
-    //         throw error;
-    //     }
-    // },
-
-    //Deletar
-    // deletarHabito: async (id) => {
-    //     const result = await executeQuery("DELETE FROM cadastrar_habito WHERE id=?", [id])
-    //     return result;
-
-    // },
+    },
 };
 
 module.exports = modelSenai;
