@@ -28,7 +28,6 @@ function AdicionarHabito({ navigation }) {
       const response = await axios.post( "http://10.0.2.2:3002/cadastrarHabito", formData );
 
       if (response.status === 201) {
-        Alert.alert("Sucesso", "Cadastro efetuado com sucesso!");
         setTitulo("");
         setFrequencia("");
         navigation.navigate("Home");

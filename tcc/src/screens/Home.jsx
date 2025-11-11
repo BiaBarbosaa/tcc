@@ -5,6 +5,8 @@ import moment from 'moment';
 import Swiper from 'react-native-swiper';
 import axios from 'axios';
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useFocusEffect } from '@react-navigation/native'; 
+import LinearGradient from "react-native-linear-gradient";
 
 
 const { width } = Dimensions.get('window');
@@ -21,8 +23,7 @@ function Home({ navigation }) {
     const [value, setValue] = useState(new Date()); // data atual selecionada
     const [habitos, setHabitos] = useState([]); // lista de hábitos (vazia por enquanto, virá do backend)
 
-    // cores usadas alternadamente nos hábitos
-    // const cores = ['#FF6B9E', '#9966CC', '#89CFF0'];
+   
 
 
 
@@ -118,13 +119,13 @@ function Home({ navigation }) {
 
     const carregarHabitos = async () => {
         try {
-            const usuario_id = await AsyncStorage.getItem("id"); 
+            const usuario_id = await AsyncStorage.getItem("id");
             if (!usuario_id) {
                 console.log("Nenhum ID de usuário encontrado");
                 return;
             }
 
-            const response = await axios.get(`http://10.0.2.2:3002/habitos/${usuario_id}`); 
+            const response = await axios.get(`http://10.0.2.2:3002/habitos/${usuario_id}`);
             const sortedData = response.data.sort((a, b) => a.id - b.id);
             setHabitos(sortedData);
         } catch (error) {
@@ -132,46 +133,36 @@ function Home({ navigation }) {
         }
     };
 
-    useEffect(() => {
-        carregarHabitos();
-    }, []);
+    useFocusEffect(
+        React.useCallback(() => {
+            carregarHabitos();
+        }, [])
+    );
     const handleEditar = (id) => {
         navigation.navigate('EditarHabito', { id });
-      };
+    };
+ // cores usadas alternadamente nos hábitos
+ const cores = ['#FFAECA', '#C3E6F7', '#C4A6E1'];
 
-    const renderHabito = ({ item }) => (
-        <TouchableOpacity
-            style={styles.receitaCard}
-            activeOpacity={0.7}
-            onPress={() => handleEditar(item.id)}
-
-        >
-            <View style={styles.receitaContent}>
-                <View style={styles.receitaInfo}>
-                    <Text style={styles.receitaNome}>
-                        {item.titulo}
-                    </Text>
-                    <View style={styles.receitaDetalhes}>
-                        <Text style={styles.receitaTempo}>Tempo de preparo: {item.frequencia}</Text>
+    const renderHabito = ({ item, index }) => {
+        const corFundo = cores[index % cores.length]; // Repete a cada 3
+    
+        return (
+            <TouchableOpacity
+                style={[styles.receitaCard, { backgroundColor: corFundo }]}
+                activeOpacity={0.7}
+                onPress={() => handleEditar(item.id)}
+            >
+                <View style={styles.receitaContent}>
+                    <View style={styles.receitaInfo}>
+                        <Text style={styles.habitoNome}>
+                            {item.titulo}
+                        </Text>
                     </View>
                 </View>
-
-                <View style={styles.acoesBotoes}>
-                    <TouchableOpacity
-                        style={styles.botaoAcao}
-                        onPress={() => handleEditar(item.id)}
-                    >
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        style={styles.botaoAcao}
-                        onPress={() => handleExcluir(item.id, item.nome)}
-                    >
-                    </TouchableOpacity>
-                </View>
-            </View>
-        </TouchableOpacity>
-    );
-
+            </TouchableOpacity>
+        );
+    };
 
 
     return (
@@ -229,33 +220,41 @@ function Home({ navigation }) {
                                 <View style={styles.placeholder}>
                                     <View style={styles.placeholderInset}>
                                         <Text style={styles.placeholderText}>
-                                            Nenhum hábito cadastrado ainda. Adicione um novo!
+                                            Ei, você ainda não tem nenhum hábito por aqui...
                                         </Text>
-                                        <TouchableOpacity
-                                            style={styles.btnAdd}
-                                            onPress={() => navigation.navigate("AdicionarHabito")}
-                                        >
-                                            <Text style={styles.btnText}>+ Novo Hábito</Text>
+                                       
+
+                                        <View style={styles.containerBtnText}>
+                                        <Text style={styles.placeholderText}>Toque no</Text>
+                                        <TouchableOpacity  onPress={() => navigation.navigate("AdicionarHabito")}>
+                                            <View style={styles.containerBotao}>
+                                                <LinearGradient
+                                                    colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
+                                                    start={{ x: 1, y: 0 }}
+                                                    end={{ x: 1, y: 1 }}
+                                                    style={styles.botaoAdicionar}
+                                                >
+                                                                      <Text style={styles.textoBotao}>+</Text>
+                                                    
+                                                </LinearGradient>
+                                                
+                                            </View>
                                         </TouchableOpacity>
+                                        <Text style={styles.placeholderText}>para começar!</Text>
+
+                                        </View>
+
+
                                     </View>
                                 </View>
                             ) : (
                                 <FlatList
-                                    data={habitos}
-                                    renderItem={renderHabito}
-                                    keyExtractor={item => item.id.toString()}
-                                    showsVerticalScrollIndicator={false}
-                                />
-                                // <FlatList
-                                //     data={habitos}
-                                //     keyExtractor={(item) => item.id.toString()}
-                                //     renderItem={({ item, index }) => (
-                                //         <View style={[styles.cardHabito, { backgroundColor: cores[index % cores.length] }]}>
-                                //             <Text style={styles.textHabito}>{item.titulo}</Text>
-                                //             <Text style={styles.freqHabito}>{item.frequencia}</Text>
-                                //         </View>
-                                //     )}
-                                // />
+                                data={habitos}
+                                renderItem={renderHabito}
+                                keyExtractor={item => item.id.toString()}
+                                showsVerticalScrollIndicator={false}
+                            />
+                             
                             )}
                         </View>
                     ))}
@@ -352,18 +351,34 @@ const styles = StyleSheet.create({
         padding: 20,
         alignItems: 'center'
     },
-    placeholderText: {
-        fontSize: 16,
-        color: '#de1b1b',
-        textAlign: 'center',
-        marginBottom: 10
-    },
-    btnAdd: {
-        backgroundColor: '#007aff',
-        paddingHorizontal: 16,
-        paddingVertical: 10,
-        borderRadius: 8
-    },
+    // placeholderText: {
+    //     fontSize: 16,
+    //     color: '#1E1E1E',
+    //     textAlign: 'center',
+    //     marginBottom: 10
+    // },
+    containerBotao: {
+        width: "100%",
+        alignItems: "center",
+        justifyContent: "center",
+        marginTop: 30
+      },
+      containerBtnText:{
+     //   backgroundColor: '#8a0505',
+        width:250,
+      },
+      botaoAdicionar: {
+        borderRadius: 50,
+        height: 50,
+        width: 50,
+        alignItems: "center",
+        justifyContent: "center"
+      },
+      textoBotao: {
+        fontSize: 25,
+        color: "#FFF9F9",
+      },
+      
     btnText: {
         color: '#fff',
         fontWeight: 'bold'
@@ -492,32 +507,35 @@ const styles = StyleSheet.create({
         backgroundColor: 'transparent',
     },
     placeholderInset: {
-        borderWidth: 4,
-        borderColor: '#38f200',
-        borderStyle: 'dashed',
-        borderRadius: 9,
+        // borderWidth: 4,
+        // borderColor: '#38f200',
+        // borderStyle: 'dashed',
+        // borderRadius: 9,
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
         padding: 20,
     },
     placeholderText: {
-        fontSize: 16,
-        color: '#de1b1b',
-        textAlign: 'center',
+        fontSize: 25,
+        color: '#6C6C6C',
+        textAlign: 'start',
+        // backgroundColor: '#007aff',
+        width: 250,
+        fontWeight:'500'
     },
     /** Button */
-    btn: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderRadius: 8,
-        paddingVertical: 10,
-        paddingHorizontal: 20,
-        borderWidth: 1,
-        backgroundColor: '#007aff',
-        borderColor: '#007aff',
-    },
+    // btn: {
+    //     flexDirection: 'row',
+    //     alignItems: 'center',
+    //     justifyContent: 'center',
+    //     borderRadius: 8,
+    //     paddingVertical: 10,
+    //     paddingHorizontal: 20,
+    //     borderWidth: 1,
+    //     backgroundColor: '#ff0084',
+    //     borderColor: '#007aff',
+    // },
     btnIcon: {
         marginRight: 6,
     },
@@ -531,43 +549,38 @@ const styles = StyleSheet.create({
     receitaCard: {
         backgroundColor: "#ff0682",
         borderRadius: 20,
-        borderWidth: 1,
-        borderColor: '#EBEBEB',
         marginBottom: 12,
-        elevation: 2,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.1,
-        shadowRadius: 2,
-      },
-      receitaContent: {
+        height:90,
+       
+    },
+    receitaContent: {
         flexDirection: 'row',
         alignItems: 'center',
         padding: 15,
-      },
-      receitaInfo: {
+    },
+    receitaInfo: {
         flex: 1,
-      },
-      receitaNome: {
+    },
+    habitoNome: {
         fontSize: 20,
-        fontWeight: "semi-bold",
+        fontWeight:"black",
         color: "#000",
         marginBottom: 5,
-      },
-      receitaDetalhes: {
+    },
+    receitaDetalhes: {
         flexDirection: 'row',
         alignItems: 'center',
-      },
-      receitaTempo: {
+    },
+    receitaTempo: {
         fontSize: 13,
         color: "#697474",
         marginLeft: 5,
-      },
-      acoesBotoes: {
+    },
+    acoesBotoes: {
         flexDirection: 'row',
         gap: 8,
-      },
-      botaoAcao: {
+    },
+    botaoAcao: {
         width: 36,
         height: 36,
         borderRadius: 18,
@@ -576,7 +589,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         borderWidth: 1,
         borderColor: '#EBEBEB',
-      },
+    },
 });
 
 export default Home;

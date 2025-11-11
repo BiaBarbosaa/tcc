@@ -13,7 +13,7 @@ function Perfil({ navigation }) {
                     start={{ x: 1, y: 0 }}
                     end={{ x: 0, y: 1 }}
                     style={styles.cabecalho}>
-                    <Text style={styles.titulo}>Perfil</Text>
+                    <Text style={styles.titulo}>Seu Perfil</Text>
                 </LinearGradient>
                 <View style={styles.containerConteudo}>
                     
