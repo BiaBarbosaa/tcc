@@ -5,45 +5,69 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-function EditarHabito({ navigation,route }) {
-    const [titulo, setTitulo] = useState("");
-    const [frequencia, setFrequencia] = useState("");
-    const [diasSelecionados, setDiasSelecionados] = useState([]);
+function EditarHabito({ navigation, route }) {
+  const [titulo, setTitulo] = useState("");
+  const [frequencia, setFrequencia] = useState("");
+  const id = route.params.id;
 
-    const id = route.params.id;
+  console.log("ID recebido:", id);
 
-    console.log(id); 
+  // 🔹 Função para editar hábito
+  const handleEditar = () => {
+    if (!titulo || !frequencia) {
+      Alert.alert("Erro", "Por favor, preencha todos os campos.");
+      return;
+    }
 
-    const handleEditar = () => {
-        if (!titulo || !frequencia) {
-            Alert.alert('Erro', 'Por favor, preencha todos os campos.');
-            return;
+    const data = { titulo, frequencia };
+
+    axios
+      .patch(`http://10.0.2.2:3002/atualizar/${id}`, data)
+      .then(() => {
+        Alert.alert("Sucesso", "Hábito atualizado com sucesso!");
+        setTitulo("");
+        setFrequencia("");
+        navigation.navigate("Home");
+      })
+      .catch((error) => {
+        console.log(error);
+        if (error.response && error.response.status === 404) {
+          Alert.alert("Erro", "ID de hábito não encontrado na base de dados.");
+        } else {
+          Alert.alert(
+            "Erro",
+            "Ocorreu um erro ao atualizar o hábito. Por favor, tente novamente."
+          );
         }
+      });
+  };
 
-        const data = {
-            titulo,
-            frequencia,
-        };
-
-        axios.patch(`http://10.0.2.2:3001/atualizar/${id}`, data)
-            .then(response => {
-                Alert.alert('Sucesso', 'Habito atualizado com sucesso!');
-                setTitulo('');
-                setFrequencia('');
-
-                navigation.navigate('Home');
-            })
-            .catch(error => {
-                if (error.response && error.response.status === 404) {
-                    console.log(error);
-                    Alert.alert('Erro', 'ID de usuário não encontrado na base de dados.');
-                } else {
-                    console.log(error);
-
-                    Alert.alert('Erro', 'Ocorreu um erro ao atualizar o usuário. Por favor, tente novamente.');
-                }
-            });
-    };
+  // 🔹 Função para excluir hábito
+  const handleExcluir = () => {
+    Alert.alert(
+      "Confirmar Exclusão",
+      "Tem certeza que deseja excluir este hábito?",
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Excluir",
+          style: "destructive",
+          onPress: () => {
+            axios
+              .delete(`http://10.0.2.2:3002/deletarHabito/${id}`)
+              .then(() => {
+                Alert.alert("Sucesso", "Hábito excluído com sucesso!");
+                navigation.navigate("Home");
+              })
+              .catch((error) => {
+                console.log(error);
+                Alert.alert("Erro", "Erro ao excluir hábito.");
+              });
+          },
+        },
+      ]
+    );
+  };
 
     return (
         <ScrollView>
@@ -226,11 +250,11 @@ function EditarHabito({ navigation,route }) {
                             </TouchableOpacity>
 
                             <TouchableOpacity
-                                style={[styles.botaoAdicionar, styles.botaoCancelar]}
-                                onPress={() => navigation.goBack()}
-                            >
-                                <Text style={styles.textoBotao}>Excluir</Text>
-                            </TouchableOpacity>
+                style={[styles.botaoAdicionar, styles.botaoCancelar]}
+                onPress={handleExcluir}
+              >
+                <Text style={styles.textoBotao}>Excluir</Text>
+              </TouchableOpacity>
                         </View>
 
 

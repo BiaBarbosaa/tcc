@@ -9,7 +9,7 @@ router.post('/cadastrarHabito', controllerSenai.cadastrarHabito); // rota de cad
 router.get('/habitos/:usuario_id', controllerSenai.listarHabitoPorIDUsuario);//listar habitos por usuario id
 router.get('/habitos', controllerSenai.listarTodosHabitos);
 router.get('/habitosID/:id', controllerSenai.listarHabitoID);
-router.put('/atualizar/:id', controllerSenai.atualizarHabito);// atualizar habito
+router.patch('/atualizar/:id', controllerSenai.atualizarHabito);
 router.delete('/deletarHabito/:id', controllerSenai.deletarHabito);//  deletar habito
 
 
