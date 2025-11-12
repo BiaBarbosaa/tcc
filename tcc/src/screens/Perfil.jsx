@@ -5,7 +5,7 @@ import {
   View,
   TextInput,
   TouchableOpacity,
-  Alert,
+  Alert,Image,
 } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -61,10 +61,18 @@ function Perfil({ navigation }) {
           end={{ x: 0, y: 1 }}
           style={styles.cabecalho}
         >
-          <Text style={styles.titulo}>Perfil</Text>
+          <Text style={styles.titulo}> Seu Perfil</Text>
+         
         </LinearGradient>
+        
 
         <View style={styles.containerConteudo}>
+           <View style={styles.circulo}>
+            <Image
+                                  source={require("../../res/img/userFeminino.png")}
+                                  style={styles.imagem}
+                                />
+          </View>
           <Text style={styles.texto}>Nome Completo</Text>
           <TextInput
             style={styles.input}
@@ -95,7 +103,7 @@ function Perfil({ navigation }) {
                 end={{ x: 1, y: 0 }}
                 style={styles.botaoAdicionar}
               >
-                <Text style={styles.textoBotao}>Salvar</Text>
+                <Text style={styles.textoBotao}>Editar Perfil</Text>
               </LinearGradient>
             </View>
           </TouchableOpacity>
@@ -118,6 +126,8 @@ const styles = StyleSheet.create({
   },
   containerConteudo: {
     flex: 1,
+      //   backgroundColor: "#7a002b87",
+
     padding: 25,
   },
   texto: {
@@ -139,7 +149,9 @@ const styles = StyleSheet.create({
     width: "100%",
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 30,
+    marginTop: 15,
+        //  backgroundColor: "#ff6b9f87",
+ 
   },
   textoBotao: {
     fontSize: 18,
@@ -152,6 +164,21 @@ const styles = StyleSheet.create({
     width: "80%",
     alignItems: "center",
     justifyContent: "center",
+  },
+circulo: {
+  width: 150,
+  height: 150,
+  borderRadius: 75, 
+  backgroundColor: "#9966CC",
+  alignItems: "center",
+  justifyContent: "center",
+  marginTop: -75, 
+  alignSelf: "center", 
+},
+imagem: {
+    width: 140,
+    height: 140,
+    
   },
 });
 
