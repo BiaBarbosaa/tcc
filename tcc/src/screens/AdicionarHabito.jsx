@@ -3,7 +3,9 @@ import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image, ScrollView,
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
-import AsyncStorage from "@react-native-async-storage/async-storage"; 
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+
 
 function AdicionarHabito({ navigation }) {
   const [titulo, setTitulo] = useState("");
@@ -47,8 +49,13 @@ function AdicionarHabito({ navigation }) {
     }
   };
 
-  return (
-    <ScrollView>
+   return (
+    <KeyboardAwareScrollView
+      style={{ flex: 1 }}
+      contentContainerStyle={{ flexGrow: 1 }}
+      extraScrollHeight={20}
+      keyboardShouldPersistTaps="handled"
+    >
       <SafeAreaProvider>
         <SafeAreaView style={{ flex: 1 }}>
           <LinearGradient
@@ -71,71 +78,68 @@ function AdicionarHabito({ navigation }) {
             <Text style={styles.texto}>Escolher Ícone</Text>
             <View style={styles.containerIcone}>
               <View style={styles.containerMenor1}>
-               
-                  <View  style={styles.circulo}>
-                    <Image
-                      source={require("../../res/img/icon_livro.png")}
-                      style={styles.imagem}
-                    />
-                  </View>
-                  <View  style={styles.circulo}>
-                    <Image
-                      source={require("../../res/img/icon_copo.png")}
-                      style={styles.imagem}
-                    />
-                  </View>
-                  <View  style={styles.circulo}>
-                    <Image
-                      source={require("../../res/img/icon_halter.png")}
-                      style={styles.imagem}
-                    />
-                  </View>
-                  <View  style={styles.circulo}>
-                    <Image
-                      source={require("../../res/img/icon_reciclagem.png")}
-                      style={styles.imagem}
-                    />
-                  </View>
-                  <View  style={styles.circulo}>
-                    <Image
-                      source={require("../../res/img/icon_camera.png")}
-                      style={styles.imagem}
-                    />
-                  </View>
-               
+                <View style={styles.circulo}>
+                  <Image
+                    source={require("../../res/img/icon_livro.png")}
+                    style={styles.imagem}
+                  />
+                </View>
+                <View style={styles.circulo}>
+                  <Image
+                    source={require("../../res/img/icon_copo.png")}
+                    style={styles.imagem}
+                  />
+                </View>
+                <View style={styles.circulo}>
+                  <Image
+                    source={require("../../res/img/icon_halter.png")}
+                    style={styles.imagem}
+                  />
+                </View>
+                <View style={styles.circulo}>
+                  <Image
+                    source={require("../../res/img/icon_reciclagem.png")}
+                    style={styles.imagem}
+                  />
+                </View>
+                <View style={styles.circulo}>
+                  <Image
+                    source={require("../../res/img/icon_camera.png")}
+                    style={styles.imagem}
+                  />
+                </View>
               </View>
               <View style={styles.containerMenor2}>
-                
-                  <View  style={styles.circulo}>
-                    <Image
-                      source={require("../../res/img/icon_verdura.png")}
-                      style={styles.imagem}
-                    />
-                  </View>
-                  <View  style={styles.circulo}>
-                    <Image
-                      source={require("../../res/img/icon_dormir.png")}
-                      style={styles.imagem}
-                    />
-                  </View>
-                  <View  style={styles.circulo}>
-                    <Image
-                      source={require("../../res/img/icon_vassoura.png")}
-                      style={styles.imagem}
-                    />
-                  </View>
-                  <View  style={styles.circulo}>
-                    <Image
-                      source={require("../../res/img/icon_fruta.png")}
-                      style={styles.imagem}
-                    />
-                  </View>
-                  <View  style={styles.circulo}>
-                    <Image
-                      source={require("../../res/img/icon_folha.png")}
-                      style={styles.imagem}
-                    />
-                  </View>
+                <View style={styles.circulo}>
+                  <Image
+                    source={require("../../res/img/icon_verdura.png")}
+                    style={styles.imagem}
+                  />
+                </View>
+                <View style={styles.circulo}>
+                  <Image
+                    source={require("../../res/img/icon_dormir.png")}
+                    style={styles.imagem}
+                  />
+                </View>
+                <View style={styles.circulo}>
+                  <Image
+                    source={require("../../res/img/icon_vassoura.png")}
+                    style={styles.imagem}
+                  />
+                </View>
+                <View style={styles.circulo}>
+                  <Image
+                    source={require("../../res/img/icon_fruta.png")}
+                    style={styles.imagem}
+                  />
+                </View>
+                <View style={styles.circulo}>
+                  <Image
+                    source={require("../../res/img/icon_folha.png")}
+                    style={styles.imagem}
+                  />
+                </View>
               </View>
             </View>
 
@@ -229,7 +233,7 @@ function AdicionarHabito({ navigation }) {
           </View>
         </SafeAreaView>
       </SafeAreaProvider>
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 }
 
@@ -356,7 +360,6 @@ const styles = StyleSheet.create({
   label: {
     marginBottom: 5
   },
-
   
 });
 

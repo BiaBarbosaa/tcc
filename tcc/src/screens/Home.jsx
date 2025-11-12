@@ -17,6 +17,7 @@ import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
+import Icon from "react-native-vector-icons/Ionicons";
 
 const { width } = Dimensions.get("window");
 
@@ -157,8 +158,19 @@ const filtrarHabitosPorDia = (habitos, data) => {
   const headerDate = getHeaderDate();
   const cores = ["#FFAECA", "#C3E6F7", "#C4A6E1"];
 
+   const [checked, setChecked] = useState({});
+
+  const toggleCheck = (id) => {
+    setChecked((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
+
   const renderHabito = ({ item, index }) => {
     const corFundo = cores[index % cores.length];
+    const marcado = checked[item.id];
+
     return (
       <TouchableOpacity
         style={[styles.receitaCard, { backgroundColor: corFundo }]}
@@ -169,6 +181,16 @@ const filtrarHabitosPorDia = (habitos, data) => {
           <View style={styles.receitaInfo}>
             <Text style={styles.habitoNome}>{item.titulo}</Text>
           </View>
+
+          <TouchableOpacity
+            style={[
+              styles.checkContainer,
+              marcado && { backgroundColor: "#4CAF50", borderColor: "#4CAF50" },
+            ]}
+            onPress={() => toggleCheck(item.id)}
+          >
+            {marcado && <Icon name="checkmark" size={22} color="#fff" />}
+          </TouchableOpacity>
         </View>
       </TouchableOpacity>
     );
@@ -368,12 +390,7 @@ const styles = StyleSheet.create({
         padding: 20,
         alignItems: 'center'
     },
-    // placeholderText: {
-    //     fontSize: 16,
-    //     color: '#1E1E1E',
-    //     textAlign: 'center',
-    //     marginBottom: 10
-    // },
+   
     containerBotao: {
         width: "100%",
         alignItems: "center",
@@ -381,7 +398,7 @@ const styles = StyleSheet.create({
         marginTop: 30
     },
     containerBtnText: {
-        //   backgroundColor: '#8a0505',
+         backgroundColor: '#8a0505',
         width: 250,
     },
     botaoAdicionar: {
@@ -524,35 +541,19 @@ const styles = StyleSheet.create({
         backgroundColor: 'transparent',
     },
     placeholderInset: {
-        // borderWidth: 4,
-        // borderColor: '#38f200',
-        // borderStyle: 'dashed',
-        // borderRadius: 9,
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
         padding: 20,
     },
     placeholderText: {
-        fontSize: 25,
+        fontSize: 20,
         color: '#6C6C6C',
         textAlign: 'start',
         // backgroundColor: '#007aff',
         width: 250,
         fontWeight: '500'
     },
-    /** Button */
-    // btn: {
-    //     flexDirection: 'row',
-    //     alignItems: 'center',
-    //     justifyContent: 'center',
-    //     borderRadius: 8,
-    //     paddingVertical: 10,
-    //     paddingHorizontal: 20,
-    //     borderWidth: 1,
-    //     backgroundColor: '#ff0084',
-    //     borderColor: '#007aff',
-    // },
     btnIcon: {
         marginRight: 6,
     },
@@ -607,6 +608,19 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: '#EBEBEB',
     },
+ checkContainer: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 2,
+    borderColor: "#aaa",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+
+
+    
 });
 
 export default Home;
