@@ -155,7 +155,9 @@ const controllerSenai = {
             res.status(500).json({ error: 'Erro ao tentar deletar' });
         }
     },
-};
+    };
+
+   
 
 module.exports = controllerSenai;
 

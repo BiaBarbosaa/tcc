@@ -91,6 +91,9 @@ const modelSenai = {
         return result;
 
     },
+
+
+    
 };
 
 module.exports = modelSenai;

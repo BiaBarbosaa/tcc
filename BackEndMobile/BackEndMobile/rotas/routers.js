@@ -14,4 +14,8 @@ router.delete('/deletarHabito/:id', controllerSenai.deletarHabito);//  deletar h
 
 
 
+
+
+
+
 module.exports = router;

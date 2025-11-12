@@ -1,269 +1,286 @@
 // Fontes: https://www.youtube.com/watch?v=zkNADBWGtBQ&list=PLWXwBPsA4Gx0XmaS6Zpc-kwpmRb1un7m8&index=9 // calendario
-import React, { useState, useRef, useMemo, useEffect } from "react";
-import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity, FlatList } from 'react-native';
-import moment from 'moment';
-import Swiper from 'react-native-swiper';
-import axios from 'axios';
+import React, { useState, useRef, useMemo } from "react";
+import {
+  StyleSheet,
+  Dimensions,
+  TouchableWithoutFeedback,
+  SafeAreaView,
+  View,
+  Text,
+  TouchableOpacity,
+  FlatList,
+} from "react-native";
+import moment from "moment";
+import "moment/locale/pt-br";
+import Swiper from "react-native-swiper";
+import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useFocusEffect } from '@react-navigation/native'; 
+import { useFocusEffect } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
 
-
-const { width } = Dimensions.get('window');
+const { width } = Dimensions.get("window");
 
 function Home({ navigation }) {
+  const swiper = useRef(null);
+  const contentSwiper = useRef(null);
 
-    //parte dos dias
-    // Swipers da semana e um dos dias
-    const swiper = useRef(null);
-    const contentSwiper = useRef(null);
+  const [week, setWeek] = useState(0);
+  const [value, setValue] = useState(new Date());
+  const [habitos, setHabitos] = useState([]);
 
-    // estados principais
-    const [week, setWeek] = useState(0); // controla qual semana está sendo exibida
-    const [value, setValue] = useState(new Date()); // data atual selecionada
-    const [habitos, setHabitos] = useState([]); // lista de hábitos (vazia por enquanto, virá do backend)
+  // 🔹 Carrega hábitos do banco
+  const carregarHabitos = async () => {
+    try {
+      const usuario_id = await AsyncStorage.getItem("id");
+      if (!usuario_id) {
+        console.log("Nenhum ID de usuário encontrado");
+        return;
+      }
 
-   
+      const response = await axios.get(
+        `http://10.0.2.2:3002/habitos/${usuario_id}`
+      );
+      const sortedData = response.data.sort((a, b) => a.id - b.id);
+      setHabitos(sortedData);
+    } catch (error) {
+      console.error("Erro ao carregar hábitos:", error);
+    }
+  };
 
+  useFocusEffect(
+    React.useCallback(() => {
+      carregarHabitos();
+    }, [])
+  );
 
+  // 🔹 Filtra hábitos conforme o dia da semana
+const filtrarHabitosPorDia = (habitos, data) => {
+  const diaSemana = moment(data).locale("pt-br").format("dddd").toLowerCase(); // ex: 'segunda-feira'
 
-    // cria uma estrutura de 3 semanas para permitir deslizar entre elas
-    const weeks = useMemo(() => {
-        const start = moment().add(week, 'weeks').startOf('week');
+  return habitos.filter((h) => {
+    switch (h.frequencia) {
+      case "diariamente":
+        return true;
 
-        return [-1, 0, 1].map(adj => {
-            return Array.from({ length: 7 }).map((_, index) => {
-                const date = moment(start).add(adj, 'week').add(index, 'day');
-                return {
-                    weekday: date.format('ddd'),
-                    date: date.toDate(),
-                };
-            });
-        });
-    }, [week]);
+      case "fimDeSemana":
+        return diaSemana === "sábado" || diaSemana === "domingo";
 
-    const days = useMemo(() => {
-        return [
-            moment(value).subtract(1, 'day').toDate(),
-            value,
-            moment(value).add(1, 'day').toDate(),
-        ];
-    }, [value]);
+      case "segSex":
+        return !["sábado", "domingo"].includes(diaSemana);
 
-    // função que verifica se a data é o dia de hoje
-    const isToday = (date) => {
-        const today = new Date();
-        return date.toDateString() === today.toDateString();
-    };
+      default:
+        return true;
+    }
+  });
+};
 
-    // dps formata a data exibida no cabeçalho superior
-    const getHeaderDate = () => {
-        // mostra o dia e mês 
-        const subDate = value.toLocaleDateString('pt-BR', {
-            day: 'numeric',
-            month: 'long'
-        });
+  const habitosDoDia = filtrarHabitosPorDia(habitos, value);
 
-        // se for hoje, mostra "Hoje"
-        if (isToday(value)) {
-            return {
-                main: 'Hoje',
-                sub: subDate
-            };
-        }
+  // 🔹 Estrutura de semanas
+  const weeks = useMemo(() => {
+    const start = moment().add(week, "weeks").startOf("week");
+    return [-1, 0, 1].map((adj) => {
+      return Array.from({ length: 7 }).map((_, index) => {
+        const date = moment(start).add(adj, "week").add(index, "day");
         return {
-            main: value.toLocaleDateString('pt-BR', {
-                weekday: 'long',
-            }),
-            sub: subDate
+          weekday: date.format("ddd"),
+          date: date.toDate(),
         };
+      });
+    });
+  }, [week]);
+
+  const days = useMemo(() => {
+    return [
+      moment(value).subtract(1, "day").toDate(),
+      value,
+      moment(value).add(1, "day").toDate(),
+    ];
+  }, [value]);
+
+  const isToday = (date) => {
+    const today = new Date();
+    return date.toDateString() === today.toDateString();
+  };
+
+  const getHeaderDate = () => {
+    const subDate = value.toLocaleDateString("pt-BR", {
+      day: "numeric",
+      month: "long",
+    });
+
+    if (isToday(value)) {
+      return {
+        main: "Hoje",
+        sub: subDate,
+      };
+    }
+    return {
+      main: value.toLocaleDateString("pt-BR", {
+        weekday: "long",
+      }),
+      sub: subDate,
     };
+  };
 
-    const handleWeekChange = (ind) => {
-        if (ind === 1) return;
+  const handleWeekChange = (ind) => {
+    if (ind === 1) return;
+    const index = ind - 1;
+    setValue(moment(value).add(index, "week").toDate());
 
-        const index = ind - 1;
-        setValue(moment(value).add(index, 'week').toDate());
+    setTimeout(() => {
+      setWeek(week + index);
+      if (swiper.current) swiper.current.scrollTo(1, false);
+    }, 10);
+  };
 
-        setTimeout(() => {
-            setWeek(week + index);
-            if (swiper.current) {
-                swiper.current.scrollTo(1, false);
-            }
-        }, 10);
-    };
+  const handleDayChange = (ind) => {
+    if (ind === 1) return;
+    setTimeout(() => {
+      const nextValue = moment(value).add(ind - 1, "days");
+      if (moment(value).week() !== nextValue.week()) {
+        setWeek(moment(value).isBefore(nextValue) ? week + 1 : week - 1);
+      }
+      setValue(nextValue.toDate());
+      if (contentSwiper.current) contentSwiper.current.scrollTo(1, false);
+    }, 10);
+  };
 
-    const handleDayChange = (ind) => {
-        if (ind === 1) return;
+  const handleDatePress = (date) => {
+    setValue(date);
+  };
 
-        setTimeout(() => {
-            const nextValue = moment(value).add(ind - 1, 'days');
-            if (moment(value).week() !== nextValue.week()) {
-                setWeek(
-                    moment(value).isBefore(nextValue) ? week + 1 : week - 1,
-                );
-            }
-            setValue(nextValue.toDate());
+  const handleEditar = (id) => {
+    navigation.navigate("EditarHabito", { id });
+  };
 
-            if (contentSwiper.current) {
-                contentSwiper.current.scrollTo(1, false);
-            }
-        }, 10);
-    };
+  const headerDate = getHeaderDate();
+  const cores = ["#FFAECA", "#C3E6F7", "#C4A6E1"];
 
-    const handleDatePress = (date) => {
-        setValue(date);
-    };
-
-    const headerDate = getHeaderDate();
-
-    const carregarHabitos = async () => {
-        try {
-            const usuario_id = await AsyncStorage.getItem("id");
-            if (!usuario_id) {
-                console.log("Nenhum ID de usuário encontrado");
-                return;
-            }
-
-            const response = await axios.get(`http://10.0.2.2:3002/habitos/${usuario_id}`);
-            const sortedData = response.data.sort((a, b) => a.id - b.id);
-            setHabitos(sortedData);
-        } catch (error) {
-            console.error("Erro ao carregar hábitos:", error);
-        }
-    };
-
-    useFocusEffect(
-        React.useCallback(() => {
-            carregarHabitos();
-        }, [])
-    );
-    const handleEditar = (id) => {
-        navigation.navigate('EditarHabito', { id });
-    };
- // cores usadas alternadamente nos hábitos
- const cores = ['#FFAECA', '#C3E6F7', '#C4A6E1'];
-
-    const renderHabito = ({ item, index }) => {
-        const corFundo = cores[index % cores.length]; // Repete a cada 3
-    
-        return (
-            <TouchableOpacity
-                style={[styles.receitaCard, { backgroundColor: corFundo }]}
-                activeOpacity={0.7}
-                onPress={() => handleEditar(item.id)}
-            >
-                <View style={styles.receitaContent}>
-                    <View style={styles.receitaInfo}>
-                        <Text style={styles.habitoNome}>
-                            {item.titulo}
-                        </Text>
-                    </View>
-                </View>
-            </TouchableOpacity>
-        );
-    };
-
-
+  const renderHabito = ({ item, index }) => {
+    const corFundo = cores[index % cores.length];
     return (
-        <SafeAreaView style={styles.safeArea}>
-            <View style={styles.container}>
-                <View style={styles.header}>
-                    <Text style={[styles.dateHeader, styles.todayHeader]}>
-                        {headerDate.main}
-                    </Text>
-                    {headerDate.sub && (
-                        <Text style={styles.subDateHeader}>
-                            {headerDate.sub}
-                        </Text>
-                    )}
-                </View>
-                <View style={styles.picker}>
-                    <Swiper
-                        index={1}
-                        ref={swiper}
-                        loop={false}
-                        showsPagination={false}
-                        onIndexChanged={handleWeekChange}
-                    >
-                        {weeks.map((dates, index) => (
-                            <View style={styles.itemRow} key={index}>
-                                {dates.map((item, dateIndex) => {
-                                    const isActive = value.toDateString() === item.date.toDateString();
-                                    return (
-                                        <TouchableWithoutFeedback key={dateIndex} onPress={() => handleDatePress(item.date)}>
-                                            <View style={[styles.item, isActive && styles.itemActive]}>
-                                                <Text style={[styles.itemWeekday, isActive && styles.itemWeekdayActive]}>
-                                                    {item.weekday}
-                                                </Text>
-                                                <Text style={[styles.itemDate, isActive && styles.itemDateActive]}>
-                                                    {item.date.getDate()}
-                                                </Text>
-                                            </View>
-                                        </TouchableWithoutFeedback>
-                                    );
-                                })}
-                            </View>
-                        ))}
-                    </Swiper>
-                </View>
-                <Swiper
-                    index={1}
-                    ref={contentSwiper}
-                    loop={false}
-                    showsPagination={false}
-                    onIndexChanged={handleDayChange}
-                >
-                    {days.map((day, index) => (
-                        <View key={index} style={styles.dayContainer}>
-                            {habitos.length === 0 ? (
-                                <View style={styles.placeholder}>
-                                    <View style={styles.placeholderInset}>
-                                        <Text style={styles.placeholderText}>
-                                            Ei, você ainda não tem nenhum hábito por aqui...
-                                        </Text>
-                                       
-
-                                        <View style={styles.containerBtnText}>
-                                        <Text style={styles.placeholderText}>Toque no</Text>
-                                        <TouchableOpacity  onPress={() => navigation.navigate("AdicionarHabito")}>
-                                            <View style={styles.containerBotao}>
-                                                <LinearGradient
-                                                    colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
-                                                    start={{ x: 1, y: 0 }}
-                                                    end={{ x: 1, y: 1 }}
-                                                    style={styles.botaoAdicionar}
-                                                >
-                                                                      <Text style={styles.textoBotao}>+</Text>
-                                                    
-                                                </LinearGradient>
-                                                
-                                            </View>
-                                        </TouchableOpacity>
-                                        <Text style={styles.placeholderText}>para começar!</Text>
-
-                                        </View>
-
-
-                                    </View>
-                                </View>
-                            ) : (
-                                <FlatList
-                                data={habitos}
-                                renderItem={renderHabito}
-                                keyExtractor={item => item.id.toString()}
-                                showsVerticalScrollIndicator={false}
-                            />
-                             
-                            )}
-                        </View>
-                    ))}
-                </Swiper>
-            </View>
-        </SafeAreaView>
+      <TouchableOpacity
+        style={[styles.receitaCard, { backgroundColor: corFundo }]}
+        activeOpacity={0.7}
+        onPress={() => handleEditar(item.id)}
+      >
+        <View style={styles.receitaContent}>
+          <View style={styles.receitaInfo}>
+            <Text style={styles.habitoNome}>{item.titulo}</Text>
+          </View>
+        </View>
+      </TouchableOpacity>
     );
-}
+  };
 
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <Text style={[styles.dateHeader, styles.todayHeader]}>
+            {headerDate.main}
+          </Text>
+          {headerDate.sub && (
+            <Text style={styles.subDateHeader}>{headerDate.sub}</Text>
+          )}
+        </View>
+
+        <View style={styles.picker}>
+          <Swiper
+            index={1}
+            ref={swiper}
+            loop={false}
+            showsPagination={false}
+            onIndexChanged={handleWeekChange}
+          >
+            {weeks.map((dates, index) => (
+              <View style={styles.itemRow} key={index}>
+                {dates.map((item, dateIndex) => {
+                  const isActive =
+                    value.toDateString() === item.date.toDateString();
+                  return (
+                    <TouchableWithoutFeedback
+                      key={dateIndex}
+                      onPress={() => handleDatePress(item.date)}
+                    >
+                      <View style={[styles.item, isActive && styles.itemActive]}>
+                        <Text
+                          style={[
+                            styles.itemWeekday,
+                            isActive && styles.itemWeekdayActive,
+                          ]}
+                        >
+                          {item.weekday}
+                        </Text>
+                        <Text
+                          style={[
+                            styles.itemDate,
+                            isActive && styles.itemDateActive,
+                          ]}
+                        >
+                          {item.date.getDate()}
+                        </Text>
+                      </View>
+                    </TouchableWithoutFeedback>
+                  );
+                })}
+              </View>
+            ))}
+          </Swiper>
+        </View>
+
+        <Swiper
+          index={1}
+          ref={contentSwiper}
+          loop={false}
+          showsPagination={false}
+          onIndexChanged={handleDayChange}
+        >
+          {days.map((day, index) => (
+            <View key={index} style={styles.dayContainer}>
+              {habitosDoDia.length === 0 ? (
+                <View style={styles.placeholder}>
+                  <View style={styles.placeholderInset}>
+                    <Text style={styles.placeholderText}>
+                      Ei, você ainda não tem nenhum hábito por aqui...
+                    </Text>
+
+                    <View style={styles.containerBtnText}>
+                      <Text style={styles.placeholderText}>Toque no</Text>
+                      <TouchableOpacity
+                        onPress={() => navigation.navigate("AdicionarHabito")}
+                      >
+                        <View style={styles.containerBotao}>
+                          <LinearGradient
+                            colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
+                            start={{ x: 1, y: 0 }}
+                            end={{ x: 1, y: 1 }}
+                            style={styles.botaoAdicionar}
+                          >
+                            <Text style={styles.textoBotao}>+</Text>
+                          </LinearGradient>
+                        </View>
+                      </TouchableOpacity>
+                      <Text style={styles.placeholderText}>para começar!</Text>
+                    </View>
+                  </View>
+                </View>
+              ) : (
+                <FlatList
+                  data={habitosDoDia}
+                  renderItem={renderHabito}
+                  keyExtractor={(item) => item.id.toString()}
+                  showsVerticalScrollIndicator={false}
+                />
+              )}
+            </View>
+          ))}
+        </Swiper>
+      </View>
+    </SafeAreaView>
+  );
+}
 const styles = StyleSheet.create({
     safeArea: { flex: 1, backgroundColor: '#fff' },
     container: { flex: 1 },
@@ -362,23 +379,23 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         marginTop: 30
-      },
-      containerBtnText:{
-     //   backgroundColor: '#8a0505',
-        width:250,
-      },
-      botaoAdicionar: {
+    },
+    containerBtnText: {
+        //   backgroundColor: '#8a0505',
+        width: 250,
+    },
+    botaoAdicionar: {
         borderRadius: 50,
         height: 50,
         width: 50,
         alignItems: "center",
         justifyContent: "center"
-      },
-      textoBotao: {
+    },
+    textoBotao: {
         fontSize: 25,
         color: "#FFF9F9",
-      },
-      
+    },
+
     btnText: {
         color: '#fff',
         fontWeight: 'bold'
@@ -522,7 +539,7 @@ const styles = StyleSheet.create({
         textAlign: 'start',
         // backgroundColor: '#007aff',
         width: 250,
-        fontWeight:'500'
+        fontWeight: '500'
     },
     /** Button */
     // btn: {
@@ -550,8 +567,8 @@ const styles = StyleSheet.create({
         backgroundColor: "#ff0682",
         borderRadius: 20,
         marginBottom: 12,
-        height:90,
-       
+        height: 90,
+
     },
     receitaContent: {
         flexDirection: 'row',
@@ -563,7 +580,7 @@ const styles = StyleSheet.create({
     },
     habitoNome: {
         fontSize: 20,
-        fontWeight:"black",
+        fontWeight: "black",
         color: "#000",
         marginBottom: 5,
     },
