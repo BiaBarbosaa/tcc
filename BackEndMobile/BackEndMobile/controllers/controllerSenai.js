@@ -1,42 +1,63 @@
-const modelSenai = require('../models/modelSenai');
+const bcrypt = require("bcrypt");
+const modelSenai = require("../models/modelSenai");
 
 const controllerSenai = {
-
     // cadastrar user
     cadastrarUsuario: async (req, res) => {
         const { nome, email, senha, sexo } = req.body;
 
         try {
-            const resultado = await modelSenai.cadastrarUsuario(nome, email, senha, sexo);
+            const saltRounds = 10;
+            const senhaCriptografada = await bcrypt.hash(senha, saltRounds);
+
+            const resultado = await modelSenai.cadastrarUsuario(
+                nome,
+                email,
+                senhaCriptografada,
+                sexo
+            );
 
             if (resultado.affectedRows > 0) {
-                res.status(201).json({ msg: "Usuario cadastrada com sucesso" });
+                res.status(201).json({ msg: "Usuário cadastrado com sucesso" });
             } else {
                 res.status(400).json({ msg: "Falha ao realizar o cadastro" });
             }
         } catch (erro) {
-            console.error('Erro ao cadastrar receita:', erro);
-            res.status(500).json({ error: 'Erro ao tentar cadastrar receita' });
+            console.error("Erro ao cadastrar usuário:", erro);
+            res.status(500).json({ error: "Erro ao tentar cadastrar usuário" });
         }
     },
+
     // login
     loginUsuario: async (req, res) => {
         const { email, senha } = req.body;
 
         try {
-            const usuario = await modelSenai.loginUsuario(email, senha);
+            const usuario = await modelSenai.loginUsuario(email);
 
-            if (usuario.length > 0) {
-                res.status(200).json({ msg: "teste", usuario: usuario[0] });
-            } else {
-                res.status(401).json({ msg: "Email ou senha incorretos" });
+            if (usuario.length === 0) {
+                return res.status(401).json({ msg: "Email ou senha incorretos" });
             }
+
+            // compara hash com a senha digitada
+            const senhaValida = await bcrypt.compare(
+                senha,
+                usuario[0].senha
+            );
+
+            if (!senhaValida) {
+                return res.status(401).json({ msg: "Email ou senha incorretos" });
+            }
+
+            res.status(200).json({
+                msg: "Login realizado com sucesso!",
+                usuario: usuario[0],
+            });
         } catch (erro) {
-            console.error('Erro no login:', erro);
-            res.status(500).json({ error: 'Erro ao tentar realizar login' });
+            console.error("Erro no login:", erro);
+            res.status(500).json({ error: "Erro ao tentar realizar login" });
         }
     },
-
     // cadastrar habito
     cadastrarHabito: async (req, res) => {
         const { usuario_id, titulo, frequencia } = req.body;

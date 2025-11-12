@@ -51,6 +51,7 @@ export default function Rotas() {
         name="EditarHabito"
         component={EditarHabito}
       />
+      
 
     </Tab.Navigator>
   );

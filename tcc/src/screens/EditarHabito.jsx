@@ -56,7 +56,6 @@ function EditarHabito({ navigation, route }) {
             axios
               .delete(`http://10.0.2.2:3002/deletarHabito/${id}`)
               .then(() => {
-                Alert.alert("Sucesso", "Hábito excluído com sucesso!");
                 navigation.navigate("Home");
               })
               .catch((error) => {

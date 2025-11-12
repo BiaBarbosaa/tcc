@@ -17,11 +17,11 @@ const modelSenai = {
         }
     },
     // Login
-    loginUsuario: async (email, senha) => {
+    loginUsuario: async (email) => {
         try {
             const result = await executeQuery(
-                "SELECT * FROM cadastrar_usuario WHERE email = ? AND senha = ?",
-                [email, senha]
+                "SELECT * FROM cadastrar_usuario WHERE email = ?",
+                [email]
             );
             return result;
         } catch (error) {
@@ -78,7 +78,7 @@ const modelSenai = {
     atualizarHabito: async (titulo, frequencia, id) => {
         try {
             const result = await executeQuery("UPDATE cadastrar_habito SET  titulo=?, frequencia=? WHERE id=?",
-                [titulo, frequencia,id])
+                [titulo, frequencia, id])
             return result;
         } catch (error) {
             throw error;
@@ -93,7 +93,7 @@ const modelSenai = {
     },
 
 
-    
+
 };
 
 module.exports = modelSenai;
