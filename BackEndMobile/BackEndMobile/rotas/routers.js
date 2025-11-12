@@ -13,6 +13,9 @@ router.patch('/atualizar/:id', controllerSenai.atualizarHabito);
 router.delete('/deletarHabito/:id', controllerSenai.deletarHabito);//  deletar habito
 
 
+router.put("/usuarios/:id/perfil", controllerSenai.atualizarPerfilUsuario);//  atualizar perfil do usuario
+router.put('/usuario/redefinir-senha', controllerSenai.redefinirSenha);
+
 
 
 

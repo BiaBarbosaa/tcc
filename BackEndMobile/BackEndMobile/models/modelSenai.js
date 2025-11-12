@@ -92,6 +92,29 @@ const modelSenai = {
 
     },
 
+    // listar usuário por ID
+    listarUsuarioPorID: async (id) => {
+        try {
+            const result = await executeQuery("SELECT * FROM cadastrar_usuario WHERE id = ?", [id]);
+            return result;
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    // atualizar perfil do usuário
+    atualizarPerfilUsuario: async (id, nome, email, senha) => {
+        try {
+            const result = await executeQuery(
+                "UPDATE cadastrar_usuario SET nome = ?, email = ?, senha = ? WHERE id = ?",
+                [nome, email, senha, id]
+            );
+            return result;
+        } catch (error) {
+            throw error;
+        }
+    },
+
 
 
 };

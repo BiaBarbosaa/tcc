@@ -1,46 +1,158 @@
-import React, { useState } from "react";
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient'
+import React, { useState, useEffect } from "react";
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  Alert,
+} from "react-native";
+import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-
+import axios from "axios";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 function Perfil({ navigation }) {
-    return (
-        <SafeAreaProvider>
-            <SafeAreaView style={{ flex: 1 }}>
-                <LinearGradient
-                    colors={['#89CFF0', '#FF6B9E', '#9966CC']}
-                    start={{ x: 1, y: 0 }}
-                    end={{ x: 0, y: 1 }}
-                    style={styles.cabecalho}>
-                    <Text style={styles.titulo}>Perfil</Text>
-                </LinearGradient>
-                <View style={styles.containerConteudo}>
-                    
+  const [id, setId] = useState("");
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
 
+  // pegar o ID do usuário salvo no AsyncStorage
+  useEffect(() => {
+    const carregarId = async () => {
+      const usuarioId = await AsyncStorage.getItem("id");
+      if (usuarioId) {
+        setId(usuarioId);
+      }
+    };
+    carregarId();
+  }, []);
 
-                </View>
-            </SafeAreaView>
-        </SafeAreaProvider>
+  const handleEditar = async () => {
+    if (!nome || !email || !senha) {
+      Alert.alert("Erro", "Por favor, preencha todos os campos.");
+      return;
+    }
 
-    );
+    try {
+      const data = { nome, email, senha };
+
+      const response = await axios.put(
+        `http://10.0.2.2:3002/usuarios/${id}/perfil`, // mesma porta do back
+        data
+      );
+      setNome("");
+      setEmail("");
+      setSenha("");
+      navigation.navigate("Home");
+    } catch (error) {
+      console.log(error);
+      Alert.alert("Erro", "Ocorreu um erro ao atualizar o perfil.");
+    }
+  };
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={{ flex: 1 }}>
+        <LinearGradient
+          colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
+          start={{ x: 1, y: 0 }}
+          end={{ x: 0, y: 1 }}
+          style={styles.cabecalho}
+        >
+          <Text style={styles.titulo}>Perfil</Text>
+        </LinearGradient>
+
+        <View style={styles.containerConteudo}>
+          <Text style={styles.texto}>Nome Completo</Text>
+          <TextInput
+            style={styles.input}
+            value={nome}
+            onChangeText={setNome}
+          />
+
+          <Text style={styles.texto}>Email</Text>
+          <TextInput
+            style={styles.input}
+            value={email}
+            onChangeText={setEmail}
+          />
+
+          <Text style={styles.texto}>Senha</Text>
+          <TextInput
+            style={styles.input}
+            secureTextEntry
+            value={senha}
+            onChangeText={setSenha}
+          />
+
+          <TouchableOpacity onPress={handleEditar}>
+            <View style={styles.containerBotao}>
+              <LinearGradient
+                colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.botaoAdicionar}
+              >
+                <Text style={styles.textoBotao}>Salvar</Text>
+              </LinearGradient>
+            </View>
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
 }
 
 const styles = StyleSheet.create({
-    cabecalho: {
-        width: '100%',
-        height: "25%",
-        alignItems: "center",
-        justifyContent: "center",
-    },
-    titulo: {
-        color: "#FFF9F9",
-        fontSize: 23,
-    },
-    containerConteudo: {
-        flex: 1,
-        padding: 25,
-    },
+  cabecalho: {
+    width: "100%",
+    height: "25%",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  titulo: {
+    color: "#FFF9F9",
+    fontSize: 23,
+  },
+  containerConteudo: {
+    flex: 1,
+    padding: 25,
+  },
+  texto: {
+    fontSize: 17,
+    color: "#1E1E1E",
+    marginTop: 5,
+  },
+  input: {
+    height: 50,
+    width: "100%",
+    borderRadius: 10,
+    paddingHorizontal: 20,
+    marginBottom: 15,
+    fontSize: 16,
+    backgroundColor: "#ff6b9f87",
+    marginTop: 10,
+  },
+  containerBotao: {
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 30,
+  },
+  textoBotao: {
+    fontSize: 18,
+    color: "#FFF9F9",
+    fontWeight: "bold",
+  },
+  botaoAdicionar: {
+    borderRadius: 30,
+    height: 50,
+    width: "80%",
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
 
 export default Perfil;

@@ -357,31 +357,7 @@ const styles = StyleSheet.create({
     marginBottom: 5
   },
 
-  containerDias: {
-  flexDirection: "row",
-  flexWrap: "wrap",
-  justifyContent: "center",
-  marginVertical: 10,
-},
-diaBotao: {
-  borderWidth: 1,
-  borderColor: "#ccc",
-  borderRadius: 20,
-  paddingVertical: 8,
-  paddingHorizontal: 15,
-  margin: 5,
-},
-diaSelecionado: {
-  backgroundColor: "#9966CC",
-  borderColor: "#9966CC",
-},
-textoDia: {
-  color: "#333",
-},
-textoDiaSelecionado: {
-  color: "#fff",
-  fontWeight: "bold",
-},
+  
 });
 
 export default AdicionarHabito;

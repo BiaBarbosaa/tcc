@@ -176,6 +176,78 @@ const controllerSenai = {
             res.status(500).json({ error: 'Erro ao tentar deletar' });
         }
     },
+            //perfil usuario
+            // atualizar perfil do usuário
+atualizarPerfilUsuario: async (req, res) => {
+    const { nome, email, senha } = req.body;
+    const { id } = req.params; // ID do usuário passado pela rota
+
+    try {
+        // Verifica se o usuário existe
+        const usuario = await modelSenai.listarUsuarioPorID(id);
+
+        if (usuario.length === 0) {
+            return res.status(404).json({ msg: "Usuário não encontrado" });
+        }
+
+        // Criptografa a senha se o campo foi enviado
+        let senhaCriptografada = usuario[0].senha;
+        if (senha) {
+            const saltRounds = 10;
+            senhaCriptografada = await bcrypt.hash(senha, saltRounds);
+        }
+
+        // Atualiza os dados
+        const resultado = await modelSenai.atualizarPerfilUsuario(id, nome, email, senhaCriptografada);
+
+        if (resultado.affectedRows > 0) {
+            res.status(200).json({ msg: "Perfil atualizado com sucesso!" });
+        } else {
+            res.status(400).json({ msg: "Nenhuma alteração realizada" });
+        }
+    } catch (erro) {
+        console.error("Erro ao atualizar perfil:", erro);
+        res.status(500).json({ error: "Erro ao tentar atualizar perfil" });
+    }
+},
+
+ redefinirSenha: async (req, res) => {
+    const { email, novaSenha } = req.body;
+
+    try {
+        // Verifica se o usuário existe pelo email
+        const usuario = await modelSenai.loginUsuario(email);
+
+        if (usuario.length === 0) {
+            return res.status(404).json({ msg: "Usuário não encontrado" });
+        }
+
+        // Criptografa a nova senha
+        const saltRounds = 10;
+        const novaSenhaCriptografada = await bcrypt.hash(novaSenha, saltRounds);
+
+        // Atualiza a senha no banco
+        const resultado = await modelSenai.atualizarPerfilUsuario(
+            usuario[0].id,
+            usuario[0].nome,
+            usuario[0].email,
+            novaSenhaCriptografada
+        );
+
+        if (resultado.affectedRows > 0) {
+            res.status(200).json({ msg: "Senha redefinida com sucesso!" });
+        } else {
+            res.status(400).json({ msg: "Não foi possível redefinir a senha" });
+        }
+
+    } catch (erro) {
+        console.error("Erro ao redefinir senha:", erro);
+        res.status(500).json({ error: "Erro ao tentar redefinir a senha" });
+    }
+},
+
+
+
     };
 
    
