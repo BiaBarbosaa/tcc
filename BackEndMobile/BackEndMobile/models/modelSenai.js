@@ -71,6 +71,10 @@ const modelSenai = {
 
     //Listar habito por ID
     listarHabitoID: async (id) => {
+        return await executeQuery('SELECT * FROM cadastrar_usuario WHERE id=?', [id]);
+    },
+    //Listar usuario por ID
+    listarUsuarioID: async (id) => {
         return await executeQuery('SELECT * FROM cadastrar_habito WHERE id=?', [id]);
     },
 
@@ -92,16 +96,7 @@ const modelSenai = {
 
     },
 
-    // listar usuário por ID
-    listarUsuarioPorID: async (id) => {
-        try {
-            const result = await executeQuery("SELECT * FROM cadastrar_usuario WHERE id = ?", [id]);
-            return result;
-        } catch (error) {
-            throw error;
-        }
-    },
-
+   
     // atualizar perfil do usuário
     atualizarPerfilUsuario: async (id, nome, email, senha) => {
         try {

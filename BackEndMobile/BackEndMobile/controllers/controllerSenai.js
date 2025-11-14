@@ -129,6 +129,7 @@ const controllerSenai = {
         res.status(500).json({ error: "Erro ao obter a lista de hábitos" });
     }
 },
+ 
     // atualizar habito
     atualizarHabito: async (req, res) => {
         const { titulo, frequencia} = req.body;

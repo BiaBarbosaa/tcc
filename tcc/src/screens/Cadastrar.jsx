@@ -1,16 +1,14 @@
-// Importações principais — trazem as ferramentas do React Native e bibliotecas externas
 import React, { useState } from "react";
 import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient'; // usado pra o fundo colorido com degradê
-import Icon from "@react-native-vector-icons/ionicons"; // ícones (olho pra mostrar/ocultar senha)
+import Icon from "@react-native-vector-icons/ionicons"; 
 import { SafeAreaProvider } from "react-native-safe-area-context"; // evita que conteúdo encoste na borda da tela
 import { Picker } from '@react-native-picker/picker'; // campo de seleção (sexo)
 import axios from 'axios'; // pra enviar os dados pro back-end (API)
 
-// Componente principal da tela de cadastro
+
 function Cadastrar({ navigation }) {
 
-    // Estados (armazenam os valores digitados)
     const [nome, setNome] = useState("");
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
@@ -18,33 +16,25 @@ function Cadastrar({ navigation }) {
     const [mostrarSenha, setMostrarSenha] = useState(false); // controla se a senha aparece ou não
     const [erroSenha, setErroSenha] = useState(false); // controla a exibição dos avisos
 
-    // Alterna entre mostrar e esconder a senha
     const toggleMostrarSenha = () => setMostrarSenha(!mostrarSenha);
 
-    // ⚙️ Regras individuais de validação da senha
-    const temTamanhoMinimo = senha.length >= 8;         // pelo menos 8 caracteres
-    const temMaiuscula = /[A-Z]/.test(senha);           // tem letra maiúscula
-    const temEspecial = /[^A-Za-z0-9]/.test(senha);     // tem caractere especial
+    const temTamanhoMinimo = senha.length >= 8;      
+    const temMaiuscula = /[A-Z]/.test(senha);         
+    const temEspecial = /[^A-Za-z0-9]/.test(senha);     
 
-    // Função que valida se todos os critérios estão ok
     const validarSenha = () => temTamanhoMinimo && temMaiuscula && temEspecial;
 
-    // 🔹 Função executada quando o usuário clica em “Criar conta”
     const handleCadastrar = async () => {
-        setErroSenha(false); // reseta o erro no começo
+        setErroSenha(false); 
 
-        // Verifica se todos os campos estão preenchidos
         if (!nome || !email || !senha || !sexo) {
             setErroSenha(true);
             return;
         }
-
-        // Verifica se a senha segue os critérios
         if (!validarSenha()) {
             setErroSenha(true);
             return;
         }
-
         // Dados que serão enviados pra API
         const formData = { nome, email, senha, sexo };
 
@@ -66,18 +56,14 @@ function Cadastrar({ navigation }) {
 
     return (
         <SafeAreaProvider>
-            {/* Fundo colorido com gradiente */}
             <LinearGradient
-                colors={['#89CFF0', '#FF6B9E', '#9966CC']} // muda essas cores pra alterar o fundo
+                colors={['#89CFF0', '#FF6B9E', '#9966CC']} 
                 start={{ x: 1, y: 0 }}
                 end={{ x: 0, y: 1 }}
                 style={styles.fundo}
             >
-                {/* Container branco semi-transparente */}
                 <View style={styles.container}>
                     <Text style={styles.titulo}>Cadastrar-se</Text>
-                    
-                    {/* Campo de nome */}
                     <TextInput 
                         style={styles.input}
                         value={nome}
@@ -85,8 +71,6 @@ function Cadastrar({ navigation }) {
                         placeholder="Nome completo"
                         placeholderTextColor="#FFF9F9"
                     />
-
-                    {/* Campo de e-mail */}
                     <TextInput 
                         style={styles.input}
                         value={email}
@@ -96,8 +80,6 @@ function Cadastrar({ navigation }) {
                         keyboardType="email-address"
                         autoCapitalize="none"
                     />
-
-                    {/* Campo de seleção de sexo */}
                     <View style={styles.pickerContainer}>
                         <Picker
                             selectedValue={sexo}
@@ -110,8 +92,6 @@ function Cadastrar({ navigation }) {
                             <Picker.Item label="Masculino" value="masculino" />
                         </Picker>
                     </View>
-
-                    {/* Campo de senha com ícone de olho */}
                     <View style={styles.containerSenha}>
                         <TextInput 
                             style={[
@@ -129,32 +109,47 @@ function Cadastrar({ navigation }) {
                             onPress={toggleMostrarSenha}
                         >
                             <Icon 
-                                name={mostrarSenha ? "eye" : "eye-off"} 
+                                name={mostrarSenha ? "eye-outline" : "eye-off-outline"} 
                                 size={24}
                                 style={styles.icone}
                             />
                         </TouchableOpacity>
                     </View>
 
-                    {/* Avisos sobre os requisitos da senha */}
                     {erroSenha && (
                         <View style={styles.requisitosContainer}>
-                            <Text style={[styles.requisitoTexto, { color: temTamanhoMinimo ? "#FFF9F9" : "#ff4d4d" }]}>
-                                • No mínimo 8 caracteres
+                             
+                            <Text style={styles.requisitoTexto}>
+                            <Icon 
+                                name={temTamanhoMinimo ? "checkmark" : "close"} 
+                                size={15}
+                                color={temTamanhoMinimo ? "#EFD7E4" : "#E66579"}/>
+                                     Mínimo de 8 caracteres
                             </Text>
-                            <Text style={[styles.requisitoTexto, { color: temMaiuscula ? "#FFF9F9" : "#ff4d4d" }]}>
-                                • 1 letra maiúscula
+                            <Text style={styles.requisitoTexto}>
+                            <Icon 
+                                name={temMaiuscula ? "checkmark" : "close"} 
+                                size={15}
+                                color={temMaiuscula ? "#EFD7E4" : "#E66579"}
+                                
+                            />
+                                 Pelo menos 1 caractere especial
                             </Text>
-                            <Text style={[styles.requisitoTexto, { color: temEspecial ? "#FFF9F9" : "#ff4d4d" }]}>
-                                • 1 caractere especial
+                            <Text style={styles.requisitoTexto}>
+                            <Icon 
+                                name={temEspecial ? "checkmark" : "close"} 
+                                size={15}
+                                color={temEspecial ? "#EFD7E4" : "#E66579"}
+                                
+                            />
+                                 Pelo menos 1 letra maiúscula
                             </Text>
                         </View>
                     )}
 
-                    {/* Botão de criar conta */}
                     <TouchableOpacity onPress={handleCadastrar}>
                         <LinearGradient
-                            colors={['#FF6B9E', '#9966CC']} // muda pra alterar o degradê do botão
+                            colors={['#FF6B9E', '#9966CC']} 
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 0 }}
                             style={styles.botaoCriarConta}
@@ -162,8 +157,6 @@ function Cadastrar({ navigation }) {
                             <Text style={styles.textoBotao}>Criar conta</Text>
                         </LinearGradient>
                     </TouchableOpacity>
-
-                    {/* Link pra tela de login */}
                     <View style={styles.containerLinha}>
                         <Text style={styles.texto}>Já tem uma conta?</Text>
                         <TouchableOpacity onPress={() => navigation.navigate("Login")}>
@@ -176,9 +169,6 @@ function Cadastrar({ navigation }) {
     );
 }
 
-//
-// 🎨 STYLES (toda parte visual da tela)
-//
 const styles = StyleSheet.create({
     fundo: { // fundo da tela (gradiente)
         flex: 1,
@@ -238,8 +228,8 @@ const styles = StyleSheet.create({
         color: "#FFF9F9",
     },
     inputSenhaErro: { // borda vermelha quando a senha é inválida
-        borderColor: "#ff4d4d",
-        borderWidth: 2,
+        borderColor: "#FD5C5C",
+        borderWidth: 1,
     },
     iconeContainer: { // posição do ícone de olho
         position: 'absolute',
@@ -252,11 +242,17 @@ const styles = StyleSheet.create({
     },
     requisitosContainer: { // container dos textos de erro
         marginBottom: 10,
+    //backgroundColor: "#99f642",
+    alignItems:"flex-start"
+    
     },
     requisitoTexto: { // estilo dos textos dos requisitos da senha
         fontSize: 14,
         textAlign: "center",
-        fontWeight: "bold",
+        color: "#FFF9F9",
+       //backgroundColor: "#0dd0fc",
+      
+
     },
     botaoCriarConta: { // botão de criar conta
         backgroundColor: "#f6429c",
