@@ -173,12 +173,12 @@ const filtrarHabitosPorDia = (habitos, data) => {
 
     return (
       <TouchableOpacity
-        style={[styles.receitaCard, { backgroundColor: corFundo }]}
+        style={[styles.habitoCard, { backgroundColor: corFundo }]}
         activeOpacity={0.7}
         onPress={() => handleEditar(item.id)}
       >
-        <View style={styles.receitaContent}>
-          <View style={styles.receitaInfo}>
+        <View style={styles.habitoContent}>
+          <View style={styles.habitoInfo}>
             <Text style={styles.habitoNome}>{item.titulo}</Text>
           </View>
 
@@ -265,16 +265,16 @@ const filtrarHabitosPorDia = (habitos, data) => {
                 <View style={styles.placeholder}>
                   <View style={styles.placeholderInset}>
                     <Text style={styles.placeholderText}>
+                      
                       Ei, você ainda não tem nenhum hábito por aqui...
                     </Text>
 
                     <View style={styles.containerBtnText}>
-                      <Text style={styles.placeholderText}>Toque no</Text>
+                      <Text style={styles.placeholderTextBTN}>Toque no</Text>
                       <TouchableOpacity
                         onPress={() => navigation.navigate("AdicionarHabito")}
                       >
-                        <View style={styles.containerBotao}>
-                          <LinearGradient
+                                                  <LinearGradient
                             colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
                             start={{ x: 1, y: 0 }}
                             end={{ x: 1, y: 1 }}
@@ -282,10 +282,10 @@ const filtrarHabitosPorDia = (habitos, data) => {
                           >
                             <Text style={styles.textoBotao}>+</Text>
                           </LinearGradient>
-                        </View>
                       </TouchableOpacity>
-                      <Text style={styles.placeholderText}>para começar!</Text>
+                      <Text style={styles.placeholderTextBTN}>para começar!</Text>
                     </View>
+                    
                   </View>
                 </View>
               ) : (
@@ -317,8 +317,8 @@ const styles = StyleSheet.create({
     dateHeader: {
         fontSize: 20,
         fontWeight: '600',
-        color: '#1E1E1E',
-        textTransform: 'capitalize'
+        color: '#e51313',
+        textTransform: 'capitalize',
     },
     todayHeader: {
         color: '#1E1E1E',
@@ -391,25 +391,31 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
    
-    containerBotao: {
-        width: "100%",
-        alignItems: "center",
-        justifyContent: "center",
-        marginTop: 30
-    },
+    // containerBotao: {
+    //     width: "100%",
+    //     alignItems: "center",
+    //     justifyContent: "center",
+    //     marginTop: 30,
+    //     backgroundColor: '#0ff126',
+
+    // },
     containerBtnText: {
-         backgroundColor: '#8a0505',
+       //  backgroundColor: '#f10f75',
         width: 250,
+        flexDirection: 'row',
+        alignItems:'center',
+
     },
     botaoAdicionar: {
         borderRadius: 50,
-        height: 50,
-        width: 50,
+        height: 20,
+        width: 20,
         alignItems: "center",
-        justifyContent: "center"
+        justifyContent: "center",
+        alignSelf:"center",
     },
     textoBotao: {
-        fontSize: 25,
+        fontSize: 15,
         color: "#FFF9F9",
     },
 
@@ -461,10 +467,7 @@ const styles = StyleSheet.create({
         color: '#fb34a5',
         textTransform: 'capitalize',
     },
-    todayHeader: {
-        color: '#1E1E1E',
-        fontWeight: 'bold',
-    },
+    
     subDateHeader: {
         fontSize: 16,
         fontWeight: '500',
@@ -519,9 +522,7 @@ const styles = StyleSheet.create({
         color: '#737373',
         marginBottom: 4,
     },
-    itemWeekdayActive: {
-        color: '#fff',
-    },
+    
     itemDate: {
         fontSize: 15,
         fontWeight: '600',
@@ -554,6 +555,13 @@ const styles = StyleSheet.create({
         width: 250,
         fontWeight: '500'
     },
+    placeholderTextBTN: {
+      fontSize: 20,
+      color: '#6C6C6C',
+      textAlign: 'start',
+     // backgroundColor: '#007aff',
+      fontWeight: '500'
+  },
     btnIcon: {
         marginRight: 6,
     },
@@ -564,19 +572,19 @@ const styles = StyleSheet.create({
         color: '#fff',
     },
     ///////
-    receitaCard: {
+    habitoCard: {
         backgroundColor: "#ff0682",
         borderRadius: 20,
         marginBottom: 12,
         height: 90,
 
     },
-    receitaContent: {
+    habitoContent: {
         flexDirection: 'row',
         alignItems: 'center',
         padding: 15,
     },
-    receitaInfo: {
+    habitoInfo: {
         flex: 1,
     },
     habitoNome: {

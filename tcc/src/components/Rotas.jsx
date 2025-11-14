@@ -17,18 +17,18 @@ export default function Rotas() {
         tabBarIcon: ({ size, color }) => {
           let icone_nome;
           if (route.name === "Home") {
-            icone_nome = "home";
+            icone_nome = "person-circle-outline";
           } else if (route.name === "AdicionarHabito") {
-            icone_nome = "add-circle-outline";
+            icone_nome = "person-circle-outline";
           } else if (route.name === "Perfil") {
-            icone_nome = "user-circle";
+            icone_nome = "person-circle-outline";
           } else if (route.name === "Historico") {
-            icone_nome = "film-outline";
+            icone_nome = "person-circle-outline";
           }
 
           return <Icon name={icone_nome} size={size} color={color} />;
         },
-        tabBarActiveTintColor: "#e00505",
+        tabBarActiveTintColor: "#e92872",
         tabBarInactiveTintColor: "#000000",
         tabBarStyle: {
           backgroundColor: "#ffffff",

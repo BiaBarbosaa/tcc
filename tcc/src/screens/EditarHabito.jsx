@@ -23,10 +23,10 @@ function EditarHabito({ navigation, route }) {
 
     axios
       .patch(`http://10.0.2.2:3002/atualizar/${id}`, data)
-      .then(() => {
+      .then((response) => {
         Alert.alert("Sucesso", "Hábito atualizado com sucesso!");
-        setTitulo("");
-        setFrequencia("");
+        setTitulo('');
+        setFrequencia('');
         navigation.navigate("Home");
       })
       .catch((error) => {
@@ -42,8 +42,7 @@ function EditarHabito({ navigation, route }) {
       });
   };
 
-  // 🔹 Função para excluir hábito
-  const handleExcluir = () => {
+  const handleExcluir = (id) => {
     Alert.alert(
       "Confirmar Exclusão",
       "Tem certeza que deseja excluir este hábito?",
@@ -53,8 +52,7 @@ function EditarHabito({ navigation, route }) {
           text: "Excluir",
           style: "destructive",
           onPress: () => {
-            axios
-              .delete(`http://10.0.2.2:3002/deletarHabito/${id}`)
+            axios.delete(`http://10.0.2.2:3002/deletarHabito/${id}`)
               .then(() => {
                 navigation.navigate("Home");
               })

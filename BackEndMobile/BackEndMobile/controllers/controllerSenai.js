@@ -135,6 +135,7 @@ const controllerSenai = {
         const { titulo, frequencia} = req.body;
 
         try {
+         
             const consulta = await modelSenai.listarHabitoID(req.params.id);
 
             if (consulta.length > 0) {

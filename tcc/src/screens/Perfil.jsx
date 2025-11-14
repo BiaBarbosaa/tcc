@@ -68,10 +68,7 @@ function Perfil({ navigation }) {
 
         <View style={styles.containerConteudo}>
            <View style={styles.circulo}>
-            <Image
-                                  source={require("../../res/img/userFeminino.png")}
-                                  style={styles.imagem}
-                                />
+            <Image source={require("../../res/img/userFeminino.png")} style={styles.imagem}/>
           </View>
           <Text style={styles.texto}>Nome Completo</Text>
           <TextInput
