@@ -20,6 +20,14 @@ function Home({ navigation }) {
   const [value, setValue] = useState(new Date());
   const [habitos, setHabitos] = useState([]);
 
+  const irParaDiaAnterior = () => {
+    handleDayChange(0);
+  };
+
+  const irParaDiaPosterior = () => {
+    handleDayChange(2); 
+  };
+
   const carregarHabitos = async () => {
     try {
       const usuario_id = await AsyncStorage.getItem("id");
@@ -164,6 +172,8 @@ function Home({ navigation }) {
     const corFundo = cores[index % cores.length];
     const marcado = checked[item.id];
 
+
+
     return (
       <TouchableOpacity
         style={[styles.habitoCard, { backgroundColor: corFundo }]}
@@ -192,22 +202,23 @@ function Home({ navigation }) {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-      <View style={styles.header}>
-  <View style={styles.headerContent}>
-    <TouchableOpacity style={styles.containerIcon}>
-      <Ionicons name="chevron-back-outline" size={22} color="#010911" />
-    </TouchableOpacity>
-    <View style={styles.headerCenter}>
-      <Text style={styles.todayHeader}>{headerDate.main}</Text>
-      {headerDate.sub && (
-        <Text style={styles.subDateHeader}>{headerDate.sub}</Text>
-      )}
-    </View>
-    <TouchableOpacity style={styles.containerIcon}>
-      <Ionicons name="chevron-forward-outline" size={22} color="#010911" />
-    </TouchableOpacity>
-  </View>
-</View>
+        <View style={styles.header}>
+          <View style={styles.headerContent}>
+            <TouchableOpacity style={styles.containerIcon} onPress={irParaDiaAnterior}>
+              <Ionicons name="chevron-back-outline" size={22} color="#010911" />
+            </TouchableOpacity>
+
+            <View style={styles.headerCenter}>
+              <Text style={styles.todayHeader}>{headerDate.main}</Text>
+              {headerDate.sub && (
+                <Text style={styles.subDateHeader}>{headerDate.sub}</Text>
+              )}
+            </View>
+            <TouchableOpacity style={styles.containerIcon} onPress={irParaDiaPosterior}>
+              <Ionicons name="chevron-forward-outline" size={22} color="#010911" />
+            </TouchableOpacity>
+          </View>
+        </View>
 
         <View style={styles.picker}>
           <Swiper
@@ -309,10 +320,10 @@ const styles = StyleSheet.create({
   },
   todayHeader: {
     color: '#000000',
-  fontWeight: '600',
-  fontSize: 20,
-  textTransform: 'capitalize',
- // backgroundColor: '#9a0ff1', 
+    fontWeight: '600',
+    fontSize: 20,
+    textTransform: 'capitalize',
+    // backgroundColor: '#9a0ff1', 
 
   },
   itemWeekdayActive: {
@@ -366,7 +377,7 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingHorizontal: 16,
-   // backgroundColor: '#34ff30',
+    // backgroundColor: '#34ff30',
     minHeight: 50,
     alignItems: "center",
     justifyContent: "center",
@@ -382,10 +393,10 @@ const styles = StyleSheet.create({
   },
   containerIcon: {
     width: 40,
-  height: 40,
-  alignItems: 'center',
-  justifyContent: 'center',
-   //backgroundColor: '#303aff', 
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+    //backgroundColor: '#303aff', 
   },
   headerCenter: {
     // flex: 1,
@@ -402,10 +413,10 @@ const styles = StyleSheet.create({
   },
   subDateHeader: {
     fontSize: 16,
-  fontWeight: '500',
-  color: '#000000',
-  marginTop: 4,
-  // backgroundColor: '#0ff1f1', 
+    fontWeight: '500',
+    color: '#000000',
+    marginTop: 4,
+    // backgroundColor: '#0ff1f1', 
   },
   picker: {
     maxHeight: 90,
