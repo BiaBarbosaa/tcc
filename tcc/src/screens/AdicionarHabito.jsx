@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image, ScrollView, Alert,} from "react-native";
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image, ScrollView, Alert, } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
@@ -19,7 +19,7 @@ function AdicionarHabito({ navigation }) {
     }
 
     try {
-      const usuario_id = await AsyncStorage.getItem("id"); 
+      const usuario_id = await AsyncStorage.getItem("id");
 
       const formData = {
         titulo: titulo,
@@ -27,7 +27,7 @@ function AdicionarHabito({ navigation }) {
         usuario_id: usuario_id,
       };
 
-      const response = await axios.post( "http://10.0.2.2:3002/cadastrarHabito", formData );
+      const response = await axios.post("http://10.0.2.2:3002/cadastrarHabito", formData);
 
       if (response.status === 201) {
         setTitulo("");
@@ -49,15 +49,15 @@ function AdicionarHabito({ navigation }) {
     }
   };
 
-   return (
-    <KeyboardAwareScrollView
-      style={{ flex: 1 }}
-      contentContainerStyle={{ flexGrow: 1 }}
-      extraScrollHeight={20}
-      keyboardShouldPersistTaps="handled"
-    >
-      <SafeAreaProvider>
-        <SafeAreaView style={{ flex: 1 }}>
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={{ flex: 1 }}>
+        <KeyboardAwareScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ paddingBottom: 40 }}
+          extraScrollHeight={20}
+          keyboardShouldPersistTaps="handled"
+        >
           <LinearGradient
             colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
             start={{ x: 1, y: 0 }}
@@ -231,9 +231,9 @@ function AdicionarHabito({ navigation }) {
               </View>
             </TouchableOpacity>
           </View>
-        </SafeAreaView>
-      </SafeAreaProvider>
-    </KeyboardAwareScrollView>
+        </KeyboardAwareScrollView>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
   containerConteudo: {
     flex: 1,
     padding: 25
-    
+
   },
   input: {
     height: 50,
@@ -287,11 +287,15 @@ const styles = StyleSheet.create({
   containerMenor1: {
     width: "100%",
     flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
     marginBottom: 5
   },
   containerMenor2: {
     width: "100%",
-    flexDirection: "row"
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
   },
   circulo: {
     width: 50,
@@ -360,7 +364,7 @@ const styles = StyleSheet.create({
   label: {
     marginBottom: 5
   },
-  
+
 });
 
 export default AdicionarHabito;
