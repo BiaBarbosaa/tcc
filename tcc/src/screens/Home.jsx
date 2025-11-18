@@ -181,6 +181,10 @@ function Home({ navigation }) {
         onPress={() => handleEditar(item.id)}
       >
         <View style={styles.habitoContent}>
+          <View style={styles.containerIconC}>
+          <Ionicons name="chevron-back" size={25} color="#010911" />
+
+          </View>
           <View style={styles.habitoInfo}>
             <Text style={styles.habitoNome}>{item.titulo}</Text>
           </View>
@@ -204,9 +208,9 @@ function Home({ navigation }) {
       <View style={styles.container}>
         <View style={styles.header}>
           <View style={styles.headerContent}>
-            <TouchableOpacity style={styles.containerIcon} onPress={irParaDiaAnterior}>
-              <Ionicons name="chevron-back-outline" size={22} color="#010911" />
-            </TouchableOpacity>
+          <TouchableOpacity style={styles.containerIcon} onPress={irParaDiaAnterior}>
+  <Ionicons name="chevron-back" size={25} color="#010911" />
+</TouchableOpacity>
 
             <View style={styles.headerCenter}>
               <Text style={styles.todayHeader}>{headerDate.main}</Text>
@@ -215,7 +219,7 @@ function Home({ navigation }) {
               )}
             </View>
             <TouchableOpacity style={styles.containerIcon} onPress={irParaDiaPosterior}>
-              <Ionicons name="chevron-forward-outline" size={22} color="#010911" />
+              <Ionicons name="chevron-forward-outline" size={25} color="#010911" />
             </TouchableOpacity>
           </View>
         </View>
@@ -533,27 +537,42 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#fff',
   },
-  ///////
   habitoCard: {
-    backgroundColor: "#ff0682",
+   // backgroundColor: "#ff0682",
     borderRadius: 20,
-    marginBottom: 12,
+    //marginBottom: 12,
     height: 90,
+    alignItems:"center",
+    justifyContent:"center",
+    padding:20,
+
+  },
+  containerIconC:{
+    width:"13%",
+    height:"100%",
+  //  backgroundColor: "#ff0682",
 
   },
   habitoContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 15,
+    
+    // padding: 15,
+   // backgroundColor: "#91235a",
+
   },
   habitoInfo: {
     flex: 1,
+  //  backgroundColor: "#289123",
+
   },
   habitoNome: {
     fontSize: 20,
     fontWeight: "black",
     color: "#000",
     marginBottom: 5,
+    textTransform: 'capitalize',
+
   },
   receitaDetalhes: {
     flexDirection: 'row',

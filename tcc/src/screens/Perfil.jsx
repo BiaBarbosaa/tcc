@@ -18,6 +18,7 @@ function Perfil({ navigation }) {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
 
+  
   // pegar o ID do usuário salvo no AsyncStorage
   useEffect(() => {
     const carregarId = async () => {
@@ -146,7 +147,7 @@ const styles = StyleSheet.create({
     width: "100%",
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 15,
+    marginTop: 5,
         //  backgroundColor: "#ff6b9f87",
  
   },

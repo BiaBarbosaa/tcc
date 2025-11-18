@@ -79,66 +79,36 @@ function AdicionarHabito({ navigation }) {
             <View style={styles.containerIcone}>
               <View style={styles.containerMenor1}>
                 <View style={styles.circulo}>
-                  <Image
-                    source={require("../../res/img/icon_livro.png")}
-                    style={styles.imagem}
-                  />
+                  <Image source={require("../../res/img/icon_livro.png")} style={styles.imagem} />
                 </View>
                 <View style={styles.circulo}>
-                  <Image
-                    source={require("../../res/img/icon_copo.png")}
-                    style={styles.imagem}
-                  />
+                  <Image source={require("../../res/img/icon_copo.png")} style={styles.imagem} />
                 </View>
                 <View style={styles.circulo}>
-                  <Image
-                    source={require("../../res/img/icon_halter.png")}
-                    style={styles.imagem}
-                  />
+                  <Image source={require("../../res/img/icon_halter.png")} style={styles.imagem} />
                 </View>
                 <View style={styles.circulo}>
-                  <Image
-                    source={require("../../res/img/icon_reciclagem.png")}
-                    style={styles.imagem}
-                  />
+                  <Image source={require("../../res/img/icon_reciclagem.png")} style={styles.imagem} />
                 </View>
                 <View style={styles.circulo}>
-                  <Image
-                    source={require("../../res/img/icon_camera.png")}
-                    style={styles.imagem}
-                  />
+                  <Image source={require("../../res/img/icon_camera.png")} style={styles.imagem} />
                 </View>
               </View>
               <View style={styles.containerMenor2}>
                 <View style={styles.circulo}>
-                  <Image
-                    source={require("../../res/img/icon_verdura.png")}
-                    style={styles.imagem}
-                  />
+                  <Image source={require("../../res/img/icon_verdura.png")} style={styles.imagem} />
                 </View>
                 <View style={styles.circulo}>
-                  <Image
-                    source={require("../../res/img/icon_dormir.png")}
-                    style={styles.imagem}
-                  />
+                  <Image source={require("../../res/img/icon_dormir.png")} style={styles.imagem} />
                 </View>
                 <View style={styles.circulo}>
-                  <Image
-                    source={require("../../res/img/icon_vassoura.png")}
-                    style={styles.imagem}
-                  />
+                  <Image source={require("../../res/img/icon_vassoura.png")} style={styles.imagem} />
                 </View>
                 <View style={styles.circulo}>
-                  <Image
-                    source={require("../../res/img/icon_fruta.png")}
-                    style={styles.imagem}
-                  />
+                  <Image source={require("../../res/img/icon_fruta.png")} style={styles.imagem} />
                 </View>
                 <View style={styles.circulo}>
-                  <Image
-                    source={require("../../res/img/icon_folha.png")}
-                    style={styles.imagem}
-                  />
+                  <Image source={require("../../res/img/icon_folha.png")} style={styles.imagem} />
                 </View>
               </View>
             </View>
@@ -258,7 +228,7 @@ const styles = StyleSheet.create({
     color: "#1E1E1E"
   },
   textoFreqSelecionado: {
-    color: "#fff"
+    color: "#1E1E1E"
   },
   containerConteudo: {
     flex: 1,
@@ -277,34 +247,36 @@ const styles = StyleSheet.create({
   },
   containerIcone: {
     width: "100%",
-    height: "25%",
-    backgroundColor: "#9966cc7a",
-    borderRadius: 20,
-    marginTop: 10,
-    alignItems: "center",
-    justifyContent: "center"
+  height: "25%",
+  backgroundColor: "#9966cc7a",
+  borderRadius: 20,
+  marginTop: 10,
+  paddingHorizontal: 10,          
+  justifyContent: "center",
   },
   containerMenor1: {
     width: "100%",
     flexDirection: "row",
-    justifyContent: "center",
+    justifyContent: "space-between", 
     alignItems: "center",
-    marginBottom: 5
+    marginBottom: 10,
   },
   containerMenor2: {
     width: "100%",
     flexDirection: "row",
-    justifyContent: "center",
+    justifyContent: "space-between", 
     alignItems: "center",
+    //backgroundColor: "#9966CC",
+
   },
   circulo: {
-    width: 50,
-    height: 50,
+    width: 45,
+    height: 45,
     borderRadius: 25,
     backgroundColor: "#9966CC",
     alignItems: "center",
     justifyContent: "center",
-    marginHorizontal: 5
+    marginHorizontal: 8,
   },
   imagem: {
     width: 30,
@@ -314,6 +286,7 @@ const styles = StyleSheet.create({
   containerFreq: {
     width: "100%",
     marginTop: 10
+
   },
   linhaFreq1: {
     width: "100%",
@@ -335,7 +308,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 3
   },
   freqSelecionado: {
-    backgroundColor: "#9966CC"
+    backgroundColor: "#89CFF0"
   },
   botaoAdicionar: {
     borderRadius: 30,
@@ -348,7 +321,9 @@ const styles = StyleSheet.create({
     width: "100%",
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 30
+    marginTop: 20,
+    //backgroundColor: "#ea2f2f",
+
   },
   textoBotao: {
     fontSize: 18,

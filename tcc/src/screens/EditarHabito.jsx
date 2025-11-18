@@ -21,7 +21,7 @@ function EditarHabito({ navigation, route }) {
     const data = { titulo, frequencia };
 
     axios
-      .patch(`http://10.0.2.2:3002/atualizar/${id}`, data)
+      .patch(`http://10.0.2.2:3002/atualizarHabito/${id}`, data)
       .then((response) => {
         Alert.alert("Sucesso", "Hábito atualizado com sucesso!");
         setTitulo('');

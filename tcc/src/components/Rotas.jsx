@@ -4,6 +4,7 @@ import Home from "../screens/Home";
 import AdicionarHabito from "../screens/AdicionarHabito";
 import Perfil from "../screens/Perfil";
 import Historico from "../screens/Historico";
+import EditarHabito from "../screens/EditarHabito";
 
 const Tab = createBottomTabNavigator();
 
@@ -51,6 +52,10 @@ export default function Rotas() {
        <Tab.Screen
         name="Historico"
         component={Historico}
+      />
+       <Tab.Screen
+        name="EditarHabito"
+        component={EditarHabito}
       />
       
 
