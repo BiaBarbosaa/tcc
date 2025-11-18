@@ -4,7 +4,6 @@ import Home from "../screens/Home";
 import AdicionarHabito from "../screens/AdicionarHabito";
 import Perfil from "../screens/Perfil";
 import Historico from "../screens/Historico";
-import EditarHabito from "../screens/EditarHabito";
 
 const Tab = createBottomTabNavigator();
 
@@ -17,21 +16,23 @@ export default function Rotas() {
         tabBarIcon: ({ size, color }) => {
           let icone_nome;
           if (route.name === "Home") {
-            icone_nome = "person-circle-outline";
+            icone_nome = "home-outline";
           } else if (route.name === "AdicionarHabito") {
-            icone_nome = "person-circle-outline";
-          } else if (route.name === "Perfil") {
-            icone_nome = "person-circle-outline";
+            icone_nome = "add-circle-outline";
           } else if (route.name === "Historico") {
+            icone_nome = "film-outline";
+          
+          } else if (route.name === "Perfil") {
             icone_nome = "person-circle-outline";
           }
 
           return <Ionicons name={icone_nome} size={size} color={color} />;
         },
-        tabBarActiveTintColor: "#e92872",
+        tabBarActiveTintColor: "#000000",
         tabBarInactiveTintColor: "#000000",
         tabBarStyle: {
           backgroundColor: "#ffffff",
+        
         },
       })}
     >
@@ -47,9 +48,9 @@ export default function Rotas() {
         name="Perfil"
         component={Perfil}
       />
-      <Tab.Screen
-        name="EditarHabito"
-        component={EditarHabito}
+       <Tab.Screen
+        name="Historico"
+        component={Historico}
       />
       
 

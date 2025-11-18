@@ -1,6 +1,6 @@
 // Fontes: https://www.youtube.com/watch?v=zkNADBWGtBQ&list=PLWXwBPsA4Gx0XmaS6Zpc-kwpmRb1un7m8&index=9 // calendario
 import React, { useState, useRef, useMemo } from "react";
-import {StyleSheet,Dimensions,TouchableWithoutFeedback,SafeAreaView,View,Text,TouchableOpacity,FlatList,} from "react-native";
+import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity, FlatList, } from "react-native";
 import moment from "moment";
 import "moment/locale/pt-br";
 import Swiper from "react-native-swiper";
@@ -192,20 +192,22 @@ function Home({ navigation }) {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        <View style={styles.header}>
-
-          <Text style={styles.todayHeader}>
-          <Ionicons name="chevron-back-outline" size={22} color="#010911" />
-
-            {headerDate.main}
-            <Ionicons name="chevron-forward-outline" size={22} color="#010911" />
-
-          </Text>
-          {headerDate.sub && (
-            <Text style={styles.subDateHeader}>{headerDate.sub}</Text>
-          )}
-
-        </View>
+      <View style={styles.header}>
+  <View style={styles.headerContent}>
+    <TouchableOpacity style={styles.containerIcon}>
+      <Ionicons name="chevron-back-outline" size={22} color="#010911" />
+    </TouchableOpacity>
+    <View style={styles.headerCenter}>
+      <Text style={styles.todayHeader}>{headerDate.main}</Text>
+      {headerDate.sub && (
+        <Text style={styles.subDateHeader}>{headerDate.sub}</Text>
+      )}
+    </View>
+    <TouchableOpacity style={styles.containerIcon}>
+      <Ionicons name="chevron-forward-outline" size={22} color="#010911" />
+    </TouchableOpacity>
+  </View>
+</View>
 
         <View style={styles.picker}>
           <Swiper
@@ -264,7 +266,6 @@ function Home({ navigation }) {
                 <View style={styles.placeholder}>
                   <View style={styles.placeholderInset}>
                     <Text style={styles.placeholderText}>
-
                       Ei, você ainda não tem nenhum hábito por aqui...
                     </Text>
 
@@ -303,12 +304,16 @@ function Home({ navigation }) {
   );
 }
 const styles = StyleSheet.create({
+  iconeSeta: {
+    fontWeight: "bold",
+  },
   todayHeader: {
     color: '#000000',
-    fontWeight: 'bold',
-    fontSize: 20,
-    fontWeight: '600',
-    textTransform: 'capitalize',
+  fontWeight: '600',
+  fontSize: 20,
+  textTransform: 'capitalize',
+ // backgroundColor: '#9a0ff1', 
+
   },
   itemWeekdayActive: {
     color: '#000000'
@@ -358,17 +363,37 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    // paddingVertical: 24,
   },
   header: {
     paddingHorizontal: 16,
-    //  marginBottom: 20,
-    // backgroundColor: '#34ff30',
+   // backgroundColor: '#34ff30',
     minHeight: 50,
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 10,
+
   },
+  headerContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '50%',
+    //backgroundColor: '#ff307c', 
+  },
+  containerIcon: {
+    width: 40,
+  height: 40,
+  alignItems: 'center',
+  justifyContent: 'center',
+   //backgroundColor: '#303aff', 
+  },
+  headerCenter: {
+    // flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    //backgroundColor: '#f5ff30',
+  },
+
   title: {
     fontSize: 32,
     fontWeight: '700',
@@ -377,9 +402,10 @@ const styles = StyleSheet.create({
   },
   subDateHeader: {
     fontSize: 16,
-    fontWeight: '500',
-    color: '#000000',
-    marginTop: 4,
+  fontWeight: '500',
+  color: '#000000',
+  marginTop: 4,
+  // backgroundColor: '#0ff1f1', 
   },
   picker: {
     maxHeight: 90,
@@ -449,7 +475,7 @@ const styles = StyleSheet.create({
     marginTop: 0,
     padding: 0,
     backgroundColor: 'transparent',
-    //    backgroundColor: '#4ccfff',
+    //   backgroundColor: '#4ccfff',
   },
   placeholderInset: {
     flex: 1,
