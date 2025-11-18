@@ -128,18 +128,18 @@ function Cadastrar({ navigation }) {
                             </Text>
                             <Text style={styles.requisitoTexto}>
                             <Icon 
-                                name={temMaiuscula ? "checkmark" : "close"} 
+                                name={temEspecial ? "checkmark" : "close"} 
                                 size={15}
-                                color={temMaiuscula ? "#EFD7E4" : "#E66579"}
+                                color={temEspecial ? "#EFD7E4" : "#E66579"}
                                 
                             />
                                  Pelo menos 1 caractere especial
                             </Text>
                             <Text style={styles.requisitoTexto}>
                             <Icon 
-                                name={temEspecial ? "checkmark" : "close"} 
+                                name={temMaiuscula ? "checkmark" : "close"} 
                                 size={15}
-                                color={temEspecial ? "#EFD7E4" : "#E66579"}
+                                color={temMaiuscula ? "#EFD7E4" : "#E66579"}
                                 
                             />
                                  Pelo menos 1 letra maiúscula
