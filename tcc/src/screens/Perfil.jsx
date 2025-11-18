@@ -39,7 +39,7 @@ function Perfil({ navigation }) {
       const data = { nome, email, senha };
 
       const response = await axios.put(
-        `http://10.0.2.2:3002/usuarios/${id}/perfil`, // mesma porta do back
+        `http://10.0.2.2:3002/usuarios/${id}/perfil`, 
         data
       );
       setNome("");

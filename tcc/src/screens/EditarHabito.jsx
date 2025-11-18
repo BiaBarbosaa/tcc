@@ -12,7 +12,6 @@ function EditarHabito({ navigation, route }) {
 
   console.log("ID recebido:", id);
 
-  // 🔹 Função para editar hábito
   const handleEditar = () => {
     if (!titulo || !frequencia) {
       Alert.alert("Erro", "Por favor, preencha todos os campos.");

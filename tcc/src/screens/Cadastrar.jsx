@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient'; // usado pra o fundo colorido com degradê
+import LinearGradient from 'react-native-linear-gradient'; 
 import Icon from "@react-native-vector-icons/ionicons"; 
-import { SafeAreaProvider } from "react-native-safe-area-context"; // evita que conteúdo encoste na borda da tela
-import { Picker } from '@react-native-picker/picker'; // campo de seleção (sexo)
-import axios from 'axios'; // pra enviar os dados pro back-end (API)
+import { SafeAreaProvider } from "react-native-safe-area-context"; 
+import { Picker } from '@react-native-picker/picker'; 
+import axios from 'axios'; 
 
 
 function Cadastrar({ navigation }) {
@@ -13,8 +13,8 @@ function Cadastrar({ navigation }) {
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
     const [sexo, setSexo] = useState("");
-    const [mostrarSenha, setMostrarSenha] = useState(false); // controla se a senha aparece ou não
-    const [erroSenha, setErroSenha] = useState(false); // controla a exibição dos avisos
+    const [mostrarSenha, setMostrarSenha] = useState(false);
+    const [erroSenha, setErroSenha] = useState(false);
 
     const toggleMostrarSenha = () => setMostrarSenha(!mostrarSenha);
 
@@ -35,13 +35,11 @@ function Cadastrar({ navigation }) {
             setErroSenha(true);
             return;
         }
-        // Dados que serão enviados pra API
         const formData = { nome, email, senha, sexo };
 
         try {
             const response = await axios.post('http://10.0.2.2:3002/cadastrar', formData);
             if (response.status === 201) {
-                // Limpa os campos e volta pra tela de login
                 setNome('');
                 setEmail('');
                 setSenha('');
@@ -170,29 +168,29 @@ function Cadastrar({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-    fundo: { // fundo da tela (gradiente)
+    fundo: { 
         flex: 1,
         alignItems: "center",
         justifyContent: "center",
     },
-    container: { // “caixa branca” principal
+    container: { 
         width: '80%',
         height: "70%", 
-        backgroundColor: "rgba(255, 255, 255, 0.4)", // opacidade
+        backgroundColor: "rgba(255, 255, 255, 0.4)", 
         borderRadius: 30,
         padding: 20,
     },
-    titulo: { // texto “Cadastrar-se”
+    titulo: { 
         fontSize: 30,
         fontWeight: "bold",
         color: "#FFF9F9",
         textAlign: "center",
         marginBottom: 20,
     },
-    input: { // campos de texto (nome, email)
+    input: {
         height: 50,
         width: "100%",
-        borderColor: "#FFF9F9", // muda essa cor pra alterar a borda
+        borderColor: "#FFF9F9", 
         borderWidth: 1,
         borderRadius: 25,
         paddingHorizontal: 20,
@@ -200,53 +198,53 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: "#FFF9F9",
     },
-    pickerContainer: { // contorno do select de sexo
+    pickerContainer: { 
         borderWidth: 1,
         borderColor: "#FFF9F9",
         borderRadius: 25,
         marginBottom: 15,
         overflow: 'hidden',
     },
-    picker: { // select interno
+    picker: { 
         height: 50,
         color: "#FFF9F9",
         width: "100%",
     },
-    containerSenha: { // envolve o input e o ícone do olho
+    containerSenha: { 
         position: 'relative',
         marginBottom: 10,
     },
-    inputSenha: { // campo da senha
+    inputSenha: { 
         height: 50,
         width: "100%",
         borderColor: "#FFF9F9",
         borderWidth: 1,
         borderRadius: 25,
         paddingHorizontal: 20,
-        paddingRight: 50, // espaço pro ícone
+        paddingRight: 50,
         fontSize: 16,
         color: "#FFF9F9",
     },
-    inputSenhaErro: { // borda vermelha quando a senha é inválida
+    inputSenhaErro: {
         borderColor: "#FD5C5C",
         borderWidth: 1,
     },
-    iconeContainer: { // posição do ícone de olho
+    iconeContainer: { 
         position: 'absolute',
         right: 15,
         top: 13,
         padding: 5,
     },
     icone: {
-        color: "rgba(255, 255, 255, 0.8)", // cor do ícone
+        color: "rgba(255, 255, 255, 0.8)", 
     },
-    requisitosContainer: { // container dos textos de erro
+    requisitosContainer: { 
         marginBottom: 10,
     //backgroundColor: "#99f642",
     alignItems:"flex-start"
     
     },
-    requisitoTexto: { // estilo dos textos dos requisitos da senha
+    requisitoTexto: {
         fontSize: 14,
         textAlign: "center",
         color: "#FFF9F9",
@@ -254,7 +252,7 @@ const styles = StyleSheet.create({
       
 
     },
-    botaoCriarConta: { // botão de criar conta
+    botaoCriarConta: { 
         backgroundColor: "#f6429c",
         borderRadius: 30,
         height: 50,
@@ -280,7 +278,7 @@ const styles = StyleSheet.create({
         textAlign: "center",
         fontWeight: "bold",
     },
-    containerLinha: { // linha “já tem conta?”
+    containerLinha: { 
         width: "100%",
         flexDirection: "row",
         justifyContent: 'center',

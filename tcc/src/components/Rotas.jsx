@@ -1,5 +1,5 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import Icon from "react-native-vector-icons/Ionicons";
+import Ionicons from "@react-native-vector-icons/ionicons";
 import Home from "../screens/Home";
 import AdicionarHabito from "../screens/AdicionarHabito";
 import Perfil from "../screens/Perfil";
@@ -26,7 +26,7 @@ export default function Rotas() {
             icone_nome = "person-circle-outline";
           }
 
-          return <Icon name={icone_nome} size={size} color={color} />;
+          return <Ionicons name={icone_nome} size={size} color={color} />;
         },
         tabBarActiveTintColor: "#e92872",
         tabBarInactiveTintColor: "#000000",

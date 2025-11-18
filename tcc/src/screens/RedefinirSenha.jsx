@@ -6,9 +6,9 @@ import axios from "axios";
 
 function RedefinirSenha({ navigation }) {
     const [email, setEmail] = useState("");
-    const [novaSenha, setNovaSenha] = useState(""); // renomeei para consistência
+    const [novaSenha, setNovaSenha] = useState(""); 
     const [mostrarSenha, setMostrarSenha] = useState(false);
-    const [erroSenha, setErroSenha] = useState(false); // controla a exibição dos avisos
+    const [erroSenha, setErroSenha] = useState(false); 
     
 
     const toggleMostrarSenha = () => setMostrarSenha(!mostrarSenha);
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: "#FFF9F9",
     },
-    inputSenhaErro: { // borda vermelha quando a senha é inválida
+    inputSenhaErro: { 
         borderColor: "#FD5C5C",
         borderWidth: 1,
     },
@@ -227,13 +227,13 @@ const styles = StyleSheet.create({
         color: "#FFF9F9",
         fontWeight: "bold",
     },
-    requisitosContainer: { // container dos textos de erro
+    requisitosContainer: { 
         marginBottom: 10,
     //backgroundColor: "#99f642",
     alignItems:"flex-start"
     
     },
-    requisitoTexto: { // estilo dos textos dos requisitos da senha
+    requisitoTexto: { 
         fontSize: 14,
         textAlign: "center",
         color: "#FFF9F9",
