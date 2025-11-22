@@ -61,22 +61,22 @@ const controllerSenai = {
     },
 
     // cadastrar habito
-    cadastrarHabito: async (req, res) => {
-        const { usuario_id, titulo, frequencia } = req.body;
+   cadastrarHabito: async (req, res) => {
+    const { usuario_id, titulo, frequencia, icone } = req.body;
 
-        try {
-            const resultado = await modelSenai.cadastrarHabito(usuario_id, titulo, frequencia);
+    try {
+        const resultado = await modelSenai.cadastrarHabito(usuario_id, titulo, frequencia, icone);
 
-            if (resultado.affectedRows > 0) {
-                res.status(201).json({ msg: "habito cadastrada com sucesso" });
-            } else {
-                res.status(400).json({ msg: "Falha ao realizar o cadastro" });
-            }
-        } catch (erro) {
-            console.error("Erro ao cadastrar hábito:", erro);
-            res.status(500).json({ error: 'Erro ao tentar cadastrar hábito' });
+        if (resultado.affectedRows > 0) {
+            res.status(201).json({ msg: "Hábito cadastrado com sucesso" });
+        } else {
+            res.status(400).json({ msg: "Falha ao realizar o cadastro" });
         }
-    },
+    } catch (erro) {
+        console.error("Erro ao cadastrar hábito:", erro);
+        res.status(500).json({ error: 'Erro ao tentar cadastrar hábito' });
+    }
+},
 
 
     // listar habitos por usuario id

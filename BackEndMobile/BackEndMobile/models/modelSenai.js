@@ -31,15 +31,11 @@ const modelSenai = {
     },
 
     // CADASTRAR HÁBITO
-    cadastrarHabito: async (usuario_id, titulo, frequencia) => {
-        try {
-            return await executeQuery(
-                "INSERT INTO cadastrar_habito (usuario_id, titulo, frequencia) VALUES (?, ?, ?)",
-                [usuario_id, titulo, frequencia]
-            );
-        } catch (error) {
-            throw error;
-        }
+    cadastrarHabito: async (usuario_id, titulo, frequencia, icone) => {
+        return await executeQuery(
+            "INSERT INTO cadastrar_habito (usuario_id, titulo, frequencia, icone) VALUES (?, ?, ?, ?)",
+            [usuario_id, titulo, frequencia, icone]
+        );
     },
 
     // LISTAR HÁBITOS POR USUÁRIO

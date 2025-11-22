@@ -11,9 +11,10 @@ function AdicionarHabito({ navigation }) {
   const [titulo, setTitulo] = useState("");
   const [frequencia, setFrequencia] = useState("");
   const [diasSelecionados, setDiasSelecionados] = useState([]);
+  const [icone, setIcone] = useState("");
 
   const handleCadastrarHabito = async () => {
-    if (!titulo || !frequencia) {
+    if (!titulo || !frequencia || !icone) {
       Alert.alert("Erro", "Todos os campos são obrigatórios!");
       return;
     }
@@ -25,6 +26,7 @@ function AdicionarHabito({ navigation }) {
         titulo: titulo,
         frequencia: frequencia,
         usuario_id: usuario_id,
+        icone: icone
       };
 
       const response = await axios.post("http://10.0.2.2:3002/cadastrarHabito", formData);
@@ -78,38 +80,98 @@ function AdicionarHabito({ navigation }) {
             <Text style={styles.texto}>Escolher Ícone</Text>
             <View style={styles.containerIcone}>
               <View style={styles.containerMenor1}>
-                <View style={styles.circulo}>
+                <TouchableOpacity
+                  style={[
+                    styles.circulo,
+                    icone === "icon_livro" && { backgroundColor: "#FF6B9E" }
+                  ]}
+                  onPress={() => setIcone("icon_livro")}
+                >
                   <Image source={require("../../res/img/icon_livro.png")} style={styles.imagem} />
-                </View>
-                <View style={styles.circulo}>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[
+                    styles.circulo,
+                    icone === "icon_copo" && { backgroundColor: "#FF6B9E" }
+                  ]}
+                  onPress={() => setIcone("icon_copo")}
+                >
                   <Image source={require("../../res/img/icon_copo.png")} style={styles.imagem} />
-                </View>
-                <View style={styles.circulo}>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[
+                    styles.circulo,
+                    icone === "icon_halter" && { backgroundColor: "#FF6B9E" }
+                  ]}
+                  onPress={() => setIcone("icon_halter")}
+                >
                   <Image source={require("../../res/img/icon_halter.png")} style={styles.imagem} />
-                </View>
-                <View style={styles.circulo}>
+                </TouchableOpacity>
+               <TouchableOpacity
+                  style={[
+                    styles.circulo,
+                    icone === "icon_reciclagem" && { backgroundColor: "#FF6B9E" }
+                  ]}
+                  onPress={() => setIcone("icon_reciclagem")}
+                >
                   <Image source={require("../../res/img/icon_reciclagem.png")} style={styles.imagem} />
-                </View>
-                <View style={styles.circulo}>
+                </TouchableOpacity>
+                 <TouchableOpacity
+                  style={[
+                    styles.circulo,
+                    icone === "icon_camera" && { backgroundColor: "#FF6B9E" }
+                  ]}
+                  onPress={() => setIcone("icon_camera")}
+                >
                   <Image source={require("../../res/img/icon_camera.png")} style={styles.imagem} />
-                </View>
+                </TouchableOpacity>
               </View>
               <View style={styles.containerMenor2}>
-                <View style={styles.circulo}>
+                 <TouchableOpacity
+                  style={[
+                    styles.circulo,
+                    icone === "icon_verdura" && { backgroundColor: "#FF6B9E" }
+                  ]}
+                  onPress={() => setIcone("icon_verdura")}
+                >
                   <Image source={require("../../res/img/icon_verdura.png")} style={styles.imagem} />
-                </View>
-                <View style={styles.circulo}>
+                </TouchableOpacity>
+                 <TouchableOpacity
+                  style={[
+                    styles.circulo,
+                    icone === "icon_dormir" && { backgroundColor: "#FF6B9E" }
+                  ]}
+                  onPress={() => setIcone("icon_dormir")}
+                >
                   <Image source={require("../../res/img/icon_dormir.png")} style={styles.imagem} />
-                </View>
-                <View style={styles.circulo}>
+                </TouchableOpacity>
+                 <TouchableOpacity
+                  style={[
+                    styles.circulo,
+                    icone === "icon_vassoura" && { backgroundColor: "#FF6B9E" }
+                  ]}
+                  onPress={() => setIcone("icon_vassoura")}
+                >
                   <Image source={require("../../res/img/icon_vassoura.png")} style={styles.imagem} />
-                </View>
-                <View style={styles.circulo}>
+                </TouchableOpacity>
+                 <TouchableOpacity
+                  style={[
+                    styles.circulo,
+                    icone === "icon_fruta" && { backgroundColor: "#FF6B9E" }
+                  ]}
+                  onPress={() => setIcone("icon_fruta")}
+                >
                   <Image source={require("../../res/img/icon_fruta.png")} style={styles.imagem} />
-                </View>
-                <View style={styles.circulo}>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[
+                    styles.circulo,
+                    icone === "icon_folha" && { backgroundColor: "#FF6B9E" }
+                  ]}
+                  onPress={() => setIcone("icon_folha")}
+                >
                   <Image source={require("../../res/img/icon_folha.png")} style={styles.imagem} />
-                </View>
+                </TouchableOpacity>
               </View>
             </View>
 
@@ -247,24 +309,24 @@ const styles = StyleSheet.create({
   },
   containerIcone: {
     width: "100%",
-  height: "25%",
-  backgroundColor: "#9966cc7a",
-  borderRadius: 20,
-  marginTop: 10,
-  paddingHorizontal: 10,          
-  justifyContent: "center",
+    height: "25%",
+    backgroundColor: "#9966cc7a",
+    borderRadius: 20,
+    marginTop: 10,
+    paddingHorizontal: 10,
+    justifyContent: "center",
   },
   containerMenor1: {
     width: "100%",
     flexDirection: "row",
-    justifyContent: "space-between", 
+    justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 10,
   },
   containerMenor2: {
     width: "100%",
     flexDirection: "row",
-    justifyContent: "space-between", 
+    justifyContent: "space-between",
     alignItems: "center",
     //backgroundColor: "#9966CC",
 
