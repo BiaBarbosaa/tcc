@@ -191,35 +191,55 @@ const corDoCirculo = (corFundo) => {
   if (corFundo === "#C4A6E1") return "#9966CC"; // card roxo → círculo roxo
   return "#FFFFFF";
 };
+const iconeMapDB = {
+  livro: "icon_livro",
+  copo: "icon_copo",
+  halter: "icon_halter",
+  reciclagem: "icon_reciclagem",
+  camera: "icon_camera",
+  verdura: "icon_verdura",
+  dormir: "icon_dormir",
+  vassoura: "icon_vassoura",
+  fruta: "icon_fruta",
+  folha: "icon_folha",
+};
     return (
-      <TouchableOpacity
-        style={[styles.habitoCard, { backgroundColor: corFundo }]}
-        activeOpacity={0.7}
-        onPress={() => handleEditar(item.id)}
-      >
-        <View style={styles.habitoContent}>
-<View style={[styles.iconCircle, { backgroundColor: corDoCirculo(corFundo) }]}>
-            <Image
-              source={icones[item.icone]}
-              style={styles.iconInside}
-            />
-          </View>
-          <View style={styles.habitoInfo}>
-            <Text style={styles.habitoNome}>{item.titulo}</Text>
-          </View>
+  <TouchableOpacity
+    style={[styles.habitoCard, { backgroundColor: corFundo }]}
+    activeOpacity={0.7}
+    onPress={() =>
+      navigation.navigate("EditarHabito", {
+        id: item.id,
+        habito: {
+          ...item,
+          icone: iconeMapDB[item.icone] || item.icone, // garante o ícone correto
+        },
+      })
+    }
+  >
+    <View style={styles.habitoContent}>
+      <View style={[styles.iconCircle, { backgroundColor: corDoCirculo(corFundo) }]}>
+        <Image
+          source={icones[item.icone]}
+          style={styles.iconInside}
+        />
+      </View>
+      <View style={styles.habitoInfo}>
+        <Text style={styles.habitoNome}>{item.titulo}</Text>
+      </View>
 
-          <TouchableOpacity
-            style={[
-              styles.checkContainer,
-              marcado && { backgroundColor: "#4CAF50", borderColor: "#4CAF50" },
-            ]}
-            onPress={() => toggleCheck(item.id)}
-          >
-            {marcado && <Ionicons name="checkmark" size={22} color="#fff" />}
-          </TouchableOpacity>
-        </View>
+      <TouchableOpacity
+        style={[
+          styles.checkContainer,
+          marcado && { backgroundColor: "#4CAF50", borderColor: "#4CAF50" },
+        ]}
+        onPress={() => toggleCheck(item.id)}
+      >
+        {marcado && <Ionicons name="checkmark" size={22} color="#fff" />}
       </TouchableOpacity>
-    );
+    </View>
+  </TouchableOpacity>
+);
   };
 
   return (

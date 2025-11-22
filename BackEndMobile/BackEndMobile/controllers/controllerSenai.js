@@ -243,8 +243,23 @@ atualizarHabito: async (req, res) => {
             console.error("Erro ao redefinir senha:", erro);
             res.status(500).json({ error: "Erro ao redefinir senha" });
         }
-    }
+    },
+// Listar usuário por ID
+listarUsuarioPorID: async (req, res) => {
+    const { id } = req.params;
+    try {
+        const usuario = await modelSenai.listarUsuarioID(id);
 
+        if (!usuario.length) {
+            return res.status(404).json({ msg: "Usuário não encontrado" });
+        }
+
+        res.status(200).json(usuario[0]);
+    } catch (erro) {
+        console.error("Erro ao buscar usuário:", erro);
+        res.status(500).json({ error: "Erro ao buscar usuário" });
+    }
+},
 };
 
 module.exports = controllerSenai;

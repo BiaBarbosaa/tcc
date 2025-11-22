@@ -16,4 +16,6 @@ router.delete('/deletarHabito/:id', controllerSenai.deletarHabito); // deletar h
 router.put("/usuarios/:id/perfil", controllerSenai.atualizarPerfilUsuario); // atualizar perfil
 router.put('/usuario/redefinir-senha', controllerSenai.redefinirSenha); // redefinir senha
 
+router.get('/usuarios/:id', controllerSenai.listarUsuarioPorID); // buscar usuário por ID
+
 module.exports = router;

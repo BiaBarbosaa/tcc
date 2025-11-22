@@ -21,14 +21,25 @@ function Perfil({ navigation }) {
   
   // pegar o ID do usuário salvo no AsyncStorage
   useEffect(() => {
-    const carregarId = async () => {
+  const carregarUsuario = async () => {
+    try {
       const usuarioId = await AsyncStorage.getItem("id");
       if (usuarioId) {
         setId(usuarioId);
+        const response = await axios.get(`http://10.0.2.2:3002/usuarios/${usuarioId}`);
+        const usuario = response.data;
+        setNome(usuario.nome || "");
+        setEmail(usuario.email || "");
+        setSenha(""); // Senha nunca deve ser retornada em plaintext
       }
-    };
-    carregarId();
-  }, []);
+    } catch (error) {
+      console.log("Erro ao carregar usuário:", error);
+      Alert.alert("Erro", "Não foi possível carregar os dados do perfil.");
+    }
+  };
+
+  carregarUsuario();
+}, []);
 
   const handleEditar = async () => {
     if (!nome || !email || !senha) {
