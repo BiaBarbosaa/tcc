@@ -38,12 +38,30 @@ const modelSenai = {
         );
     },
 
-    // LISTAR HÁBITOS POR USUÁRIO
-   listarHabitoPorIDUsuario: async (usuario_id) => {
-    return await executeQuery(
-        'SELECT id, titulo, frequencia, icone FROM cadastrar_habito WHERE usuario_id = ?',
-        [usuario_id]
-    );
+// LISTAR HÁBITOS POR USUÁRIO
+listarHabitoPorIDUsuario: async (usuario_id) => {
+    try {
+        // busca todos os hábitos do usuário
+        const habitos = await executeQuery(
+            "SELECT * FROM cadastrar_habito WHERE usuario_id = ?",
+            [usuario_id]
+        );
+
+        // busca os dias personalizados para cada hábito
+        for (let h of habitos) {
+            if (h.frequencia === 'personalizado') {
+                const dias = await executeQuery(
+                    "SELECT dia_semana FROM habito_dias WHERE habito_id = ?",
+                    [h.id]
+                );
+                h.dias = dias.map(d => d.dia_semana);
+            }
+        }
+
+        return habitos;
+    } catch (error) {
+        throw error;
+    }
 },
 
     // LISTAR TODOS OS HÁBITOS
@@ -104,6 +122,12 @@ const modelSenai = {
             throw error;
         }
     },
+    inserirDiaPersonalizado: async (habito_id, dia_semana) => {
+    return await executeQuery(
+        "INSERT INTO habito_dias (habito_id, dia_semana) VALUES (?, ?)",
+        [habito_id, dia_semana]
+    );
+},
 
 };
 

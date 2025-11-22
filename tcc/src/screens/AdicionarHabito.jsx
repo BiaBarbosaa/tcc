@@ -1,11 +1,19 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image, ScrollView, Alert, } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  Image,
+  Alert,
+  Platform,
+} from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-
 
 function AdicionarHabito({ navigation }) {
   const [titulo, setTitulo] = useState("");
@@ -13,9 +21,20 @@ function AdicionarHabito({ navigation }) {
   const [diasSelecionados, setDiasSelecionados] = useState([]);
   const [icone, setIcone] = useState("");
 
+  const toggleDia = (dia) => {
+    setDiasSelecionados((prev) =>
+      prev.includes(dia) ? prev.filter((d) => d !== dia) : [...prev, dia]
+    );
+  };
+
   const handleCadastrarHabito = async () => {
     if (!titulo || !frequencia || !icone) {
       Alert.alert("Erro", "Todos os campos são obrigatórios!");
+      return;
+    }
+
+    if (frequencia === "personalizado" && diasSelecionados.length === 0) {
+      Alert.alert("Erro", "Selecione ao menos um dia do hábito personalizado!");
       return;
     }
 
@@ -23,41 +42,52 @@ function AdicionarHabito({ navigation }) {
       const usuario_id = await AsyncStorage.getItem("id");
 
       const formData = {
-        titulo: titulo,
-        frequencia: frequencia,
-        usuario_id: usuario_id,
-        icone: icone
+        titulo,
+        frequencia,
+        usuario_id,
+        icone,
+        dias: diasSelecionados,
       };
 
-      const response = await axios.post("http://10.0.2.2:3002/cadastrarHabito", formData);
+      console.log("Enviando formData:", formData);
+
+      const response = await axios.post(
+        "http://10.0.2.2:3002/cadastrarHabito",
+        formData
+      );
+
+      console.log("Resposta API:", response.status, response.data);
 
       if (response.status === 201) {
         setTitulo("");
         setFrequencia("");
+        setDiasSelecionados([]);
         navigation.navigate("Home");
+      } else {
+        Alert.alert("Erro", "Falha ao cadastrar hábito.");
       }
     } catch (error) {
-      if (error.response && error.response.status === 403) {
-        Alert.alert("Erro", "Erro de autenticação ao cadastrar!");
+      console.error(error);
+      if (error.response) {
+        Alert.alert("Erro", `Servidor: ${error.response.data?.msg || error.response.status}`);
       } else if (error.request) {
-        Alert.alert(
-          "Erro",
-          "Não foi possível conectar-se ao servidor. Verifique a API."
-        );
+        Alert.alert("Erro", "Não foi possível conectar ao servidor.");
       } else {
         Alert.alert("Erro", "Erro inesperado: " + error.message);
       }
-      console.error(error);
     }
   };
+
+  const diasSemana = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
 
   return (
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1 }}>
         <KeyboardAwareScrollView
           style={{ flex: 1 }}
-          contentContainerStyle={{ paddingBottom: 40 }}
-          extraScrollHeight={20}
+          contentContainerStyle={{ flexGrow: 1, paddingBottom: 40 }}
+          extraScrollHeight={Platform.OS === "android" ? 120 : 20}
+          enableOnAndroid={true}
           keyboardShouldPersistTaps="handled"
         >
           <LinearGradient
@@ -75,99 +105,80 @@ function AdicionarHabito({ navigation }) {
               style={styles.input}
               value={titulo}
               onChangeText={setTitulo}
+              placeholder="Ex: Ler 30 minutos"
+              returnKeyType="done"
             />
 
             <Text style={styles.texto}>Escolher Ícone</Text>
             <View style={styles.containerIcone}>
               <View style={styles.containerMenor1}>
                 <TouchableOpacity
-                  style={[
-                    styles.circulo,
-                    icone === "icon_livro" && { backgroundColor: "#FF6B9E" }
-                  ]}
+                  style={[styles.circulo, icone === "icon_livro" && styles.iconeSelecionado]}
                   onPress={() => setIcone("icon_livro")}
                 >
                   <Image source={require("../../res/img/icon_livro.png")} style={styles.imagem} />
                 </TouchableOpacity>
+
                 <TouchableOpacity
-                  style={[
-                    styles.circulo,
-                    icone === "icon_copo" && { backgroundColor: "#FF6B9E" }
-                  ]}
+                  style={[styles.circulo, icone === "icon_copo" && styles.iconeSelecionado]}
                   onPress={() => setIcone("icon_copo")}
                 >
                   <Image source={require("../../res/img/icon_copo.png")} style={styles.imagem} />
                 </TouchableOpacity>
+
                 <TouchableOpacity
-                  style={[
-                    styles.circulo,
-                    icone === "icon_halter" && { backgroundColor: "#FF6B9E" }
-                  ]}
+                  style={[styles.circulo, icone === "icon_halter" && styles.iconeSelecionado]}
                   onPress={() => setIcone("icon_halter")}
                 >
                   <Image source={require("../../res/img/icon_halter.png")} style={styles.imagem} />
                 </TouchableOpacity>
-               <TouchableOpacity
-                  style={[
-                    styles.circulo,
-                    icone === "icon_reciclagem" && { backgroundColor: "#FF6B9E" }
-                  ]}
+
+                <TouchableOpacity
+                  style={[styles.circulo, icone === "icon_reciclagem" && styles.iconeSelecionado]}
                   onPress={() => setIcone("icon_reciclagem")}
                 >
                   <Image source={require("../../res/img/icon_reciclagem.png")} style={styles.imagem} />
                 </TouchableOpacity>
-                 <TouchableOpacity
-                  style={[
-                    styles.circulo,
-                    icone === "icon_camera" && { backgroundColor: "#FF6B9E" }
-                  ]}
+
+                <TouchableOpacity
+                  style={[styles.circulo, icone === "icon_camera" && styles.iconeSelecionado]}
                   onPress={() => setIcone("icon_camera")}
                 >
                   <Image source={require("../../res/img/icon_camera.png")} style={styles.imagem} />
                 </TouchableOpacity>
               </View>
+
               <View style={styles.containerMenor2}>
-                 <TouchableOpacity
-                  style={[
-                    styles.circulo,
-                    icone === "icon_verdura" && { backgroundColor: "#FF6B9E" }
-                  ]}
+                <TouchableOpacity
+                  style={[styles.circulo, icone === "icon_verdura" && styles.iconeSelecionado]}
                   onPress={() => setIcone("icon_verdura")}
                 >
                   <Image source={require("../../res/img/icon_verdura.png")} style={styles.imagem} />
                 </TouchableOpacity>
-                 <TouchableOpacity
-                  style={[
-                    styles.circulo,
-                    icone === "icon_dormir" && { backgroundColor: "#FF6B9E" }
-                  ]}
+
+                <TouchableOpacity
+                  style={[styles.circulo, icone === "icon_dormir" && styles.iconeSelecionado]}
                   onPress={() => setIcone("icon_dormir")}
                 >
                   <Image source={require("../../res/img/icon_dormir.png")} style={styles.imagem} />
                 </TouchableOpacity>
-                 <TouchableOpacity
-                  style={[
-                    styles.circulo,
-                    icone === "icon_vassoura" && { backgroundColor: "#FF6B9E" }
-                  ]}
+
+                <TouchableOpacity
+                  style={[styles.circulo, icone === "icon_vassoura" && styles.iconeSelecionado]}
                   onPress={() => setIcone("icon_vassoura")}
                 >
                   <Image source={require("../../res/img/icon_vassoura.png")} style={styles.imagem} />
                 </TouchableOpacity>
-                 <TouchableOpacity
-                  style={[
-                    styles.circulo,
-                    icone === "icon_fruta" && { backgroundColor: "#FF6B9E" }
-                  ]}
+
+                <TouchableOpacity
+                  style={[styles.circulo, icone === "icon_fruta" && styles.iconeSelecionado]}
                   onPress={() => setIcone("icon_fruta")}
                 >
                   <Image source={require("../../res/img/icon_fruta.png")} style={styles.imagem} />
                 </TouchableOpacity>
+
                 <TouchableOpacity
-                  style={[
-                    styles.circulo,
-                    icone === "icon_folha" && { backgroundColor: "#FF6B9E" }
-                  ]}
+                  style={[styles.circulo, icone === "icon_folha" && styles.iconeSelecionado]}
                   onPress={() => setIcone("icon_folha")}
                 >
                   <Image source={require("../../res/img/icon_folha.png")} style={styles.imagem} />
@@ -179,71 +190,56 @@ function AdicionarHabito({ navigation }) {
             <View style={styles.containerFreq}>
               <View style={styles.linhaFreq1}>
                 <TouchableOpacity
-                  style={[
-                    styles.freq,
-                    frequencia === "diariamente" && styles.freqSelecionado,
-                  ]}
+                  style={[styles.freq, frequencia === "diariamente" && styles.freqSelecionado]}
                   onPress={() => setFrequencia("diariamente")}
                 >
-                  <Text
-                    style={[
-                      styles.textoFreq,
-                      frequencia === "diariamente" && styles.textoFreqSelecionado,
-                    ]}
-                  >
+                  <Text style={[styles.textoFreq, frequencia === "diariamente" && styles.textoFreqSelecionado]}>
                     Diariamente
                   </Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  style={[
-                    styles.freq,
-                    frequencia === "personalizado" && styles.freqSelecionado,
-                  ]}
+                  style={[styles.freq, frequencia === "personalizado" && styles.freqSelecionado]}
                   onPress={() => setFrequencia("personalizado")}
                 >
-                  <Text
-                    style={[
-                      styles.textoFreq,
-                      frequencia === "personalizado" && styles.textoFreqSelecionado,
-                    ]}
-                  >
+                  <Text style={[styles.textoFreq, frequencia === "personalizado" && styles.textoFreqSelecionado]}>
                     Personalizado
                   </Text>
                 </TouchableOpacity>
               </View>
 
+              {frequencia === "personalizado" && (
+                <View style={styles.wrapDias}>
+                  <Text style={styles.texto}>Selecione os dias:</Text>
+                  <View style={styles.diasBox}>
+                    {diasSemana.map((dia) => (
+                      <TouchableOpacity
+                        key={dia}
+                        style={[styles.botaoDia, diasSelecionados.includes(dia) && styles.botaoDiaSelecionado]}
+                        onPress={() => toggleDia(dia)}
+                      >
+                        <Text style={styles.textoDia}>{dia}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </View>
+              )}
+
               <View style={styles.linhaFreq2}>
                 <TouchableOpacity
-                  style={[
-                    styles.freq,
-                    frequencia === "fimDeSemana" && styles.freqSelecionado,
-                  ]}
+                  style={[styles.freq, frequencia === "fimDeSemana" && styles.freqSelecionado]}
                   onPress={() => setFrequencia("fimDeSemana")}
                 >
-                  <Text
-                    style={[
-                      styles.textoFreq,
-                      frequencia === "fimDeSemana" && styles.textoFreqSelecionado,
-                    ]}
-                  >
+                  <Text style={[styles.textoFreq, frequencia === "fimDeSemana" && styles.textoFreqSelecionado]}>
                     Fim de Semana
                   </Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  style={[
-                    styles.freq,
-                    frequencia === "segSex" && styles.freqSelecionado,
-                  ]}
+                  style={[styles.freq, frequencia === "segSex" && styles.freqSelecionado]}
                   onPress={() => setFrequencia("segSex")}
                 >
-                  <Text
-                    style={[
-                      styles.textoFreq,
-                      frequencia === "segSex" && styles.textoFreqSelecionado,
-                    ]}
-                  >
+                  <Text style={[styles.textoFreq, frequencia === "segSex" && styles.textoFreqSelecionado]}>
                     Seg à Sex
                   </Text>
                 </TouchableOpacity>
@@ -272,30 +268,30 @@ function AdicionarHabito({ navigation }) {
 const styles = StyleSheet.create({
   cabecalho: {
     width: "100%",
-    height: "25%",
+    height: 140,
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
   },
   titulo: {
     color: "#FFF9F9",
-    fontSize: 23
+    fontSize: 23,
   },
   texto: {
     fontSize: 17,
     color: "#1E1E1E",
-    marginTop: 5
+    marginTop: 5,
   },
   textoFreq: {
     fontSize: 15,
-    color: "#1E1E1E"
+    color: "#1E1E1E",
   },
   textoFreqSelecionado: {
-    color: "#1E1E1E"
+    color: "#1E1E1E",
   },
   containerConteudo: {
     flex: 1,
-    padding: 25
-
+    padding: 20,
+    paddingBottom: 30,
   },
   input: {
     height: 50,
@@ -309,12 +305,12 @@ const styles = StyleSheet.create({
   },
   containerIcone: {
     width: "100%",
-    height: "25%",
-    backgroundColor: "#9966cc7a",
+    // remove height fixa para não travar layout
     borderRadius: 20,
     marginTop: 10,
     paddingHorizontal: 10,
     justifyContent: "center",
+     backgroundColor: "#9966cc7a",
   },
   containerMenor1: {
     width: "100%",
@@ -328,8 +324,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    //backgroundColor: "#9966CC",
-
   },
   circulo: {
     width: 45,
@@ -340,25 +334,28 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginHorizontal: 8,
   },
+  iconeSelecionado: {
+    backgroundColor: "#FF6B9E",
+  },
   imagem: {
     width: 30,
     height: 30,
-    // tintColor: "#fff"
   },
   containerFreq: {
     width: "100%",
-    marginTop: 10
-
+    marginTop: 10,
+    // garante espaço extra para rolagem
+    marginBottom: 12,
   },
   linhaFreq1: {
     width: "100%",
     flexDirection: "row",
-    marginBottom: 7
+    marginBottom: 7,
   },
   linhaFreq2: {
     width: "100%",
     flexDirection: "row",
-    marginTop: 1
+    marginTop: 10,
   },
   freq: {
     flex: 1,
@@ -367,41 +364,56 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
-    marginHorizontal: 3
+    marginHorizontal: 3,
   },
   freqSelecionado: {
-    backgroundColor: "#89CFF0"
+    backgroundColor: "#89CFF0",
+  },
+  wrapDias: {
+    marginTop: 8,
+  },
+  diasBox: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginTop: 6,
+    // Provide small bottom padding so last row isn't hidden by button
+    paddingBottom: 8,
+  },
+  botaoDia: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: "#C3E6F7",
+    margin: 5,
+    borderRadius: 10,
+    minWidth: 90,
+    alignItems: "center",
+  },
+  botaoDiaSelecionado: {
+    backgroundColor: "#89CFF0",
+  },
+  textoDia: {
+    color: "#1E1E1E",
+    fontSize: 14,
+    textAlign: "center",
   },
   botaoAdicionar: {
     borderRadius: 30,
     height: 50,
-    width: "80%",
+    width: "90%",
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
   },
   containerBotao: {
     width: "100%",
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 20,
-    //backgroundColor: "#ea2f2f",
-
+    marginTop: 18,
   },
   textoBotao: {
     fontSize: 18,
     color: "#FFF9F9",
-    fontWeight: "bold"
+    fontWeight: "bold",
   },
-  dropdown: {
-    marginTop: 10,
-    backgroundColor: "#f9f9f9",
-    borderRadius: 8,
-    padding: 10
-  },
-  label: {
-    marginBottom: 5
-  },
-
 });
 
 export default AdicionarHabito;

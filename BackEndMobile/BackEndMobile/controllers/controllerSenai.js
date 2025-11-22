@@ -55,39 +55,47 @@ const controllerSenai = {
     },
 
     // cadastrar habito
-    cadastrarHabito: async (req, res) => {
-        const { usuario_id, titulo, frequencia, icone } = req.body;
+   cadastrarHabito: async (req, res) => {
+    const { usuario_id, titulo, frequencia, icone, dias } = req.body;
 
-        try {
-            const resultado = await modelSenai.cadastrarHabito(
-                usuario_id, titulo, frequencia, icone
-            );
+    try {
+        const result = await modelSenai.cadastrarHabito(
+            usuario_id, titulo, frequencia, icone
+        );
 
-            if (resultado.affectedRows > 0) {
-                return res.status(201).json({ msg: "Hábito cadastrado com sucesso" });
+        const habito_id = result.insertId;
+
+        // Se for personalizado, salva os dias
+        if (frequencia === "personalizado" && dias && dias.length > 0) {
+            for (const dia of dias) {
+                await modelSenai.inserirDiaPersonalizado(habito_id, dia);
             }
-
-            res.status(400).json({ msg: "Falha ao realizar o cadastro" });
-
-        } catch (erro) {
-            console.error("Erro ao cadastrar hábito:", erro);
-            res.status(500).json({ error: "Erro ao tentar cadastrar hábito" });
         }
-    },
+
+        res.status(201).json({ msg: "Hábito cadastrado com sucesso" });
+
+    } catch (erro) {
+        console.error("Erro ao cadastrar hábito:", erro);
+        res.status(500).json({ error: "Erro ao tentar cadastrar hábito" });
+    }
+},
 
     // listar habitos por usuario
-    listarHabitoPorIDUsuario: async (req, res) => {
-        const { usuario_id } = req.params;
+  listarHabitoPorIDUsuario: async (req, res) => {
+    const { usuario_id } = req.params;
 
-        try {
-            const habitos = await modelSenai.listarHabitoPorIDUsuario(usuario_id);
-            res.status(200).json(habitos);
+    try {
+        const habitos = await modelSenai.listarHabitoPorIDUsuario(usuario_id);
 
-        } catch (erro) {
-            console.error("Erro ao listar hábitos:", erro);
-            res.status(500).json({ error: "Erro ao listar hábitos do usuário" });
-        }
-    },
+        console.log("HÁBITOS RETORNADOS PARA O FRONT:", habitos); // ❤️ AQUI
+
+        res.status(200).json(habitos);
+
+    } catch (erro) {
+        console.error("Erro ao listar hábitos:", erro);
+        res.status(500).json({ error: "Erro ao listar hábitos do usuário" });
+    }
+},
 
     // listar todos
     listarTodosHabitos: async (req, res) => {
