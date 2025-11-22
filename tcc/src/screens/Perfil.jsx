@@ -5,7 +5,8 @@ import {
   View,
   TextInput,
   TouchableOpacity,
-  Alert,Image,
+  Alert,
+  Image,
 } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -17,24 +18,34 @@ function Perfil({ navigation }) {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [sexo, setSexo] = useState("feminino"); // valor inicial para evitar erros
+  const imagens = {
+    masculino: require("../../res/img/userMasculino.png"),
+    feminino: require("../../res/img/userFeminino.png"),
+  };
 
-  
-  // pegar o ID do usuário salvo no AsyncStorage
-  useEffect(() => {
+  const [loading, setLoading] = useState(true);
+
+useEffect(() => {
   const carregarUsuario = async () => {
     try {
       const usuarioId = await AsyncStorage.getItem("id");
       if (usuarioId) {
-        setId(usuarioId);
         const response = await axios.get(`http://10.0.2.2:3002/usuarios/${usuarioId}`);
         const usuario = response.data;
         setNome(usuario.nome || "");
         setEmail(usuario.email || "");
-        setSenha(""); // Senha nunca deve ser retornada em plaintext
+        setSenha("");
+        const sexoFormatado = 
+          usuario.sexo?.toLowerCase() === "masculino" || usuario.sexo?.toLowerCase() === "m"
+            ? "masculino"
+            : "feminino";
+        setSexo(sexoFormatado);
       }
     } catch (error) {
-      console.log("Erro ao carregar usuário:", error);
       Alert.alert("Erro", "Não foi possível carregar os dados do perfil.");
+    } finally {
+      setLoading(false); // carregamento finalizado
     }
   };
 
@@ -49,11 +60,7 @@ function Perfil({ navigation }) {
 
     try {
       const data = { nome, email, senha };
-
-      const response = await axios.put(
-        `http://10.0.2.2:3002/usuarios/${id}/perfil`, 
-        data
-      );
+      await axios.put(`http://10.0.2.2:3002/usuarios/${id}/perfil`, data);
       setNome("");
       setEmail("");
       setSenha("");
@@ -73,15 +80,14 @@ function Perfil({ navigation }) {
           end={{ x: 0, y: 1 }}
           style={styles.cabecalho}
         >
-          <Text style={styles.titulo}> Seu Perfil</Text>
-         
+          <Text style={styles.titulo}>Seu Perfil</Text>
         </LinearGradient>
-        
 
         <View style={styles.containerConteudo}>
-           <View style={styles.circulo}>
-            <Image source={require("../../res/img/userFeminino.png")} style={styles.imagem}/>
+          <View style={styles.circulo}>
+            <Image source={imagens[sexo]} style={styles.imagem} />
           </View>
+
           <Text style={styles.texto}>Nome Completo</Text>
           <TextInput
             style={styles.input}
@@ -135,7 +141,7 @@ const styles = StyleSheet.create({
   },
   containerConteudo: {
     flex: 1,
-      //   backgroundColor: "#7a002b87",
+    //   backgroundColor: "#7a002b87",
 
     padding: 25,
   },
@@ -159,8 +165,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginTop: 5,
-        //  backgroundColor: "#ff6b9f87",
- 
+    //  backgroundColor: "#ff6b9f87",
+
   },
   textoBotao: {
     fontSize: 18,
@@ -174,20 +180,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-circulo: {
-  width: 150,
-  height: 150,
-  borderRadius: 75, 
-  backgroundColor: "#9966CC",
-  alignItems: "center",
-  justifyContent: "center",
-  marginTop: -75, 
-  alignSelf: "center", 
-},
-imagem: {
+  circulo: {
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    backgroundColor: "#9966CC",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: -75,
+    alignSelf: "center",
+  },
+  imagem: {
     width: 140,
     height: 140,
-    
+
   },
 });
 

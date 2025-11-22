@@ -16,6 +16,7 @@ function Cadastrar({ navigation }) {
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [erroSenha, setErroSenha] = useState(false);
 
+
     const toggleMostrarSenha = () => setMostrarSenha(!mostrarSenha);
 
     const temTamanhoMinimo = senha.length >= 8;      
