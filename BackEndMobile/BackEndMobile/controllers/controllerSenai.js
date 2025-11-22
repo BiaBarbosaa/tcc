@@ -123,25 +123,40 @@ const controllerSenai = {
     },
 
     // atualizar
-    atualizarHabito: async (req, res) => {
-        const { titulo, frequencia } = req.body;
-        const { id } = req.params;
+   // atualizar
+atualizarHabito: async (req, res) => {
+    const { titulo, frequencia, icone, dias } = req.body; // adiciona icone e dias
+    const { id } = req.params;
 
-        try {
-            const existe = await modelSenai.listarHabitoID(id);
+    try {
+        const existe = await modelSenai.listarHabitoID(id);
 
-            if (existe.length === 0) {
-                return res.status(404).json({ msg: `O ID ${id} não existe` });
-            }
-
-            await modelSenai.atualizarHabito(titulo, frequencia, id);
-            res.status(200).json({ msg: "Dados atualizados com sucesso!" });
-
-        } catch (erro) {
-            console.error("Erro ao atualizar hábito:", erro);
-            res.status(500).json({ error: "Erro ao tentar atualizar" });
+        if (existe.length === 0) {
+            return res.status(404).json({ msg: `O ID ${id} não existe` });
         }
-    },
+
+        // Atualiza título, frequência e ícone
+        await modelSenai.atualizarHabito(titulo, frequencia, icone, id);
+
+        // Atualiza dias personalizados
+        if (frequencia === "personalizado") {
+            // Remove dias antigos
+            await modelSenai.deletarDiasHabito(id);
+            // Insere os novos
+            if (dias && dias.length > 0) {
+                for (const dia of dias) {
+                    await modelSenai.inserirDiaPersonalizado(id, dia);
+                }
+            }
+        }
+
+        res.status(200).json({ msg: "Dados atualizados com sucesso!" });
+
+    } catch (erro) {
+        console.error("Erro ao atualizar hábito:", erro);
+        res.status(500).json({ error: "Erro ao tentar atualizar" });
+    }
+},
 
     // deletar
     deletarHabito: async (req, res) => {

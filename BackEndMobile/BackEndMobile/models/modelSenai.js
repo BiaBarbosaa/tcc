@@ -92,16 +92,17 @@ listarHabitoPorIDUsuario: async (usuario_id) => {
     },
 
     // ATUALIZAR HÁBITO
-    atualizarHabito: async (titulo, frequencia, id) => {
-        try {
-            return await executeQuery(
-                "UPDATE cadastrar_habito SET titulo = ?, frequencia = ? WHERE id = ?",
-                [titulo, frequencia, id]
-            );
-        } catch (error) {
-            throw error;
-        }
-    },
+   // ATUALIZAR HÁBITO
+atualizarHabito: async (titulo, frequencia, icone, id) => {
+    try {
+        return await executeQuery(
+            "UPDATE cadastrar_habito SET titulo = ?, frequencia = ?, icone = ? WHERE id = ?",
+            [titulo, frequencia, icone, id]
+        );
+    } catch (error) {
+        throw error;
+    }
+},
 
     // DELETAR HÁBITO
     deletarHabito: async (id) => {

@@ -1,31 +1,57 @@
-import React, { useState } from "react";
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image, ScrollView, Alert, } from "react-native";
+import React, { useState, useEffect } from "react";
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  Image,
+  ScrollView,
+  Alert,
+} from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 function EditarHabito({ navigation, route }) {
-  const [titulo, setTitulo] = useState("");
-  const [frequencia, setFrequencia] = useState("");
-  const id = route.params.id;
+  const { id, habito } = route.params; // pass habit object when navigating
+  const [titulo, setTitulo] = useState(habito?.titulo || "");
+  const [frequencia, setFrequencia] = useState(habito?.frequencia || "");
+  const [icone, setIcone] = useState(habito?.icone || "");
 
-  console.log("ID recebido:", id);
+  const iconesMap = {
+  icon_livro: require("../../res/img/icon_livro.png"),
+  icon_copo: require("../../res/img/icon_copo.png"),
+  icon_halter: require("../../res/img/icon_halter.png"),
+  icon_reciclagem: require("../../res/img/icon_reciclagem.png"),
+  icon_camera: require("../../res/img/icon_camera.png"),
+  icon_verdura: require("../../res/img/icon_verdura.png"),
+  icon_dormir: require("../../res/img/icon_dormir.png"),
+  icon_vassoura: require("../../res/img/icon_vassoura.png"),
+  icon_fruta: require("../../res/img/icon_fruta.png"),
+  icon_folha: require("../../res/img/icon_folha.png"),
+};
+
+  useEffect(() => {
+    if (habito) {
+      setTitulo(habito.titulo);
+      setFrequencia(habito.frequencia);
+      setIcone(habito.icone);
+    }
+  }, [habito]);
 
   const handleEditar = () => {
-    if (!titulo || !frequencia) {
-      Alert.alert("Erro", "Por favor, preencha todos os campos.");
+    if (!titulo || !frequencia || !icone) {
+      Alert.alert("Erro", "Por favor, preencha todos os campos!");
       return;
     }
 
-    const data = { titulo, frequencia };
+    const data = { titulo, frequencia, icone };
 
     axios
-axios.put(`http://10.0.2.2:3002/atualizarHabito/${id}`, data)
-      .then((response) => {
+      .put(`http://10.0.2.2:3002/atualizarHabito/${id}`, data)
+      .then(() => {
         Alert.alert("Sucesso", "Hábito atualizado com sucesso!");
-        setTitulo('');
-        setFrequencia('');
         navigation.navigate("Home");
       })
       .catch((error) => {
@@ -41,7 +67,7 @@ axios.put(`http://10.0.2.2:3002/atualizarHabito/${id}`, data)
       });
   };
 
-  const handleExcluir = (id) => {
+  const handleExcluir = () => {
     Alert.alert(
       "Confirmar Exclusão",
       "Tem certeza que deseja excluir este hábito?",
@@ -51,215 +77,141 @@ axios.put(`http://10.0.2.2:3002/atualizarHabito/${id}`, data)
           text: "Excluir",
           style: "destructive",
           onPress: () => {
-            axios.delete(`http://10.0.2.2:3002/deletarHabito/${id}`)
-              .then(() => {
-                navigation.navigate("Home");
-              })
-              .catch((error) => {
-                console.log(error);
-                Alert.alert("Erro", "Erro ao excluir hábito.");
-              });
+            axios
+              .delete(`http://10.0.2.2:3002/deletarHabito/${id}`)
+              .then(() => navigation.navigate("Home"))
+              .catch(() => Alert.alert("Erro", "Erro ao excluir hábito."));
           },
         },
       ]
     );
   };
 
-    return (
-        <ScrollView>
-            <SafeAreaProvider>
-                <SafeAreaView style={{ flex: 1 }}>
-                    <LinearGradient
-                        colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
-                        start={{ x: 1, y: 0 }}
-                        end={{ x: 0, y: 1 }}
-                        style={styles.cabecalho}
-                    >
-                        <Text style={styles.titulo}>Editar Hábito</Text>
-                    </LinearGradient>
+  const icones = [
+    "icon_livro",
+    "icon_copo",
+    "icon_halter",
+    "icon_reciclagem",
+    "icon_camera",
+    "icon_verdura",
+    "icon_dormir",
+    "icon_vassoura",
+    "icon_fruta",
+    "icon_folha",
+  ];
 
-                    <View style={styles.containerConteudo}>
-                        <Text style={styles.texto}>Título do Hábito</Text>
-                        <TextInput
-                            style={styles.input}
-                            value={titulo}
-                            onChangeText={setTitulo}
-                        />
+  const renderIcon = (nomeIcone) => (
+  <TouchableOpacity
+    key={nomeIcone}
+    style={[styles.circulo, icone === nomeIcone && styles.iconeSelecionado]}
+    onPress={() => setIcone(nomeIcone)}
+  >
+    <Image
+      source={iconesMap[nomeIcone]}
+      style={styles.imagem}
+    />
+  </TouchableOpacity>
+);
 
-                        <Text style={styles.texto}>Escolher Ícone</Text>
-                        <View style={styles.containerIcone}>
-                            <View style={styles.containerMenor1}>
+  return (
+    <ScrollView>
+      <SafeAreaProvider>
+        <SafeAreaView style={{ flex: 1 }}>
+          <LinearGradient
+            colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
+            start={{ x: 1, y: 0 }}
+            end={{ x: 0, y: 1 }}
+            style={styles.cabecalho}
+          >
+            <Text style={styles.titulo}>Editar Hábito</Text>
+          </LinearGradient>
 
-                                <View style={styles.circulo}>
-                                    <Image
-                                        source={require("../../res/img/icon_livro.png")}
-                                        style={styles.imagem}
-                                    />
-                                </View>
-                                <View style={styles.circulo}>
-                                    <Image
-                                        source={require("../../res/img/icon_copo.png")}
-                                        style={styles.imagem}
-                                    />
-                                </View>
-                                <View style={styles.circulo}>
-                                    <Image
-                                        source={require("../../res/img/icon_halter.png")}
-                                        style={styles.imagem}
-                                    />
-                                </View>
-                                <View style={styles.circulo}>
-                                    <Image
-                                        source={require("../../res/img/icon_reciclagem.png")}
-                                        style={styles.imagem}
-                                    />
-                                </View>
-                                <View style={styles.circulo}>
-                                    <Image
-                                        source={require("../../res/img/icon_camera.png")}
-                                        style={styles.imagem}
-                                    />
-                                </View>
+          <View style={styles.containerConteudo}>
+            <Text style={styles.texto}>Título do Hábito</Text>
+            <TextInput style={styles.input} value={titulo} onChangeText={setTitulo} />
 
-                            </View>
-                            <View style={styles.containerMenor2}>
+            <Text style={styles.texto}>Escolher Ícone</Text>
+            <View style={styles.containerIcone}>
+              <View style={styles.containerMenor1}>
+                {icones.slice(0, 5).map(renderIcon)}
+              </View>
+              <View style={styles.containerMenor2}>
+                {icones.slice(5).map(renderIcon)}
+              </View>
+            </View>
 
-                                <View style={styles.circulo}>
-                                    <Image
-                                        source={require("../../res/img/icon_verdura.png")}
-                                        style={styles.imagem}
-                                    />
-                                </View>
-                                <View style={styles.circulo}>
-                                    <Image
-                                        source={require("../../res/img/icon_dormir.png")}
-                                        style={styles.imagem}
-                                    />
-                                </View>
-                                <View style={styles.circulo}>
-                                    <Image
-                                        source={require("../../res/img/icon_vassoura.png")}
-                                        style={styles.imagem}
-                                    />
-                                </View>
-                                <View style={styles.circulo}>
-                                    <Image
-                                        source={require("../../res/img/icon_fruta.png")}
-                                        style={styles.imagem}
-                                    />
-                                </View>
-                                <View style={styles.circulo}>
-                                    <Image
-                                        source={require("../../res/img/icon_folha.png")}
-                                        style={styles.imagem}
-                                    />
-                                </View>
-                            </View>
-                        </View>
+            <Text style={styles.texto}>Frequência</Text>
+            <View style={styles.containerFreq}>
+              <View style={styles.linhaFreq1}>
+                <TouchableOpacity
+                  style={[styles.freq, frequencia === "diariamente" && styles.freqSelecionado]}
+                  onPress={() => setFrequencia("diariamente")}
+                >
+                  <Text
+                    style={[styles.textoFreq, frequencia === "diariamente" && styles.textoFreqSelecionado]}
+                  >
+                    Diariamente
+                  </Text>
+                </TouchableOpacity>
 
-                        <Text style={styles.texto}>Frequência</Text>
-                        <View style={styles.containerFreq}>
-                            <View style={styles.linhaFreq1}>
-                                <TouchableOpacity
-                                    style={[
-                                        styles.freq,
-                                        frequencia === "diariamente" && styles.freqSelecionado,
-                                    ]}
-                                    onPress={() => setFrequencia("diariamente")}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.textoFreq,
-                                            frequencia === "diariamente" && styles.textoFreqSelecionado,
-                                        ]}
-                                    >
-                                        Diariamente
-                                    </Text>
-                                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.freq, frequencia === "personalizado" && styles.freqSelecionado]}
+                  onPress={() => setFrequencia("personalizado")}
+                >
+                  <Text
+                    style={[styles.textoFreq, frequencia === "personalizado" && styles.textoFreqSelecionado]}
+                  >
+                    Personalizado
+                  </Text>
+                </TouchableOpacity>
+              </View>
 
-                                <TouchableOpacity
-                                    style={[
-                                        styles.freq,
-                                        frequencia === "personalizado" && styles.freqSelecionado,
-                                    ]}
-                                    onPress={() => setFrequencia("personalizado")}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.textoFreq,
-                                            frequencia === "personalizado" && styles.textoFreqSelecionado,
-                                        ]}
-                                    >
-                                        Personalizado
-                                    </Text>
-                                </TouchableOpacity>
-                            </View>
+              <View style={styles.linhaFreq2}>
+                <TouchableOpacity
+                  style={[styles.freq, frequencia === "fimDeSemana" && styles.freqSelecionado]}
+                  onPress={() => setFrequencia("fimDeSemana")}
+                >
+                  <Text
+                    style={[styles.textoFreq, frequencia === "fimDeSemana" && styles.textoFreqSelecionado]}
+                  >
+                    Fim de Semana
+                  </Text>
+                </TouchableOpacity>
 
-                            <View style={styles.linhaFreq2}>
-                                <TouchableOpacity
-                                    style={[
-                                        styles.freq,
-                                        frequencia === "fimDeSemana" && styles.freqSelecionado,
-                                    ]}
-                                    onPress={() => setFrequencia("fimDeSemana")}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.textoFreq,
-                                            frequencia === "fimDeSemana" && styles.textoFreqSelecionado,
-                                        ]}
-                                    >
-                                        Fim de Semana
-                                    </Text>
-                                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.freq, frequencia === "segSex" && styles.freqSelecionado]}
+                  onPress={() => setFrequencia("segSex")}
+                >
+                  <Text
+                    style={[styles.textoFreq, frequencia === "segSex" && styles.textoFreqSelecionado]}
+                  >
+                    Seg à Sex
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
 
-                                <TouchableOpacity
-                                    style={[
-                                        styles.freq,
-                                        frequencia === "segSex" && styles.freqSelecionado,
-                                    ]}
-                                    onPress={() => setFrequencia("segSex")}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.textoFreq,
-                                            frequencia === "segSex" && styles.textoFreqSelecionado,
-                                        ]}
-                                    >
-                                        Seg à Sex
-                                    </Text>
-                                </TouchableOpacity>
-                            </View>
-                        </View>
+            <View style={styles.containerBotao}>
+              <TouchableOpacity onPress={handleEditar} style={styles.botaoWrapper}>
+                <LinearGradient
+                  colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={styles.botaoAdicionar}
+                >
+                  <Text style={styles.textoBotao}>Editar</Text>
+                </LinearGradient>
+              </TouchableOpacity>
 
-
-                        <View style={styles.containerBotao}>
-                            <TouchableOpacity onPress={handleEditar} style={styles.botaoWrapper}>
-                                <LinearGradient
-                                    colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
-                                    start={{ x: 0, y: 0 }}
-                                    end={{ x: 1, y: 0 }}
-                                    style={styles.botaoAdicionar}
-                                >
-                                    <Text style={styles.textoBotao}>Editar</Text>
-                                </LinearGradient>
-                            </TouchableOpacity>
-
-                            <TouchableOpacity
-                style={[styles.botaoAdicionar, styles.botaoCancelar]}
-               onPress={() => handleExcluir(id)}
-
-              >
+              <TouchableOpacity onPress={handleExcluir} style={[styles.botaoAdicionar, styles.botaoCancelar]}>
                 <Text style={styles.textoBotao}>Excluir</Text>
               </TouchableOpacity>
-                        </View>
-
-
-                    </View>
-                </SafeAreaView>
-            </SafeAreaProvider>
-        </ScrollView>
-    );
+            </View>
+          </View>
+        </SafeAreaView>
+      </SafeAreaProvider>
+    </ScrollView>
+  );
 }
 
 const styles = StyleSheet.create({
