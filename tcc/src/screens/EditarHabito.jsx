@@ -21,7 +21,7 @@ function EditarHabito({ navigation, route }) {
     const data = { titulo, frequencia };
 
     axios
-      .patch(`http://10.0.2.2:3002/atualizarHabito/${id}`, data)
+axios.put(`http://10.0.2.2:3002/atualizarHabito/${id}`, data)
       .then((response) => {
         Alert.alert("Sucesso", "Hábito atualizado com sucesso!");
         setTitulo('');
@@ -247,7 +247,8 @@ function EditarHabito({ navigation, route }) {
 
                             <TouchableOpacity
                 style={[styles.botaoAdicionar, styles.botaoCancelar]}
-                onPress={handleExcluir}
+               onPress={() => handleExcluir(id)}
+
               >
                 <Text style={styles.textoBotao}>Excluir</Text>
               </TouchableOpacity>

@@ -2,116 +2,116 @@ const executeQuery = require('../services/query');
 
 const modelSenai = {
 
-// CADASTRAR USUÁRIO
-cadastrarUsuario: async (nome, email, senha, sexo) => {
-try {
+    // CADASTRAR USUÁRIO
+    cadastrarUsuario: async (nome, email, senha, sexo) => {
+        try {
 
-const result = await executeQuery(
-"INSERT INTO cadastrar_usuario (nome, email, senha, sexo) VALUES (?, ?, ?, ?)",
-[nome, email, senha, sexo]
-);
+            const result = await executeQuery(
+                "INSERT INTO cadastrar_usuario (nome, email, senha, sexo) VALUES (?, ?, ?, ?)",
+                [nome, email, senha, sexo]
+            );
 
-return result;
+            return result;
 
-} catch (error) {
-throw error;
-}
-},
+        } catch (error) {
+            throw error;
+        }
+    },
 
-// LOGIN
-loginUsuario: async (email) => {
-try {
-return await executeQuery(
-"SELECT * FROM cadastrar_usuario WHERE email = ?",
-[email]
-);
-} catch (error) {
-throw error;
-}
-},
+    // LOGIN
+    loginUsuario: async (email) => {
+        try {
+            return await executeQuery(
+                "SELECT * FROM cadastrar_usuario WHERE email = ?",
+                [email]
+            );
+        } catch (error) {
+            throw error;
+        }
+    },
 
-// CADASTRAR HÁBITO
-cadastrarHabito: async (usuario_id, titulo, frequencia) => {
-try {
-return await executeQuery(
-"INSERT INTO cadastrar_habito (usuario_id, titulo, frequencia) VALUES (?, ?, ?)",
-[usuario_id, titulo, frequencia]
-);
-} catch (error) {
-throw error;
-}
-},
+    // CADASTRAR HÁBITO
+    cadastrarHabito: async (usuario_id, titulo, frequencia) => {
+        try {
+            return await executeQuery(
+                "INSERT INTO cadastrar_habito (usuario_id, titulo, frequencia) VALUES (?, ?, ?)",
+                [usuario_id, titulo, frequencia]
+            );
+        } catch (error) {
+            throw error;
+        }
+    },
 
-// LISTAR HÁBITOS POR USUÁRIO
-listarHabitoPorIDUsuario: async (usuario_id) => {
-try {
-return await executeQuery(
-'SELECT id, titulo, frequencia FROM cadastrar_habito WHERE usuario_id = ?',
-[usuario_id]
-);
-} catch (error) {
-throw error;
-}
-},
+    // LISTAR HÁBITOS POR USUÁRIO
+    listarHabitoPorIDUsuario: async (usuario_id) => {
+        try {
+            return await executeQuery(
+                'SELECT id, titulo, frequencia FROM cadastrar_habito WHERE usuario_id = ?',
+                [usuario_id]
+            );
+        } catch (error) {
+            throw error;
+        }
+    },
 
-// LISTAR TODOS OS HÁBITOS
-listarTodosHabitos: async () => {
-try {
-return await executeQuery(
-"SELECT id, usuario_id, titulo, frequencia FROM cadastrar_habito"
-);
-} catch (error) {
-throw error;
-}
-},
+    // LISTAR TODOS OS HÁBITOS
+    listarTodosHabitos: async () => {
+        try {
+            return await executeQuery(
+                "SELECT id, usuario_id, titulo, frequencia FROM cadastrar_habito"
+            );
+        } catch (error) {
+            throw error;
+        }
+    },
 
-// LISTAR HÁBITO POR ID (correto)
-listarHabitoID: async (id) => {
-return await executeQuery(
-'SELECT * FROM cadastrar_habito WHERE id = ?',
-[id]
-);
-},
+    // LISTAR HÁBITO POR ID (correto)
+    listarHabitoID: async (id) => {
+        return await executeQuery(
+            'SELECT id, titulo, frequencia FROM cadastrar_habito WHERE id = ?',
+            [id]
+        );
+    },
 
-// LISTAR USUÁRIO POR ID — (CORRIGIDO & ESSENCIAL PARA O PERFIL)
-listarUsuarioID: async (id) => {
-return await executeQuery(
-'SELECT id, nome, email, sexo FROM cadastrar_usuario WHERE id = ?',
-[id]
-);
-},
+    // LISTAR USUÁRIO POR ID — (CORRIGIDO & ESSENCIAL PARA O PERFIL)
+    listarUsuarioID: async (id) => {
+        return await executeQuery(
+            'SELECT id, nome, email, sexo FROM cadastrar_usuario WHERE id = ?',
+            [id]
+        );
+    },
 
-// ATUALIZAR HÁBITO
-atualizarHabito: async (titulo, frequencia, id) => {
-try {
-return await executeQuery(
-"UPDATE cadastrar_habito SET titulo = ?, frequencia = ? WHERE id = ?",
-[titulo, frequencia, id]
-);
-} catch (error) {
-throw error;
-}
-},
+    // ATUALIZAR HÁBITO
+    atualizarHabito: async (titulo, frequencia, id) => {
+        try {
+            return await executeQuery(
+                "UPDATE cadastrar_habito SET titulo = ?, frequencia = ? WHERE id = ?",
+                [titulo, frequencia, id]
+            );
+        } catch (error) {
+            throw error;
+        }
+    },
 
-// DELETAR HÁBITO
-deletarHabito: async (id) => {
-return await executeQuery(
-"DELETE FROM cadastrar_habito WHERE id = ?",
-[id]
-);
-},
+    // DELETAR HÁBITO
+    deletarHabito: async (id) => {
+        return await executeQuery(
+            "DELETE FROM cadastrar_habito WHERE id = ?",
+            [id]
+        );
+    },
 
-// ATUALIZAR PERFIL DO USUÁRIO
-atualizarPerfilUsuario: async (id, nome, email, senha) => {
-try {
-return await executeQuery(
-"UPDATE cadastrar_usuario SET nome = ?, email = ?, senha = ? WHERE id = ?",
-[nome, email, senha, id]
-);
-} catch (error) {
-throw error;
-}
-},
+    // ATUALIZAR PERFIL DO USUÁRIO
+    atualizarPerfilUsuario: async (id, nome, email, senha) => {
+        try {
+            return await executeQuery(
+                "UPDATE cadastrar_usuario SET nome = ?, email = ?, senha = ? WHERE id = ?",
+                [nome, email, senha, id]
+            );
+        } catch (error) {
+            throw error;
+        }
+    },
 
 };
 
