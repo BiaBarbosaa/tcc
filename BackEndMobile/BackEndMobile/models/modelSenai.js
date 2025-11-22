@@ -39,22 +39,18 @@ const modelSenai = {
     },
 
     // LISTAR HÁBITOS POR USUÁRIO
-    listarHabitoPorIDUsuario: async (usuario_id) => {
-        try {
-            return await executeQuery(
-                'SELECT id, titulo, frequencia FROM cadastrar_habito WHERE usuario_id = ?',
-                [usuario_id]
-            );
-        } catch (error) {
-            throw error;
-        }
-    },
+   listarHabitoPorIDUsuario: async (usuario_id) => {
+    return await executeQuery(
+        'SELECT id, titulo, frequencia, icone FROM cadastrar_habito WHERE usuario_id = ?',
+        [usuario_id]
+    );
+},
 
     // LISTAR TODOS OS HÁBITOS
     listarTodosHabitos: async () => {
         try {
             return await executeQuery(
-                "SELECT id, usuario_id, titulo, frequencia FROM cadastrar_habito"
+                "SELECT id, usuario_id, titulo, frequencia, icone FROM cadastrar_habito"
             );
         } catch (error) {
             throw error;
@@ -64,7 +60,7 @@ const modelSenai = {
     // LISTAR HÁBITO POR ID (correto)
     listarHabitoID: async (id) => {
         return await executeQuery(
-            'SELECT id, titulo, frequencia FROM cadastrar_habito WHERE id = ?',
+            'SELECT id, titulo, frequencia, icone FROM cadastrar_habito WHERE id = ?',
             [id]
         );
     },

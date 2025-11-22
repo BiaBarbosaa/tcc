@@ -8,21 +8,18 @@ const controllerSenai = {
         const { nome, email, senha, sexo } = req.body;
 
         try {
-            const saltRounds = 10;
-            const senhaCriptografada = await bcrypt.hash(senha, saltRounds);
+            const senhaCriptografada = await bcrypt.hash(senha, 10);
 
             const resultado = await modelSenai.cadastrarUsuario(
-                nome,
-                email,
-                senhaCriptografada,
-                sexo
+                nome, email, senhaCriptografada, sexo
             );
 
             if (resultado.affectedRows > 0) {
-                res.status(201).json({ msg: "Usuário cadastrado com sucesso" });
-            } else {
-                res.status(400).json({ msg: "Falha ao realizar o cadastro" });
+                return res.status(201).json({ msg: "Usuário cadastrado com sucesso" });
             }
+
+            res.status(400).json({ msg: "Falha ao realizar o cadastro" });
+
         } catch (erro) {
             console.error("Erro ao cadastrar usuário:", erro);
             res.status(500).json({ error: "Erro ao tentar cadastrar usuário" });
@@ -40,10 +37,7 @@ const controllerSenai = {
                 return res.status(401).json({ msg: "Email ou senha incorretos" });
             }
 
-            const senhaValida = await bcrypt.compare(
-                senha,
-                usuario[0].senha
-            );
+            const senhaValida = await bcrypt.compare(senha, usuario[0].senha);
 
             if (!senhaValida) {
                 return res.status(401).json({ msg: "Email ou senha incorretos" });
@@ -61,99 +55,108 @@ const controllerSenai = {
     },
 
     // cadastrar habito
-   cadastrarHabito: async (req, res) => {
-    const { usuario_id, titulo, frequencia, icone } = req.body;
+    cadastrarHabito: async (req, res) => {
+        const { usuario_id, titulo, frequencia, icone } = req.body;
 
-    try {
-        const resultado = await modelSenai.cadastrarHabito(usuario_id, titulo, frequencia, icone);
+        try {
+            const resultado = await modelSenai.cadastrarHabito(
+                usuario_id, titulo, frequencia, icone
+            );
 
-        if (resultado.affectedRows > 0) {
-            res.status(201).json({ msg: "Hábito cadastrado com sucesso" });
-        } else {
+            if (resultado.affectedRows > 0) {
+                return res.status(201).json({ msg: "Hábito cadastrado com sucesso" });
+            }
+
             res.status(400).json({ msg: "Falha ao realizar o cadastro" });
+
+        } catch (erro) {
+            console.error("Erro ao cadastrar hábito:", erro);
+            res.status(500).json({ error: "Erro ao tentar cadastrar hábito" });
         }
-    } catch (erro) {
-        console.error("Erro ao cadastrar hábito:", erro);
-        res.status(500).json({ error: 'Erro ao tentar cadastrar hábito' });
-    }
-},
+    },
 
-
-    // listar habitos por usuario id
+    // listar habitos por usuario
     listarHabitoPorIDUsuario: async (req, res) => {
         const { usuario_id } = req.params;
 
         try {
             const habitos = await modelSenai.listarHabitoPorIDUsuario(usuario_id);
             res.status(200).json(habitos);
+
         } catch (erro) {
-            console.error('Erro ao listar hábitos:', erro);
-            res.status(500).json({ error: "Erro ao obter a lista de hábitos" });
+            console.error("Erro ao listar hábitos:", erro);
+            res.status(500).json({ error: "Erro ao listar hábitos do usuário" });
         }
     },
 
-    // listar todos os hábitos
+    // listar todos
     listarTodosHabitos: async (req, res) => {
         try {
             const habitos = await modelSenai.listarTodosHabitos();
             res.status(200).json(habitos);
         } catch (erro) {
-            console.error('Erro ao listar hábitos:', erro);
+            console.error("Erro ao listar hábitos:", erro);
             res.status(500).json({ error: "Erro ao obter lista de hábitos" });
         }
     },
 
-    // listar habito por ID
+    // listar por id
     listarHabitoID: async (req, res) => {
         const { id } = req.params;
 
         try {
-            const habitos = await modelSenai.listarHabitoID(id);
-            res.status(200).json(habitos);
+            const habito = await modelSenai.listarHabitoID(id);
+            res.status(200).json(habito);
+
         } catch (erro) {
-            console.error('Erro ao listar hábito:', erro);
-            res.status(500).json({ error: "Erro ao obter o hábito" });
+            console.error("Erro ao buscar hábito:", erro);
+            res.status(500).json({ error: "Erro ao buscar hábito" });
         }
     },
 
-    // atualizar habito
+    // atualizar
     atualizarHabito: async (req, res) => {
         const { titulo, frequencia } = req.body;
+        const { id } = req.params;
 
         try {
-            const consulta = await modelSenai.listarHabitoID(req.params.id);
+            const existe = await modelSenai.listarHabitoID(id);
 
-            if (consulta.length > 0) {
-                await modelSenai.atualizarHabito(titulo, frequencia, req.params.id);
-                res.status(200).json({ msg: "Dados atualizados com sucesso!!!" });
-            } else {
-                res.status(404).json({ msg: `O ID ${req.params.id} não existe na base de dados` });
+            if (existe.length === 0) {
+                return res.status(404).json({ msg: `O ID ${id} não existe` });
             }
+
+            await modelSenai.atualizarHabito(titulo, frequencia, id);
+            res.status(200).json({ msg: "Dados atualizados com sucesso!" });
+
         } catch (erro) {
-            console.log(erro);
-            res.status(500).json({ error: 'Erro ao tentar atualizar' });
+            console.error("Erro ao atualizar hábito:", erro);
+            res.status(500).json({ error: "Erro ao tentar atualizar" });
         }
     },
 
-    // deletar habito
+    // deletar
     deletarHabito: async (req, res) => {
+        const { id } = req.params;
+
         try {
-            const consulta = await modelSenai.listarHabitoID(req.params.id);
+            const existe = await modelSenai.listarHabitoID(id);
 
-            if (consulta.length > 0) {
-                const resultado = await modelSenai.deletarHabito(req.params.id);
-
-                if (resultado.affectedRows > 0) {
-                    res.status(204).end();
-                } else {
-                    res.status(404).json({ msg: "Erro ao deletar o hábito" });
-                }
-            } else {
-                res.status(404).json({ msg: "O ID não existe na base de dados" });
+            if (existe.length === 0) {
+                return res.status(404).json({ msg: "O ID não existe" });
             }
+
+            const resultado = await modelSenai.deletarHabito(id);
+
+            if (resultado.affectedRows > 0) {
+                return res.status(204).end();
+            }
+
+            res.status(400).json({ msg: "Erro ao deletar hábito" });
+
         } catch (erro) {
-            console.log(erro);
-            res.status(500).json({ error: 'Erro ao tentar deletar' });
+            console.error("Erro ao deletar hábito:", erro);
+            res.status(500).json({ error: "Erro ao tentar deletar" });
         }
     },
 
@@ -163,32 +166,23 @@ const controllerSenai = {
         const { id } = req.params;
 
         try {
-            // busca pelo ID do usuário
             const usuario = await modelSenai.listarUsuarioID(id);
 
             if (usuario.length === 0) {
                 return res.status(404).json({ msg: "Usuário não encontrado" });
             }
 
-            let senhaCriptografada = usuario[0].senha;
+            let senhaFinal = usuario[0].senha;
 
-            if (senha) {
-                const saltRounds = 10;
-                senhaCriptografada = await bcrypt.hash(senha, saltRounds);
+            if (senha) senhaFinal = await bcrypt.hash(senha, 10);
+
+            const result = await modelSenai.atualizarPerfilUsuario(id, nome, email, senhaFinal);
+
+            if (result.affectedRows > 0) {
+                return res.status(200).json({ msg: "Perfil atualizado com sucesso!" });
             }
 
-            const resultado = await modelSenai.atualizarPerfilUsuario(
-                id,
-                nome,
-                email,
-                senhaCriptografada
-            );
-
-            if (resultado.affectedRows > 0) {
-                res.status(200).json({ msg: "Perfil atualizado com sucesso!" });
-            } else {
-                res.status(400).json({ msg: "Nenhuma alteração realizada" });
-            }
+            res.status(400).json({ msg: "Nenhuma alteração realizada" });
 
         } catch (erro) {
             console.error("Erro ao atualizar perfil:", erro);
@@ -203,29 +197,28 @@ const controllerSenai = {
         try {
             const usuario = await modelSenai.loginUsuario(email);
 
-            if (usuario.length === 0) {
+            if (!usuario.length) {
                 return res.status(404).json({ msg: "Usuário não encontrado" });
             }
 
-            const saltRounds = 10;
-            const novaSenhaCriptografada = await bcrypt.hash(novaSenha, saltRounds);
+            const senhaHash = await bcrypt.hash(novaSenha, 10);
 
-            const resultado = await modelSenai.atualizarPerfilUsuario(
+            const result = await modelSenai.atualizarPerfilUsuario(
                 usuario[0].id,
                 usuario[0].nome,
                 usuario[0].email,
-                novaSenhaCriptografada
+                senhaHash
             );
 
-            if (resultado.affectedRows > 0) {
-                res.status(200).json({ msg: "Senha redefinida com sucesso!" });
-            } else {
-                res.status(400).json({ msg: "Não foi possível redefinir a senha" });
+            if (result.affectedRows > 0) {
+                return res.status(200).json({ msg: "Senha redefinida com sucesso!" });
             }
+
+            res.status(400).json({ msg: "Falha ao redefinir senha" });
 
         } catch (erro) {
             console.error("Erro ao redefinir senha:", erro);
-            res.status(500).json({ error: "Erro ao tentar redefinir a senha" });
+            res.status(500).json({ error: "Erro ao redefinir senha" });
         }
     }
 

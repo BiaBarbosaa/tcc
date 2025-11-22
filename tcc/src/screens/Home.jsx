@@ -1,6 +1,6 @@
 // Fontes: https://www.youtube.com/watch?v=zkNADBWGtBQ&list=PLWXwBPsA4Gx0XmaS6Zpc-kwpmRb1un7m8&index=9 // calendario
 import React, { useState, useRef, useMemo } from "react";
-import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity, FlatList, } from "react-native";
+import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity, FlatList, Image } from "react-native";
 import moment from "moment";
 import "moment/locale/pt-br";
 import Swiper from "react-native-swiper";
@@ -11,6 +11,19 @@ import LinearGradient from "react-native-linear-gradient";
 import Ionicons from "@react-native-vector-icons/ionicons";
 
 const { width } = Dimensions.get("window");
+
+const icones = {
+  icon_livro: require("../../res/img/icon_livro.png"),
+  icon_copo: require("../../res/img/icon_copo.png"),
+  icon_halter: require("../../res/img/icon_halter.png"),
+  icon_reciclagem: require("../../res/img/icon_reciclagem.png"),
+  icon_camera: require("../../res/img/icon_camera.png"),
+  icon_verdura: require("../../res/img/icon_verdura.png"),
+  icon_dormir: require("../../res/img/icon_dormir.png"),
+  icon_vassoura: require("../../res/img/icon_vassoura.png"),
+  icon_fruta: require("../../res/img/icon_fruta.png"),
+  icon_folha: require("../../res/img/icon_folha.png"),
+};
 
 function Home({ navigation }) {
   const swiper = useRef(null);
@@ -25,7 +38,7 @@ function Home({ navigation }) {
   };
 
   const irParaDiaPosterior = () => {
-    handleDayChange(2); 
+    handleDayChange(2);
   };
 
   const carregarHabitos = async () => {
@@ -172,8 +185,12 @@ function Home({ navigation }) {
     const corFundo = cores[index % cores.length];
     const marcado = checked[item.id];
 
-
-
+const corDoCirculo = (corFundo) => {
+  if (corFundo === "#FFAECA") return "#FF6B9E"; // card rosa → círculo rosa
+  if (corFundo === "#C3E6F7") return "#89CFF0"; // card azul → círculo azul
+  if (corFundo === "#C4A6E1") return "#9966CC"; // card roxo → círculo roxo
+  return "#FFFFFF";
+};
     return (
       <TouchableOpacity
         style={[styles.habitoCard, { backgroundColor: corFundo }]}
@@ -181,9 +198,11 @@ function Home({ navigation }) {
         onPress={() => handleEditar(item.id)}
       >
         <View style={styles.habitoContent}>
-          <View style={styles.containerIconC}>
-          <Ionicons name="chevron-back" size={25} color="#010911" />
-
+<View style={[styles.iconCircle, { backgroundColor: corDoCirculo(corFundo) }]}>
+            <Image
+              source={icones[item.icone]}
+              style={styles.iconInside}
+            />
           </View>
           <View style={styles.habitoInfo}>
             <Text style={styles.habitoNome}>{item.titulo}</Text>
@@ -208,9 +227,9 @@ function Home({ navigation }) {
       <View style={styles.container}>
         <View style={styles.header}>
           <View style={styles.headerContent}>
-          <TouchableOpacity style={styles.containerIcon} onPress={irParaDiaAnterior}>
-  <Ionicons name="chevron-back" size={25} color="#010911" />
-</TouchableOpacity>
+            <TouchableOpacity style={styles.containerIcon} onPress={irParaDiaAnterior}>
+              <Ionicons name="chevron-back" size={25} color="#010911" />
+            </TouchableOpacity>
 
             <View style={styles.headerCenter}>
               <Text style={styles.todayHeader}>{headerDate.main}</Text>
@@ -319,6 +338,23 @@ function Home({ navigation }) {
   );
 }
 const styles = StyleSheet.create({
+  iconCircle: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "#cccccc",
+    marginRight: 10,
+  },
+
+  iconInside: {
+    width: 35,
+    height: 35,
+    resizeMode: "contain",
+  },
   iconeSeta: {
     fontWeight: "bold",
   },
@@ -538,32 +574,32 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   habitoCard: {
-   // backgroundColor: "#ff0682",
+    // backgroundColor: "#ff0682",
     borderRadius: 20,
     //marginBottom: 12,
     height: 90,
-    alignItems:"center",
-    justifyContent:"center",
-    padding:20,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 20,
 
   },
-  containerIconC:{
-    width:"13%",
-    height:"100%",
-  //  backgroundColor: "#ff0682",
+  containerIconC: {
+    width: "13%",
+    height: "100%",
+    //  backgroundColor: "#ff0682",
 
   },
   habitoContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    
+
     // padding: 15,
-   // backgroundColor: "#91235a",
+    // backgroundColor: "#91235a",
 
   },
   habitoInfo: {
     flex: 1,
-  //  backgroundColor: "#289123",
+    //  backgroundColor: "#289123",
 
   },
   habitoNome: {
