@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from '@react-native-vector-icons/ionicons';
 import axios from 'axios';
@@ -9,40 +9,27 @@ function Login({ navigation }) {
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
+    const [erroLogin, setErroLogin] = useState(false); // new state for login error
 
     const toggleMostrarSenha = () => {
         setMostrarSenha(!mostrarSenha);
     };
 
     const handleLogin = async () => {
+        setErroLogin(false); // reset error
         if (!email || !senha) {
-            Alert.alert("Erro", "Preencha email e senha!");
+            setErroLogin(true); // show error if fields empty
             return;
         }
 
         try {
-            const response = await axios.post("http://10.0.2.2:3002/login", {
-                email,
-                senha
-            });
-
-            // console.log(response.data.usuario.id);
-            // AsyncStorage.setItem("id",response) 
+            const response = await axios.post("http://10.0.2.2:3002/login", { email, senha });
             const idUsuario = response.data.usuario.id;
-            console.log(idUsuario);
-            await AsyncStorage.setItem("id", String(idUsuario))
-
-            if (response.status === 200) {
-
-                navigation.navigate("Home", { usuario: response.data.usuario });
-            }
+            await AsyncStorage.setItem("id", String(idUsuario));
+            navigation.navigate("Home", { usuario: response.data.usuario });
         } catch (error) {
-            if (error.response && error.response.status === 401) {
-                Alert.alert("Erro", "Email ou senha incorretos");
-            } else {
-                Alert.alert("Erro", "Não foi possível realizar o login");
-                console.error(error);
-            }
+            console.error(error.response?.data || error);
+            setErroLogin(true); // show error if login fails
         }
     };
 
@@ -56,7 +43,7 @@ function Login({ navigation }) {
             <View style={styles.container}>
                 <Text style={styles.titulo}>Entrar</Text>
                 <TextInput
-                    style={styles.input}
+                    style={[styles.input, erroLogin ? styles.inputErro : null]}
                     value={email}
                     onChangeText={setEmail}
                     placeholder="E-mail"
@@ -67,7 +54,7 @@ function Login({ navigation }) {
 
                 <View style={styles.containerSenha}>
                     <TextInput
-                        style={styles.inputSenha}
+                        style={[styles.inputSenha, erroLogin ? styles.inputErro : null]}
                         value={senha}
                         onChangeText={setSenha}
                         placeholder="Senha"
@@ -85,6 +72,15 @@ function Login({ navigation }) {
                         />
                     </TouchableOpacity>
                 </View>
+
+                {erroLogin && (
+                    <View style={styles.erroContainer}>
+                        <Icon name="close" size={16} color="#FD5C5C" style={{ marginRight: 5 }} />
+                        <Text style={styles.erroTexto}>
+                            Usuário ou senha incorretos
+                        </Text>
+                    </View>
+                )}
 
                 <TouchableOpacity onPress={handleLogin}>
                     <LinearGradient
@@ -115,46 +111,29 @@ function Login({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+    erroContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginBottom: 10,
+    },
     fundo: {
         flex: 1,
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "center"
     },
     container: {
         width: '80%',
         backgroundColor: "rgba(255, 255, 255, 0.4)",
         borderRadius: 30,
-        padding: 20,
-    },
-    inputSenha: {
-        height: 50,
-        width: "100%",
-        borderColor: "#FFF9F9",
-        borderWidth: 1,
-        borderRadius: 25,
-        paddingHorizontal: 20,
-        paddingRight: 50,
-        fontSize: 16,
-        color: "#FFF9F9",
-    },
-    containerSenha: {
-        position: 'relative',
-        width: "100%",
-        marginBottom: 15,
-    },
-    containerLinha: {
-        width: "100%",
-        flexDirection: "row",
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginTop: 15,
+        padding: 20
     },
     titulo: {
         fontSize: 30,
         fontWeight: "bold",
         color: "#FFF9F9",
         textAlign: "center",
-        marginBottom: 20,
+        marginBottom: 20
     },
     input: {
         height: 50,
@@ -165,13 +144,36 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         marginBottom: 15,
         fontSize: 16,
-        color: "#FFF9F9",
+        color: "#FFF9F9"
+    },
+    containerSenha: {
+        position: 'relative',
+        width: "100%",
+        marginBottom: 10
+    },
+    inputSenha: {
+        height: 50,
+        width: "100%",
+        borderColor: "#FFF9F9",
+        borderWidth: 1,
+        borderRadius: 25,
+        paddingHorizontal: 20,
+        paddingRight: 50,
+        fontSize: 16,
+        color: "#FFF9F9"
+    },
+    inputErro: {
+        borderColor: "#FD5C5C",
+        borderWidth: 1
     },
     iconeContainer: {
         position: 'absolute',
         right: 15,
         top: 13,
-        padding: 5,
+        padding: 5
+    },
+    icone: {
+        color: "rgba(255, 255, 255, 0.8)"
     },
     botaoCriarConta: {
         borderRadius: 30,
@@ -180,28 +182,37 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginTop: 20,
         width: '100%',
-        overflow: 'visible',
-        marginBottom: 10,
+        marginBottom: 10
     },
     textoBotao: {
         fontSize: 18,
         color: "#FFF9F9",
-        fontWeight: "bold",
+        fontWeight: "bold"
+    },
+    containerLinha: {
+        width: "100%",
+        flexDirection: "row",
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginTop: 15
     },
     texto: {
         fontSize: 17,
         color: "#FFF9F9",
-        textAlign: "center",
+        textAlign: "center"
     },
     textoLink: {
         fontSize: 17,
         color: "#FFF9F9",
         fontWeight: "bold",
-        textAlign: "center",
+        textAlign: "center"
     },
-    icone: {
-        color: "rgba(255, 255, 255, 0.63)",
-    },
+    erroTexto: {
+        color: "#FD5C5C",
+        fontSize: 14,
+        marginBottom: 10,
+        textAlign: "center"
+    }
 });
 
 export default Login;
