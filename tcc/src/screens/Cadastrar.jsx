@@ -122,14 +122,14 @@ function Cadastrar({ navigation }) {
                             <Icon 
                                 name={temTamanhoMinimo ? "checkmark" : "close"} 
                                 size={15}
-                                color={temTamanhoMinimo ? "#EFD7E4" : "#E66579"}/>
+                                color={temTamanhoMinimo ? "#EFD7E4" : "#F4737E"}/>
                                      Mínimo de 8 caracteres
                             </Text>
                             <Text style={styles.requisitoTexto}>
                             <Icon 
                                 name={temEspecial ? "checkmark" : "close"} 
                                 size={15}
-                                color={temEspecial ? "#EFD7E4" : "#E66579"}
+                                color={temEspecial ? "#EFD7E4" : "#F4737E"}
                                 
                             />
                                  Pelo menos 1 caractere especial
@@ -232,9 +232,10 @@ const styles = StyleSheet.create({
     },
     iconeContainer: { 
         position: 'absolute',
-        right: 15,
-        top: 13,
+         right: 15,
+        top: 9,
         padding: 5,
+       // backgroundColor: "#99f642",
     },
     icone: {
         color: "rgba(255, 255, 255, 0.8)", 

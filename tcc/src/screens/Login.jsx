@@ -66,7 +66,7 @@ function Login({ navigation }) {
                         onPress={toggleMostrarSenha}
                     >
                         <Icon
-                            name={mostrarSenha ? "eye" : "eye-off"}
+                            name={mostrarSenha ? "eye-outline" : "eye-off-outline"}
                             size={24}
                             style={styles.icone}
                         />
@@ -75,7 +75,7 @@ function Login({ navigation }) {
 
                 {erroLogin && (
                     <View style={styles.erroContainer}>
-                        <Icon name="close" size={16} color="#FD5C5C" style={{ marginRight: 5 }} />
+                        <Icon name="close" size={16} color="#F4737E" style={{ marginRight: 5 }} />
                         <Text style={styles.erroTexto}>
                             Usuário ou senha incorretos
                         </Text>
@@ -99,13 +99,14 @@ function Login({ navigation }) {
                     </TouchableOpacity>
                 </View>
 
-                <View style={styles.containerLinha}>
+               
+            </View>
+             <View style={styles.containerLinha}>
                     <Text style={styles.texto}>Esqueceu sua senha?</Text>
                     <TouchableOpacity onPress={() => navigation.navigate("RedefinirSenha")}>
                         <Text style={styles.textoLink}> Redefinir</Text>
                     </TouchableOpacity>
                 </View>
-            </View>
         </LinearGradient>
     );
 }
@@ -113,9 +114,12 @@ function Login({ navigation }) {
 const styles = StyleSheet.create({
     erroContainer: {
         flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
+        alignItems: 'flex-start',
+        justifyContent: 'flex-start',
         marginBottom: 10,
+        marginLeft:10,
+      //  backgroundColor: "rgba(217, 49, 203, 0.4)",
+
     },
     fundo: {
         flex: 1,
@@ -123,17 +127,19 @@ const styles = StyleSheet.create({
         justifyContent: "center"
     },
     container: {
-        width: '80%',
+        width: '85%',
         backgroundColor: "rgba(255, 255, 255, 0.4)",
         borderRadius: 30,
-        padding: 20
+        padding: 20,
+        height:"60%"
     },
     titulo: {
         fontSize: 30,
         fontWeight: "bold",
         color: "#FFF9F9",
         textAlign: "center",
-        marginBottom: 20
+        marginBottom: 30,
+        marginTop:25,
     },
     input: {
         height: 50,
@@ -149,7 +155,7 @@ const styles = StyleSheet.create({
     containerSenha: {
         position: 'relative',
         width: "100%",
-        marginBottom: 10
+        marginBottom: 20,
     },
     inputSenha: {
         height: 50,
@@ -169,7 +175,7 @@ const styles = StyleSheet.create({
     iconeContainer: {
         position: 'absolute',
         right: 15,
-        top: 13,
+        top: 9,
         padding: 5
     },
     icone: {
@@ -194,7 +200,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: 15
+        marginTop: 2,
     },
     texto: {
         fontSize: 17,

@@ -45,13 +45,16 @@ useEffect(() => {
 }, []);
 
   const handleEditar = async () => {
-    if (!nome || !email || !senha) {
-      Alert.alert("Erro", "Por favor, preencha todos os campos.");
-      return;
-    }
+     if (!nome && !email && !senha) {
+       Alert.alert("Erro", "Preencha pelo menos um campo para editar.");
+       return;
+      }
 
     try {
-      const data = { nome, email, senha };
+      const data = {};
+       if (nome) data.nome = nome;
+       if (email) data.email = email;
+       if (senha) data.senha = senha;
       await axios.put(`http://10.0.2.2:3002/usuarios/${id}/perfil`, data);
       setNome("");
       setEmail("");

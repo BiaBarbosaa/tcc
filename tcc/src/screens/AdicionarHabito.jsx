@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
   },
   containerIcone: {
     width: "100%",
-    height:"27%",
+  height:125,
     borderRadius: 20,
     marginTop: 10,
     paddingHorizontal: 10,

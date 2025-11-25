@@ -191,6 +191,14 @@ const corDoCirculo = (corFundo) => {
   if (corFundo === "#C4A6E1") return "#9966CC"; 
   return "#FFFFFF";
 };
+
+const corDoCheck = (corFundo) => {
+  if (corFundo === "#FFAECA") return "#FF6B9E"; 
+  if (corFundo === "#C3E6F7") return "#89CFF0"; 
+  if (corFundo === "#C4A6E1") return "#9966CC"; 
+  return "#FFFFFF";
+};
+
 const iconeMapDB = {
   livro: "icon_livro",
   copo: "icon_copo",
@@ -231,11 +239,13 @@ const iconeMapDB = {
       <TouchableOpacity
         style={[
           styles.checkContainer,
-          marcado && { backgroundColor: "#4CAF50", borderColor: "#4CAF50" },
-        ]}
-        onPress={() => toggleCheck(item.id)}
-      >
-        {marcado && <Ionicons name="checkmark" size={22} color="#fff" />}
+          { borderColor: corDoCheck(corFundo) }, 
+          marcado && { backgroundColor: corDoCirculo(corFundo), borderWidth: 0 },
+          !marcado && { backgroundColor: "transparent", borderWidth: 6 },
+          ]}
+          onPress={() => toggleCheck(item.id)}
+          >
+          {marcado && <Ionicons name="checkmark-sharp" size={22} color="#fff" />}
       </TouchableOpacity>
     </View>
   </TouchableOpacity>
@@ -357,8 +367,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "#cccccc",
     marginRight: 10,
   },
 
@@ -375,7 +383,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     fontSize: 20,
     textTransform: 'capitalize',
-    // backgroundColor: '#9a0ff1', 
+    //backgroundColor: '#9a0ff1', 
 
   },
   itemWeekdayActive: {
@@ -429,7 +437,7 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingHorizontal: 16,
-    // backgroundColor: '#34ff30',
+    //backgroundColor: '#34ff30',
     minHeight: 50,
     alignItems: "center",
     justifyContent: "center",
@@ -476,6 +484,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     //  backgroundColor: '#f5df6f',
+     // marginBottom:5,
 
   },
   footer: {
@@ -485,7 +494,9 @@ const styles = StyleSheet.create({
   dayContainer: {
     flex: 1,
     paddingHorizontal: 16,
-    paddingVertical: 24,
+    paddingVertical: 4,
+   // backgroundColor: '#f16ff5',
+   // marginTop:3,
   },
   item: {
     flex: 1,
@@ -493,7 +504,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 6,
     paddingVertical: 6,
     paddingHorizontal: 4,
-
     borderRadius: 20,
     borderColor: '#ffffff',
     flexDirection: 'column',
@@ -538,7 +548,7 @@ const styles = StyleSheet.create({
     marginTop: 0,
     padding: 0,
     backgroundColor: 'transparent',
-    //   backgroundColor: '#4ccfff',
+    //  backgroundColor: '#4ccfff',
   },
   placeholderInset: {
     flex: 1,
@@ -588,7 +598,7 @@ const styles = StyleSheet.create({
   habitoCard: {
     // backgroundColor: "#ff0682",
     borderRadius: 20,
-    //marginBottom: 12,
+    marginBottom: 12,
     height: 90,
     alignItems: "center",
     justifyContent: "center",
@@ -604,7 +614,6 @@ const styles = StyleSheet.create({
   habitoContent: {
     flexDirection: 'row',
     alignItems: 'center',
-
     // padding: 15,
     // backgroundColor: "#91235a",
 
@@ -646,11 +655,11 @@ const styles = StyleSheet.create({
     borderColor: '#EBEBEB',
   },
   checkContainer: {
-    width: 36,
-    height: 36,
+    width: 34,
+    height: 34,
     borderRadius: 18,
-    borderWidth: 2,
-    borderColor: "#aaa",
+  //  borderWidth: 50,
+  //   borderColor: "#b32323",
     alignItems: "center",
     justifyContent: "center",
   },
