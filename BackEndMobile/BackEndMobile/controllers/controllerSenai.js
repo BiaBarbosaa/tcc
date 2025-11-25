@@ -65,7 +65,6 @@ const controllerSenai = {
 
         const habito_id = result.insertId;
 
-        // Se for personalizado, salva os dias
         if (frequencia === "personalizado" && dias && dias.length > 0) {
             for (const dia of dias) {
                 await modelSenai.inserirDiaPersonalizado(habito_id, dia);
@@ -122,10 +121,9 @@ const controllerSenai = {
         }
     },
 
-    // atualizar
    // atualizar
 atualizarHabito: async (req, res) => {
-    const { titulo, frequencia, icone, dias } = req.body; // adiciona icone e dias
+    const { titulo, frequencia, icone, dias } = req.body; 
     const { id } = req.params;
 
     try {
@@ -134,15 +132,10 @@ atualizarHabito: async (req, res) => {
         if (existe.length === 0) {
             return res.status(404).json({ msg: `O ID ${id} não existe` });
         }
-
-        // Atualiza título, frequência e ícone
         await modelSenai.atualizarHabito(titulo, frequencia, icone, id);
 
-        // Atualiza dias personalizados
         if (frequencia === "personalizado") {
-            // Remove dias antigos
             await modelSenai.deletarDiasHabito(id);
-            // Insere os novos
             if (dias && dias.length > 0) {
                 for (const dia of dias) {
                     await modelSenai.inserirDiaPersonalizado(id, dia);

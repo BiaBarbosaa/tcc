@@ -41,13 +41,10 @@ const modelSenai = {
 // LISTAR HÁBITOS POR USUÁRIO
 listarHabitoPorIDUsuario: async (usuario_id) => {
     try {
-        // busca todos os hábitos do usuário
         const habitos = await executeQuery(
             "SELECT * FROM cadastrar_habito WHERE usuario_id = ?",
             [usuario_id]
         );
-
-        // busca os dias personalizados para cada hábito
         for (let h of habitos) {
             if (h.frequencia === 'personalizado') {
                 const dias = await executeQuery(
@@ -83,7 +80,7 @@ listarHabitoPorIDUsuario: async (usuario_id) => {
         );
     },
 
-    // LISTAR USUÁRIO POR ID — (CORRIGIDO & ESSENCIAL PARA O PERFIL)
+    // LISTAR USUÁRIO POR ID
     listarUsuarioID: async (id) => {
         return await executeQuery(
             'SELECT id, nome, email, sexo FROM cadastrar_usuario WHERE id = ?',
@@ -91,7 +88,6 @@ listarHabitoPorIDUsuario: async (usuario_id) => {
         );
     },
 
-    // ATUALIZAR HÁBITO
    // ATUALIZAR HÁBITO
 atualizarHabito: async (titulo, frequencia, icone, id) => {
     try {

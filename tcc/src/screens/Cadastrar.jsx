@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
     },
     container: { 
-        width: '80%',
+        width: '85%',
         height: "70%", 
         backgroundColor: "rgba(255, 255, 255, 0.4)", 
         borderRadius: 30,

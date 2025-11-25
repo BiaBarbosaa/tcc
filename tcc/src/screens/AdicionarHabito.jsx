@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import {StyleSheet,Text,View,TextInput,TouchableOpacity,Image,Alert,Platform,} from "react-native";
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image, Alert, Platform, } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import Ionicons from "@react-native-vector-icons/ionicons";
 
 function AdicionarHabito({ navigation }) {
   const [titulo, setTitulo] = useState("");
@@ -87,7 +88,19 @@ function AdicionarHabito({ navigation }) {
             end={{ x: 0, y: 1 }}
             style={styles.cabecalho}
           >
-            <Text style={styles.titulo}>Adicionar Hábito</Text>
+            <View style={styles.containerTitulo}>
+              <View style={styles.containerDoIcon}>
+              <TouchableOpacity style={styles.containerIcon}  onPress={() => navigation.navigate("Home")}>
+              <Ionicons name="chevron-back" size={25} color="#666464" />
+            </TouchableOpacity>
+              </View>
+              <View style={styles.containerDoTitulo}>
+              <Text style={styles.titulo}>Adicionar Hábito</Text>
+              </View>
+
+     
+            </View>
+           
           </LinearGradient>
 
           <View style={styles.containerConteudo}>
@@ -256,6 +269,34 @@ function AdicionarHabito({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  containerTitulo:{
+    width:"100%",
+   // backgroundColor: '#303aff', 
+    height:"30%",
+    flexDirection: "row",
+    flexWrap: "wrap",
+  },
+  containerDoIcon:{
+    width:"20%",
+    //backgroundColor: '#30fff5', 
+    height:"100%",
+    marginLeft:20,
+  },
+  containerDoTitulo:{
+    width:"50%",
+    //backgroundColor: '#30ff7c', 
+    height:"100%",
+    alignItems:"center",
+    justifyContent:"center"
+  },
+  containerIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 25,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFF9F9', 
+  },
   cabecalho: {
     width: "100%",
     height: 140,
@@ -295,12 +336,12 @@ const styles = StyleSheet.create({
   },
   containerIcone: {
     width: "100%",
-  height:125,
+    height: 125,
     borderRadius: 20,
     marginTop: 10,
     paddingHorizontal: 10,
     justifyContent: "center",
-     backgroundColor: "#9966cc7a",
+    backgroundColor: "#9966cc7a",
   },
   containerMenor1: {
     width: "100%",
