@@ -1,20 +1,11 @@
 import React, { useState, useEffect } from "react";
-import {
-  StyleSheet,
-  Text,
-  View,
-  TextInput,
-  TouchableOpacity,
-  Image,
-  ScrollView,
-  Alert,
-} from "react-native";
+import {StyleSheet,Text,View,TextInput,TouchableOpacity, Image,ScrollView,Alert,} from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
 
 function EditarHabito({ navigation, route }) {
-  const { id, habito } = route.params; // pass habit object when navigating
+  const { id, habito } = route.params; 
   const [titulo, setTitulo] = useState(habito?.titulo || "");
   const [frequencia, setFrequencia] = useState(habito?.frequencia || "");
   const [icone, setIcone] = useState(habito?.icone || "");
@@ -318,17 +309,17 @@ const styles = StyleSheet.create({
     },
     containerBotao: {
         width: "100%",
-    flexDirection: "row",           // Alinha os botões na horizontal
-    justifyContent: "space-between", // Espaço igual entre os botões
+    flexDirection: "row",          
+    justifyContent: "space-between", 
     marginTop: 30,
     paddingHorizontal: 5,
     },
     botaoWrapper: {
-        flex: 1,                        // Ocupa metade do espaço
-        marginRight: 10,                // Espaço entre os botões
+        flex: 1,                       
+        marginRight: 10,                
     },
     botaoCancelar: {
-        backgroundColor: "#8E8E8E",        // Cor diferente para Cancelar (opcional)
+        backgroundColor: "#8E8E8E",        
         flex: 1,
     },
 

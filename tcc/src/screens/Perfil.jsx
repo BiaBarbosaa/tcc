@@ -1,13 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  StyleSheet,
-  Text,
-  View,
-  TextInput,
-  TouchableOpacity,
-  Alert,
-  Image,
-} from "react-native";
+import {StyleSheet,Text,View,TextInput,TouchableOpacity,Alert,Image,} from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
@@ -18,7 +10,7 @@ function Perfil({ navigation }) {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
-  const [sexo, setSexo] = useState("feminino"); // valor inicial para evitar erros
+  const [sexo, setSexo] = useState("feminino"); 
   const imagens = {
     masculino: require("../../res/img/userMasculino.png"),
     feminino: require("../../res/img/userFeminino.png"),
@@ -45,7 +37,7 @@ useEffect(() => {
     } catch (error) {
       Alert.alert("Erro", "Não foi possível carregar os dados do perfil.");
     } finally {
-      setLoading(false); // carregamento finalizado
+      setLoading(false); 
     }
   };
 

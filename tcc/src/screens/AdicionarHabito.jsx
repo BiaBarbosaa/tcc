@@ -1,14 +1,5 @@
 import React, { useState } from "react";
-import {
-  StyleSheet,
-  Text,
-  View,
-  TextInput,
-  TouchableOpacity,
-  Image,
-  Alert,
-  Platform,
-} from "react-native";
+import {StyleSheet,Text,View,TextInput,TouchableOpacity,Image,Alert,Platform,} from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
@@ -105,7 +96,6 @@ function AdicionarHabito({ navigation }) {
               style={styles.input}
               value={titulo}
               onChangeText={setTitulo}
-              placeholder="Ex: Ler 30 minutos"
               returnKeyType="done"
             />
 
@@ -305,7 +295,7 @@ const styles = StyleSheet.create({
   },
   containerIcone: {
     width: "100%",
-    // remove height fixa para não travar layout
+    height:"27%",
     borderRadius: 20,
     marginTop: 10,
     paddingHorizontal: 10,
@@ -329,13 +319,13 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     borderRadius: 25,
-    backgroundColor: "#9966CC",
+    backgroundColor: "#AB81D4",
     alignItems: "center",
     justifyContent: "center",
     marginHorizontal: 8,
   },
   iconeSelecionado: {
-    backgroundColor: "#FF6B9E",
+    backgroundColor: "#8f5bc4",
   },
   imagem: {
     width: 30,
@@ -344,7 +334,6 @@ const styles = StyleSheet.create({
   containerFreq: {
     width: "100%",
     marginTop: 10,
-    // garante espaço extra para rolagem
     marginBottom: 12,
   },
   linhaFreq1: {
@@ -376,7 +365,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     marginTop: 6,
-    // Provide small bottom padding so last row isn't hidden by button
     paddingBottom: 8,
   },
   botaoDia: {

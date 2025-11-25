@@ -186,9 +186,9 @@ function Home({ navigation }) {
     const marcado = checked[item.id];
 
 const corDoCirculo = (corFundo) => {
-  if (corFundo === "#FFAECA") return "#FF6B9E"; // card rosa → círculo rosa
-  if (corFundo === "#C3E6F7") return "#89CFF0"; // card azul → círculo azul
-  if (corFundo === "#C4A6E1") return "#9966CC"; // card roxo → círculo roxo
+  if (corFundo === "#FFAECA") return "#FF6B9E"; 
+  if (corFundo === "#C3E6F7") return "#89CFF0"; 
+  if (corFundo === "#C4A6E1") return "#9966CC"; 
   return "#FFFFFF";
 };
 const iconeMapDB = {
@@ -212,7 +212,7 @@ const iconeMapDB = {
         id: item.id,
         habito: {
           ...item,
-          icone: iconeMapDB[item.icone] || item.icone, // garante o ícone correto
+          icone: iconeMapDB[item.icone] || item.icone, 
         },
       })
     }
@@ -290,14 +290,6 @@ const iconeMapDB = {
                         >
                           {item.weekday}
                         </Text>
-                        {/* <Text
-                          style={[
-                            styles.itemDate,
-                            isActive && styles.itemDateActive,
-                          ]}
-                        >
-                          {item.date.getDate()}
-                        </Text> */}
                       </View>
                     </TouchableWithoutFeedback>
                   );

@@ -9,16 +9,16 @@ function Login({ navigation }) {
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
-    const [erroLogin, setErroLogin] = useState(false); // new state for login error
+    const [erroLogin, setErroLogin] = useState(false); 
 
     const toggleMostrarSenha = () => {
         setMostrarSenha(!mostrarSenha);
     };
 
     const handleLogin = async () => {
-        setErroLogin(false); // reset error
+        setErroLogin(false); 
         if (!email || !senha) {
-            setErroLogin(true); // show error if fields empty
+            setErroLogin(true); 
             return;
         }
 
@@ -29,7 +29,7 @@ function Login({ navigation }) {
             navigation.navigate("Home", { usuario: response.data.usuario });
         } catch (error) {
             console.error(error.response?.data || error);
-            setErroLogin(true); // show error if login fails
+            setErroLogin(true); 
         }
     };
 
