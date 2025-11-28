@@ -136,13 +136,80 @@ function EditarHabito({ navigation, route }) {
 
             <Text style={styles.texto}>Escolher Ícone</Text>
             <View style={styles.containerIcone}>
-              <View style={styles.containerMenor1}>
-                {icones.slice(0, 5).map(renderIcon)}
-              </View>
-              <View style={styles.containerMenor2}>
-                {icones.slice(5).map(renderIcon)}
-              </View>
-            </View>
+                          <View style={styles.containerMenor1}>
+                            <TouchableOpacity
+                              style={[styles.circulo, icone === "icon_livro" && styles.iconeSelecionado]}
+                              onPress={() => setIcone("icon_livro")}
+                            >
+                              <Image source={require("../../res/img/icon_livro.png")} style={styles.imagem} />
+                            </TouchableOpacity>
+            
+                            <TouchableOpacity
+                              style={[styles.circulo, icone === "icon_copo" && styles.iconeSelecionado]}
+                              onPress={() => setIcone("icon_copo")}
+                            >
+                              <Image source={require("../../res/img/icon_copo.png")} style={styles.imagem} />
+                            </TouchableOpacity>
+            
+                            <TouchableOpacity
+                              style={[styles.circulo, icone === "icon_halter" && styles.iconeSelecionado]}
+                              onPress={() => setIcone("icon_halter")}
+                            >
+                              <Image source={require("../../res/img/icon_halter.png")} style={styles.imagem} />
+                            </TouchableOpacity>
+            
+                            <TouchableOpacity
+                              style={[styles.circulo, icone === "icon_reciclagem" && styles.iconeSelecionado]}
+                              onPress={() => setIcone("icon_reciclagem")}
+                            >
+                              <Image source={require("../../res/img/icon_reciclagem.png")} style={styles.imagem} />
+                            </TouchableOpacity>
+            
+                            <TouchableOpacity
+                              style={[styles.circulo, icone === "icon_camera" && styles.iconeSelecionado]}
+                              onPress={() => setIcone("icon_camera")}
+                            >
+                              <Image source={require("../../res/img/icon_camera.png")} style={styles.imagem} />
+                            </TouchableOpacity>
+                          </View>
+            
+                          <View style={styles.containerMenor2}>
+                            <TouchableOpacity
+                              style={[styles.circulo, icone === "icon_verdura" && styles.iconeSelecionado]}
+                              onPress={() => setIcone("icon_verdura")}
+                            >
+                              <Image source={require("../../res/img/icon_verdura.png")} style={styles.imagem} />
+                            </TouchableOpacity>
+            
+                            <TouchableOpacity
+                              style={[styles.circulo, icone === "icon_dormir" && styles.iconeSelecionado]}
+                              onPress={() => setIcone("icon_dormir")}
+                            >
+                              <Image source={require("../../res/img/icon_dormir.png")} style={styles.imagem} />
+                            </TouchableOpacity>
+            
+                            <TouchableOpacity
+                              style={[styles.circulo, icone === "icon_vassoura" && styles.iconeSelecionado]}
+                              onPress={() => setIcone("icon_vassoura")}
+                            >
+                              <Image source={require("../../res/img/icon_vassoura.png")} style={styles.imagem} />
+                            </TouchableOpacity>
+            
+                            <TouchableOpacity
+                              style={[styles.circulo, icone === "icon_fruta" && styles.iconeSelecionado]}
+                              onPress={() => setIcone("icon_fruta")}
+                            >
+                              <Image source={require("../../res/img/icon_fruta.png")} style={styles.imagem} />
+                            </TouchableOpacity>
+            
+                            <TouchableOpacity
+                              style={[styles.circulo, icone === "icon_folha" && styles.iconeSelecionado]}
+                              onPress={() => setIcone("icon_folha")}
+                            >
+                              <Image source={require("../../res/img/icon_folha.png")} style={styles.imagem} />
+                            </TouchableOpacity>
+                          </View>
+                        </View>
 
             <Text style={styles.texto}>Frequência</Text>
             <View style={styles.containerFreq}>

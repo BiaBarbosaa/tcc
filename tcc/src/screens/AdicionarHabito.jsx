@@ -215,15 +215,125 @@ function AdicionarHabito({ navigation }) {
                 <View style={styles.wrapDias}>
                   <Text style={styles.texto}>Selecione os dias:</Text>
                   <View style={styles.diasBox}>
-                    {diasSemana.map((dia) => (
-                      <TouchableOpacity
-                        key={dia}
-                        style={[styles.botaoDia, diasSelecionados.includes(dia) && styles.botaoDiaSelecionado]}
-                        onPress={() => toggleDia(dia)}
+                  <TouchableOpacity
+                      style={[
+                        styles.botaoDia,
+                        diasSelecionados.includes("domingo") && styles.botaoDiaSelecionado,
+                      ]}
+                      onPress={() => toggleDia("domingo")}
+                    >
+                      <Text
+                        style={[
+                          styles.textoDia,
+                          diasSelecionados.includes("domingo") && { color: "#fff", fontWeight: "bold" },
+                        ]}
                       >
-                        <Text style={styles.textoDia}>{dia}</Text>
-                      </TouchableOpacity>
-                    ))}
+                        Dom
+                      </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[
+                        styles.botaoDia,
+                        diasSelecionados.includes("segunda") && styles.botaoDiaSelecionado,
+                      ]}
+                      onPress={() => toggleDia("segunda")}
+                    >
+                      <Text
+                        style={[
+                          styles.textoDia,
+                          diasSelecionados.includes("segunda") && { color: "#fff", fontWeight: "bold" },
+                        ]}
+                      >
+                        Seg
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[
+                        styles.botaoDia,
+                        diasSelecionados.includes("terca") && styles.botaoDiaSelecionado,
+                      ]}
+                      onPress={() => toggleDia("terca")}
+                    >
+                      <Text
+                        style={[
+                          styles.textoDia,
+                          diasSelecionados.includes("terca") && { color: "#fff", fontWeight: "bold" },
+                        ]}
+                      >
+                        Ter
+                      </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[
+                        styles.botaoDia,
+                        diasSelecionados.includes("quarta") && styles.botaoDiaSelecionado,
+                      ]}
+                      onPress={() => toggleDia("quarta")}
+                    >
+                      <Text
+                        style={[
+                          styles.textoDia,
+                          diasSelecionados.includes("quarta") && { color: "#fff", fontWeight: "bold" },
+                        ]}
+                      >
+                        Qua
+                      </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[
+                        styles.botaoDia,
+                        diasSelecionados.includes("quinta") && styles.botaoDiaSelecionado,
+                      ]}
+                      onPress={() => toggleDia("quinta")}
+                    >
+                      <Text
+                        style={[
+                          styles.textoDia,
+                          diasSelecionados.includes("quinta") && { color: "#fff", fontWeight: "bold" },
+                        ]}
+                      >
+                        Qui
+                      </Text>
+                    </TouchableOpacity>
+
+
+                    <TouchableOpacity
+                      style={[
+                        styles.botaoDia,
+                        diasSelecionados.includes("sexta") && styles.botaoDiaSelecionado,
+                      ]}
+                      onPress={() => toggleDia("sexta")}
+                    >
+                      <Text
+                        style={[
+                          styles.textoDia,
+                          diasSelecionados.includes("sexta") && { color: "#fff", fontWeight: "bold" },
+                        ]}
+                      >
+                        SEXTA
+                      </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[
+                        styles.botaoDia,
+                        diasSelecionados.includes("sabado") && styles.botaoDiaSelecionado,
+                      ]}
+                      onPress={() => toggleDia("sabado")}
+                    >
+                      <Text
+                        style={[
+                          styles.textoDia,
+                          diasSelecionados.includes("sabado") && { color: "#fff", fontWeight: "bold" },
+                        ]}
+                      >
+                        sabado
+                      </Text>
+                    </TouchableOpacity>
+                    
                   </View>
                 </View>
               )}
