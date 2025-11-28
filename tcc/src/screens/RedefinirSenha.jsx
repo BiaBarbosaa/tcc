@@ -10,6 +10,9 @@ function RedefinirSenha({ navigation }) {
     const [novaSenha, setNovaSenha] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [erroSenha, setErroSenha] = useState(false);
+    
+    // Novo estado só para o erro de e-mail não encontrado
+    const [erroEmailNaoEncontrado, setErroEmailNaoEncontrado] = useState(false);
 
     const toggleMostrarSenha = () => setMostrarSenha(!mostrarSenha);
 
@@ -21,6 +24,7 @@ function RedefinirSenha({ navigation }) {
 
     const handleRedefinirSenha = () => {
         setErroSenha(false);
+        setErroEmailNaoEncontrado(false);   // limpa a mensagem anterior
 
         if (!email || !novaSenha || !validarSenha()) {
             setErroSenha(true);
@@ -34,13 +38,13 @@ function RedefinirSenha({ navigation }) {
                 setEmail('');
                 setNovaSenha('');
                 setErroSenha(false);
-                Alert.alert("Sucesso", "Senha redefinida com sucesso!");
+                setErroEmailNaoEncontrado(false);
                 navigation.navigate("Login");
             })
             .catch((error) => {
                 console.log(error.response?.data || error);
                 if (error.response?.status === 404) {
-                    Alert.alert("Erro", "E-mail não encontrado na base de dados.");
+                    setErroEmailNaoEncontrado(true);   // mostra a mensagem na tela
                 } else if (error.response?.status === 400) {
                     Alert.alert("Erro", "Dados inválidos. Verifique o e-mail informado.");
                 } else {
@@ -69,6 +73,14 @@ function RedefinirSenha({ navigation }) {
                         keyboardType="email-address"
                         autoCapitalize="none"
                     />
+
+                    {/* Mensagem de e-mail não encontrado – única adição */}
+                    {erroEmailNaoEncontrado && (
+                        <View style={styles.erroEmailContainer}>
+                            <Icon name="alert-circle-outline" size={16} color="#E66579" />
+                            <Text style={styles.erroEmailTexto}>E-mail não encontrado na base de dados.</Text>
+                        </View>
+                    )}
 
                     <View style={styles.containerSenha}>
                         <TextInput
@@ -121,6 +133,7 @@ function RedefinirSenha({ navigation }) {
                             </Text>
                         </View>
                     )}
+
                     <TouchableOpacity onPress={handleRedefinirSenha}>
                         <LinearGradient
                             colors={['#FF6B9E', '#9966CC']}
@@ -151,6 +164,19 @@ const styles = StyleSheet.create({
     textoBotao: { fontSize: 18, color: "#FFF9F9", fontWeight: "bold" },
     requisitosContainer: { marginBottom: 10, alignItems: "flex-start" },
     requisitoTexto: { fontSize: 14, textAlign: "center", color: "#FFF9F9" },
+
+    // Estilos novos apenas para a mensagem de e-mail
+    erroEmailContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        marginBottom: 12,
+        marginTop: -8,
+    },
+    erroEmailTexto: {
+        color: "#E66579",
+        fontSize: 14,
+        marginLeft: 6,
+    },
 });
 
 export default RedefinirSenha;
