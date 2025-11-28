@@ -74,14 +74,14 @@ function AdicionarHabito({ navigation }) {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1 }}>
-        <KeyboardAwareScrollView
-          style={{ flex: 1 }}
-          contentContainerStyle={{ flexGrow: 1, paddingBottom: 40 }}
-          extraScrollHeight={Platform.OS === "android" ? 120 : 20}
-          enableOnAndroid={true}
-          keyboardShouldPersistTaps="handled"
-        >
+    <SafeAreaView style={{ flex: 1 }}>
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ paddingBottom: 40 }} 
+        extraScrollHeight={Platform.OS === "android" ? 120 : 20}
+        enableOnAndroid={true}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
           <LinearGradient
             colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
             start={{ x: 1, y: 0 }}
@@ -430,9 +430,8 @@ const styles = StyleSheet.create({
     color: "#1E1E1E",
   },
   containerConteudo: {
-    flex: 1,
     padding: 20,
-    paddingBottom: 30,
+    paddingBottom: 10, 
   },
   input: {
     height: 50,
