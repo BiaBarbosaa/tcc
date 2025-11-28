@@ -407,6 +407,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     marginTop: 6,
     paddingBottom: 8,
+    
   },
   botaoDia: {
     paddingHorizontal: 12,
