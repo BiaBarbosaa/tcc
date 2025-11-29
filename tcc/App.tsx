@@ -1,6 +1,6 @@
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import WelcomeScreen from "./src/screens/WelcomeScreen";
+import Inicio from "./src/screens/Inicio";
 import Cadastrar from "./src/screens/Cadastrar";
 import Login from "./src/screens/Login";
 import RedefinirSenha from "./src/screens/RedefinirSenha";
@@ -15,10 +15,10 @@ const Stack = createNativeStackNavigator();
 function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="WelcomeScreen">
+      <Stack.Navigator initialRouteName="Inicio">
         <Stack.Screen 
-          name="WelcomeScreen" 
-          component={WelcomeScreen} 
+          name="Inicio" 
+          component={Inicio} 
           options={{ headerShown: false }} 
         />
         <Stack.Screen 

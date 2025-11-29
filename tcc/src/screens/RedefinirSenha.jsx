@@ -10,8 +10,6 @@ function RedefinirSenha({ navigation }) {
     const [novaSenha, setNovaSenha] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [erroSenha, setErroSenha] = useState(false);
-    
-    // Novo estado só para o erro de e-mail não encontrado
     const [erroEmailNaoEncontrado, setErroEmailNaoEncontrado] = useState(false);
 
     const toggleMostrarSenha = () => setMostrarSenha(!mostrarSenha);
@@ -24,7 +22,7 @@ function RedefinirSenha({ navigation }) {
 
     const handleRedefinirSenha = () => {
         setErroSenha(false);
-        setErroEmailNaoEncontrado(false);   // limpa a mensagem anterior
+        setErroEmailNaoEncontrado(false);   
 
         if (!email || !novaSenha || !validarSenha()) {
             setErroSenha(true);
@@ -32,7 +30,6 @@ function RedefinirSenha({ navigation }) {
         }
 
         const data = { email, novaSenha };
-
         axios.put("http://10.0.2.2:3002/usuario/redefinir-senha", data)
             .then(() => {
                 setEmail('');
@@ -44,11 +41,9 @@ function RedefinirSenha({ navigation }) {
             .catch((error) => {
                 console.log(error.response?.data || error);
                 if (error.response?.status === 404) {
-                    setErroEmailNaoEncontrado(true);   // mostra a mensagem na tela
+                    setErroEmailNaoEncontrado(true);   
                 } else if (error.response?.status === 400) {
-                    Alert.alert("Erro", "Dados inválidos. Verifique o e-mail informado.");
                 } else {
-                    Alert.alert("Erro", "Ocorreu um erro ao redefinir a senha. Por favor, tente novamente.");
                 }
             });
     };
@@ -74,7 +69,6 @@ function RedefinirSenha({ navigation }) {
                         autoCapitalize="none"
                     />
 
-                    {/* Mensagem de e-mail não encontrado – única adição */}
                     {erroEmailNaoEncontrado && (
                         <View style={styles.erroEmailContainer}>
                             <Icon name="alert-circle-outline" size={16} color="#E66579" />
@@ -151,32 +145,99 @@ function RedefinirSenha({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-    fundo: { flex: 1, alignItems: "center", justifyContent: "center" },
-    container: { width: '80%', backgroundColor: "rgba(255, 255, 255, 0.4)", borderRadius: 30, padding: 20 },
-    titulo: { fontSize: 30, fontWeight: "bold", color: "#FFF9F9", textAlign: "center", marginBottom: 20 },
-    input: { height: 50, width: "100%", borderColor: "#FFF9F9", borderWidth: 1, borderRadius: 25, paddingHorizontal: 20, marginBottom: 15, fontSize: 16, color: "#FFF9F9" },
-    containerSenha: { position: 'relative', width: "100%", marginBottom: 10 },
-    inputSenha: { height: 50, width: "100%", borderColor: "#FFF9F9", borderWidth: 1, borderRadius: 25, paddingHorizontal: 20, paddingRight: 50, fontSize: 16, color: "#FFF9F9" },
-    inputSenhaErro: { borderColor: "#FD5C5C", borderWidth: 1 },
-    iconeContainer: { position: 'absolute', right: 15, top: 13, padding: 5 },
-    icone: { color: "rgba(255, 255, 255, 0.8)" },
-    botaoCriarConta: { backgroundColor: "#f6429c", borderRadius: 30, height: 50, justifyContent: 'center', alignItems: 'center', marginTop: 20, width: '100%', marginBottom: 10 },
-    textoBotao: { fontSize: 18, color: "#FFF9F9", fontWeight: "bold" },
-    requisitosContainer: { marginBottom: 10, alignItems: "flex-start" },
-    requisitoTexto: { fontSize: 14, textAlign: "center", color: "#FFF9F9" },
-
-    // Estilos novos apenas para a mensagem de e-mail
-    erroEmailContainer: {
-        flexDirection: "row",
-        alignItems: "center",
-        marginBottom: 12,
-        marginTop: -8,
-    },
-    erroEmailTexto: {
-        color: "#E66579",
-        fontSize: 14,
-        marginLeft: 6,
-    },
+   fundo: { 
+    flex: 1, 
+    alignItems: "center", 
+    justifyContent: "center" 
+},
+container: { 
+    width: '80%', 
+    backgroundColor: "rgba(255, 255, 255, 0.4)", 
+    borderRadius: 30, 
+    padding: 20 
+},
+titulo: { 
+    fontSize: 30, 
+    fontWeight: "bold", 
+    color: "#FFF9F9", 
+    textAlign: "center", 
+    marginBottom: 20 
+},
+input: { 
+    height: 50, 
+    width: "100%", 
+    borderColor: "#FFF9F9", 
+    borderWidth: 1, 
+    borderRadius: 25, 
+    paddingHorizontal: 20, 
+    marginBottom: 15, 
+    fontSize: 16, 
+    color: "#FFF9F9" 
+},
+containerSenha: { 
+    position: 'relative', 
+    width: "100%", 
+    marginBottom: 10 
+},
+inputSenha: { 
+    height: 50, 
+    width: "100%", 
+    borderColor: "#FFF9F9", 
+    borderWidth: 1, 
+    borderRadius: 25, 
+    paddingHorizontal: 20, 
+    paddingRight: 50, 
+    fontSize: 16, 
+    color: "#FFF9F9" 
+},
+inputSenhaErro: { 
+    borderColor: "#FD5C5C", 
+    borderWidth: 1 
+},
+iconeContainer: { 
+    position: 'absolute', 
+    right: 15, 
+    top: 13, 
+    padding: 5 
+},
+icone: { 
+    color: "rgba(255, 255, 255, 0.8)" 
+},
+botaoCriarConta: { 
+    backgroundColor: "#f6429c", 
+    borderRadius: 30, 
+    height: 50, 
+    justifyContent: 'center', 
+    alignItems: 'center', 
+    marginTop: 20, 
+    width: '100%', 
+    marginBottom: 10 
+},
+textoBotao: { 
+    fontSize: 18, 
+    color: "#FFF9F9", 
+    fontWeight: "bold" 
+},
+requisitosContainer: { 
+    marginBottom: 10, 
+    alignItems: "flex-start" 
+},
+requisitoTexto: { 
+    fontSize: 14, 
+    textAlign: "center", 
+    color: "#FFF9F9" 
+},
+erroEmailContainer: { 
+    flexDirection: "row", 
+    alignItems: "center", 
+    marginBottom: 12, 
+    marginTop: -8 
+},
+erroEmailTexto: { 
+    color: "#E66579", 
+    fontSize: 14, 
+    marginLeft: 6 
+},
 });
 
 export default RedefinirSenha;

@@ -21,7 +21,6 @@ function Login({ navigation }) {
             setErroLogin(true); 
             return;
         }
-
         try {
             const response = await axios.post("http://10.0.2.2:3002/login", { email, senha });
             const idUsuario = response.data.usuario.id;
@@ -39,7 +38,6 @@ function Login({ navigation }) {
             start={{ x: 1, y: 0 }}
             end={{ x: 0, y: 1 }}
             style={styles.fundo}>
-
             <View style={styles.container}>
                 <Text style={styles.titulo}>Entrar</Text>
                 <TextInput
@@ -118,8 +116,6 @@ const styles = StyleSheet.create({
         justifyContent: 'flex-start',
         marginBottom: 10,
         marginLeft:10,
-      //  backgroundColor: "rgba(217, 49, 203, 0.4)",
-
     },
     fundo: {
         flex: 1,

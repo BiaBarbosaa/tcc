@@ -91,11 +91,8 @@ useEffect(() => {
                                </View>
                                <View style={styles.containerDoTitulo}>
                                <Text style={styles.titulo}>Seu Perfil</Text>
-                               </View>
-                 
-                      
-                             </View>
-                            
+                               </View>                      
+                             </View>                            
                            </LinearGradient>
        
 

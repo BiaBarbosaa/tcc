@@ -25,7 +25,6 @@ const controllerSenai = {
             res.status(500).json({ error: "Erro ao tentar cadastrar usuário" });
         }
     },
-
     // login
     loginUsuario: async (req, res) => {
         const { email, senha } = req.body;

@@ -11,7 +11,6 @@ import LinearGradient from "react-native-linear-gradient";
 import Ionicons from "@react-native-vector-icons/ionicons";
 
 const { width } = Dimensions.get("window");
-
 const icones = {
   icon_livro: require("../../res/img/icon_livro.png"),
   icon_copo: require("../../res/img/icon_copo.png"),
@@ -171,7 +170,6 @@ function Home({ navigation }) {
 
   const headerDate = getHeaderDate();
   const cores = ["#FFAECA", "#C3E6F7", "#C4A6E1"];
-
   const [checked, setChecked] = useState({});
 
   const toggleCheck = (id) => {
@@ -384,7 +382,6 @@ const styles = StyleSheet.create({
     fontSize: 20,
     textTransform: 'capitalize',
     //backgroundColor: '#9a0ff1', 
-
   },
   itemWeekdayActive: {
     color: '#000000'
@@ -394,7 +391,6 @@ const styles = StyleSheet.create({
     width: 250,
     flexDirection: 'row',
     alignItems: 'center',
-
   },
   botaoAdicionar: {
     borderRadius: 50,
@@ -408,7 +404,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: "#FFF9F9",
   },
-
   btnText: {
     color: '#fff',
     fontWeight: 'bold'
@@ -530,7 +525,6 @@ const styles = StyleSheet.create({
     marginBottom: 4,
 
   },
-
   itemDate: {
     fontSize: 15,
     fontWeight: '600',
@@ -539,7 +533,6 @@ const styles = StyleSheet.create({
   itemDateActive: {
     color: '#000000',
   },
-  /** Placeholder */
   placeholder: {
     flexGrow: 1,
     flexShrink: 1,
@@ -572,8 +565,6 @@ const styles = StyleSheet.create({
     // backgroundColor: '#00eaff',
     fontWeight: '500',
     marginRight: 5,
-
-
   },
   placeholderTextBTN2: {
     fontSize: 20,
@@ -582,9 +573,6 @@ const styles = StyleSheet.create({
     //   backgroundColor: '#f6ff00',
     fontWeight: '500',
     marginLeft: 5,
-
-
-
   },
   btnIcon: {
     marginRight: 6,
@@ -609,19 +597,16 @@ const styles = StyleSheet.create({
     width: "13%",
     height: "100%",
     //  backgroundColor: "#ff0682",
-
   },
   habitoContent: {
     flexDirection: 'row',
     alignItems: 'center',
     // padding: 15,
     // backgroundColor: "#91235a",
-
   },
   habitoInfo: {
     flex: 1,
     //  backgroundColor: "#289123",
-
   },
   habitoNome: {
     fontSize: 20,
@@ -629,7 +614,6 @@ const styles = StyleSheet.create({
     color: "#000",
     marginBottom: 5,
     textTransform: 'capitalize',
-
   },
   receitaDetalhes: {
     flexDirection: 'row',
@@ -663,10 +647,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-
-
-
-
 });
 
 export default Home;

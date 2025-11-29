@@ -21,18 +21,15 @@ function AdicionarHabito({ navigation }) {
 
   const handleCadastrarHabito = async () => {
     if (!titulo || !frequencia || !icone) {
-      Alert.alert("Erro", "Todos os campos são obrigatórios!");
       return;
     }
 
     if (frequencia === "personalizado" && diasSelecionados.length === 0) {
-      Alert.alert("Erro", "Selecione ao menos um dia do hábito personalizado!");
       return;
     }
 
     try {
       const usuario_id = await AsyncStorage.getItem("id");
-
       const formData = {
         titulo,
         frequencia,
@@ -97,12 +94,9 @@ function AdicionarHabito({ navigation }) {
               <View style={styles.containerDoTitulo}>
               <Text style={styles.titulo}>Adicionar Hábito</Text>
               </View>
-
-     
             </View>
            
           </LinearGradient>
-
           <View style={styles.containerConteudo}>
             <Text style={styles.texto}>Título do Hábito</Text>
             <TextInput
@@ -111,7 +105,6 @@ function AdicionarHabito({ navigation }) {
               onChangeText={setTitulo}
               returnKeyType="done"
             />
-
             <Text style={styles.texto}>Escolher Ícone</Text>
             <View style={styles.containerIcone}>
               <View style={styles.containerMenor1}>
@@ -358,7 +351,6 @@ function AdicionarHabito({ navigation }) {
                 </TouchableOpacity>
               </View>
             </View>
-
             <TouchableOpacity onPress={handleCadastrarHabito}>
               <View style={styles.containerBotao}>
                 <LinearGradient
