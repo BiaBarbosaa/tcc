@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, ScrollView } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from "@react-native-vector-icons/ionicons";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -10,7 +10,7 @@ function Cadastrar({ navigation }) {
     const [nome, setNome] = useState("");
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
-    const [sexo, setSexo] = useState(""); // "" | "feminino" | "masculino"
+    const [sexo, setSexo] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [erroSenha, setErroSenha] = useState(false);
     const [dropdownAberto, setDropdownAberto] = useState(false);
@@ -53,14 +53,22 @@ function Cadastrar({ navigation }) {
     };
 
     return (
-        <SafeAreaProvider>
-            <LinearGradient
-                colors={['#89CFF0', '#FF6B9E', '#9966CC']}
-                start={{ x: 1, y: 0 }}
-                end={{ x: 0, y: 1 }}
-                style={styles.fundo}
+    <SafeAreaProvider>
+        <LinearGradient
+            colors={['#89CFF0', '#FF6B9E', '#9966CC']}
+            start={{ x: 1, y: 0 }}
+            end={{ x: 0, y: 1 }}
+            style={styles.fundo}
+        >
+
+            <ScrollView
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{ flexGrow: 1, justifyContent: "center", alignItems: "center" }}
             >
+
                 <View style={styles.container}>
+
                     <Text style={styles.titulo}>Cadastrar-se</Text>
 
                     <TextInput
@@ -90,10 +98,12 @@ function Cadastrar({ navigation }) {
                             ]}
                             onPress={() => setDropdownAberto(!dropdownAberto)}
                         >
-                            <Text style={[
-                                styles.textoInputSexo,
-                                !sexo && styles.placeholderSexo
-                            ]}>
+                            <Text
+                                style={[
+                                    styles.textoInputSexo,
+                                    !sexo && styles.placeholderSexo
+                                ]}
+                            >
                                 {sexo ? (sexo === "feminino" ? "Feminino" : "Masculino") : "Selecione o sexo"}
                             </Text>
                             <Icon
@@ -103,7 +113,6 @@ function Cadastrar({ navigation }) {
                             />
                         </TouchableOpacity>
 
-                        {/* Dropdown simples – aparece logo abaixo */}
                         {dropdownAberto && (
                             <View style={styles.dropdown}>
                                 <TouchableOpacity
@@ -128,7 +137,6 @@ function Cadastrar({ navigation }) {
                         )}
                     </View>
 
-                    {/* Campo Senha */}
                     <View style={styles.containerSenha}>
                         <TextInput
                             style={[
@@ -163,7 +171,7 @@ function Cadastrar({ navigation }) {
                                 <Icon
                                     name={temEspecial ? "checkmark" : "close"}
                                     size={15}
-                                    color={temEspecial ? "#EFD7E4" : "#F4737E"}
+                                    color={temEspecial ? "#EFD7E" : "#F4737E"}
                                 /> Pelo menos 1 caractere especial
                             </Text>
                             <Text style={styles.requisitoTexto}>
@@ -193,15 +201,20 @@ function Cadastrar({ navigation }) {
                             <Text style={styles.textoLink}> Entrar</Text>
                         </TouchableOpacity>
                     </View>
+
                 </View>
-            </LinearGradient>
-        </SafeAreaProvider>
-    );
+
+            </ScrollView>
+
+        </LinearGradient>
+    </SafeAreaProvider>
+);
+
 }
 
 const styles = StyleSheet.create({
     fundo: { flex: 1, alignItems: "center", justifyContent: "center" },
-    container: { width: '85%', height: "70%", backgroundColor: "rgba(255, 255, 255, 0.4)", borderRadius: 30, padding: 20 },
+    container: { width: '90%', backgroundColor: "rgba(255, 255, 255, 0.4)", borderRadius: 30, padding: 20 },
     titulo: { fontSize: 30, fontWeight: "bold", color: "#FFF9F9", textAlign: "center", marginBottom: 20 },
     
     input: {
@@ -217,7 +230,6 @@ const styles = StyleSheet.create({
         justifyContent: "center",
     },
 
-    // Estilo exatamente igual ao input normal
     inputSexo: {
         flexDirection: "row",
         justifyContent: "space-between",
@@ -236,14 +248,11 @@ const styles = StyleSheet.create({
         color: "rgba(255,255,255,0.7)",
     },
 
-    // Container para manter o espaçamento igual aos outros campos
     inputContainer: {
         marginBottom: 5,
     },
 
-    // Dropdown que aparece abaixo
     dropdown: {
-       // backgroundColor: "rgba(255,255,255,0.25)",
         borderRadius: 20,
         marginTop: -10,
         overflow: "hidden",
@@ -274,12 +283,16 @@ const styles = StyleSheet.create({
     inputSenhaErro: { borderColor: "#FD5C5C", borderWidth: 1 },
     iconeContainer: { position: 'absolute', right: 15, top: 9, padding: 5 },
     icone: { color: "rgba(255, 255, 255, 0.8)" },
+
     requisitosContainer: { marginBottom: 10, alignItems: "flex-start" },
     requisitoTexto: { fontSize: 14, color: "#FFF9F9", marginVertical: 1 },
+
     botaoCriarConta: { borderRadius: 30, height: 50, justifyContent: 'center', alignItems: 'center', marginTop: 20, width: '100%', marginBottom: 10 },
     textoBotao: { fontSize: 18, color: "#FFF9F9", fontWeight: "bold" },
+
     texto: { fontSize: 17, color: "#FFF9F9", textAlign: "center" },
     textoLink: { fontSize: 17, color: "#FFF9F9", textAlign: "center", fontWeight: "bold" },
+
     containerLinha: { width: "100%", flexDirection: "row", justifyContent: 'center', alignItems: 'center', marginTop: 15 },
 });
 
