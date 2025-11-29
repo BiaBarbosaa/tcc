@@ -193,10 +193,10 @@ function AdicionarHabito({ navigation }) {
             <View style={styles.containerFreq}>
               <View style={styles.linhaFreq1}>
                 <TouchableOpacity
-                  style={[styles.freq, frequencia === "diariamente" && styles.freqSelecionado]}
-                  onPress={() => setFrequencia("diariamente")}
+                  style={[styles.freq, frequencia === "Diariamente" && styles.freqSelecionado]}
+                  onPress={() => setFrequencia("Diariamente")}
                 >
-                  <Text style={[styles.textoFreq, frequencia === "diariamente" && styles.textoFreqSelecionado]}>
+                  <Text style={[styles.textoFreq, frequencia === "Diariamente" && styles.textoFreqSelecionado]}>
                     Diariamente
                   </Text>
                 </TouchableOpacity>

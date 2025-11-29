@@ -28,7 +28,7 @@ function EditarHabito({ navigation, route }) {
     if (habito) {
       setTitulo(habito.titulo);
       setFrequencia(habito.frequencia);
-      setIcone(habito.icone);
+    setIcone(String(habito.icone));  // 🔥 garante que o ícone vem certo
     }
   }, [habito]);
 
@@ -215,11 +215,11 @@ function EditarHabito({ navigation, route }) {
             <View style={styles.containerFreq}>
               <View style={styles.linhaFreq1}>
                 <TouchableOpacity
-                  style={[styles.freq, frequencia === "diariamente" && styles.freqSelecionado]}
-                  onPress={() => setFrequencia("diariamente")}
+                  style={[styles.freq, frequencia === "Diariamente" && styles.freqSelecionado]}
+                  onPress={() => setFrequencia("Diariamente")}
                 >
                   <Text
-                    style={[styles.textoFreq, frequencia === "diariamente" && styles.textoFreqSelecionado]}
+                    style={[styles.textoFreq, frequencia === "Diariamente" && styles.textoFreqSelecionado]}
                   >
                     Diariamente
                   </Text>
@@ -333,12 +333,11 @@ const styles = StyleSheet.create({
         fontSize: 15,
         color: "#1E1E1E"
     },
-    textoFreqSelecionado: {
-        color: "#fff"
-    },
+ 
     containerConteudo: {
         flex: 1,
-        padding: 25
+        padding: 25,
+  paddingBottom: 150, // 🔥 Faz a tela descer mais
 
     },
     input: {
@@ -353,35 +352,41 @@ const styles = StyleSheet.create({
     },
     containerIcone: {
         width: "100%",
-        height: "25%",
-        backgroundColor: "#9966cc7a",
-        borderRadius: 20,
-        marginTop: 10,
-        alignItems: "center",
-        justifyContent: "center"
+    height: 125,
+    borderRadius: 20,
+    marginTop: 10,
+    paddingHorizontal: 10,
+    justifyContent: "center",
+    backgroundColor: "#9966cc7a",
     },
     containerMenor1: {
-        width: "100%",
-        flexDirection: "row",
-        marginBottom: 5
+         width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 10,
     },
     containerMenor2: {
-        width: "100%",
-        flexDirection: "row"
+         width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     },
     circulo: {
-        width: 50,
-        height: 50,
-        borderRadius: 25,
-        backgroundColor: "#9966CC",
-        alignItems: "center",
-        justifyContent: "center",
-        marginHorizontal: 5
+        width: 45,
+    height: 45,
+    borderRadius: 25,
+    backgroundColor: "#AB81D4",
+    alignItems: "center",
+    justifyContent: "center",
+    marginHorizontal: 8,
     },
+    iconeSelecionado: {
+  backgroundColor: "#7221c4ff", 
+},
     imagem: {
         width: 30,
         height: 30,
-        // tintColor: "#fff"
     },
     containerFreq: {
         width: "100%",
@@ -407,7 +412,7 @@ const styles = StyleSheet.create({
         marginHorizontal: 3
     },
     freqSelecionado: {
-        backgroundColor: "#9966CC"
+    backgroundColor: "#89CFF0",
     },
     botaoAdicionar: {
         borderRadius: 30,
