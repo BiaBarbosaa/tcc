@@ -119,6 +119,7 @@ atualizarHabito: async (titulo, frequencia, icone, id) => {
             throw error;
         }
     },
+    
     inserirDiaPersonalizado: async (habito_id, dia_semana) => {
     return await executeQuery(
         "INSERT INTO habito_dias (habito_id, dia_semana) VALUES (?, ?)",

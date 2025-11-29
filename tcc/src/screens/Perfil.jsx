@@ -21,26 +21,33 @@ function Perfil({ navigation }) {
 
 useEffect(() => {
   const carregarUsuario = async () => {
-    try {
-      const usuarioId = await AsyncStorage.getItem("id");
-      if (usuarioId) {
-        const response = await axios.get(`http://10.0.2.2:3002/usuarios/${usuarioId}`);
-        const usuario = response.data;
-        setNome(usuario.nome || "");
-        setEmail(usuario.email || "");
-        setSenha("");
-        const sexoFormatado = 
-          usuario.sexo?.toLowerCase() === "masculino" || usuario.sexo?.toLowerCase() === "m"
-            ? "masculino"
-            : "feminino";
-        setSexo(sexoFormatado);
-      }
-    } catch (error) {
-      Alert.alert("Erro", "Não foi possível carregar os dados do perfil.");
-    } finally {
-      setLoading(false); 
+  try {
+    const usuarioId = await AsyncStorage.getItem("id");
+    if (usuarioId) {
+
+      setId(usuarioId); 
+
+      const response = await axios.get(`http://10.0.2.2:3002/usuarios/${usuarioId}`);
+      const usuario = response.data;
+
+      setNome(usuario.nome || "");
+      setEmail(usuario.email || "");
+      setSenha("");
+
+      const sexoFormatado =
+        usuario.sexo?.toLowerCase() === "masculino" ||
+        usuario.sexo?.toLowerCase() === "m"
+          ? "masculino"
+          : "feminino";
+
+      setSexo(sexoFormatado);
     }
-  };
+  } catch (error) {
+    Alert.alert("Erro", "Não foi possível carregar os dados do perfil.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   carregarUsuario();
 }, []);
