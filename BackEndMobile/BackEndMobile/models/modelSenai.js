@@ -46,13 +46,13 @@ listarHabitoPorIDUsuario: async (usuario_id) => {
             [usuario_id]
         );
         for (let h of habitos) {
-            if (h.frequencia === 'personalizado') {
-                const dias = await executeQuery(
-                    "SELECT dia_semana FROM habito_dias WHERE habito_id = ?",
-                    [h.id]
-                );
-                h.dias = dias.map(d => d.dia_semana);
-            }
+            if (h.frequencia.toLowerCase() === 'personalizado') {
+    const dias = await executeQuery(
+        "SELECT dia_semana FROM habito_dias WHERE habito_id = ?",
+        [h.id]
+    );
+    h.dias = dias.map(d => d.dia_semana);
+}
         }
 
         return habitos;

@@ -65,7 +65,7 @@ const controllerSenai = {
 
         const habito_id = result.insertId;
 
-        if (frequencia === "personalizado" && dias && dias.length > 0) {
+        if (frequencia === "Personalizado" && dias && dias.length > 0) {
             for (const dia of dias) {
                 await modelSenai.inserirDiaPersonalizado(habito_id, dia);
             }
@@ -134,7 +134,7 @@ atualizarHabito: async (req, res) => {
         }
         await modelSenai.atualizarHabito(titulo, frequencia, icone, id);
 
-        if (frequencia === "personalizado") {
+        if (frequencia === "Personalizado") {
             await modelSenai.deletarDiasHabito(id);
             if (dias && dias.length > 0) {
                 for (const dia of dias) {
