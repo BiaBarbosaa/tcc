@@ -299,16 +299,7 @@ function Home({ navigation }) {
                           {item.weekday}
                         </Text>
                         <TouchableOpacity
-                          style={{
-                            width: 30,
-                            height: 30,
-                            borderRadius: 15,
-                            backgroundColor: "transparent", 
-                            borderWidth: 4,
-                            borderColor:"#9966CC",
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                          }}
+                          style={[styles.c, isActive && styles.cActive]}
                           onPress={() => toggleCheck(item.id)}
                         >
                            <Ionicons name="star" size={15} color="#9966CC" /> 
@@ -507,6 +498,21 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     // backgroundColor: '#f16ff5',
     // marginTop:3,
+  },
+  c:{
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: "transparent", 
+    borderWidth: 4,
+    borderColor:"#9966CC",
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  cActive:{
+   
+    borderColor:"#FF6B9E",
+   
   },
   item: {
     flex: 1,
