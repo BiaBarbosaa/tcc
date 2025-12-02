@@ -95,7 +95,8 @@ function Cadastrar({ navigation }) {
                             <Icon
                                 name={dropdownAberto ? "chevron-up" : "chevron-down"}
                                 size={22}
-                                color="rgba(255,255,255,0.8)"
+                                color="#FFF9F9"
+                            
                             />
                         </TouchableOpacity>
 
@@ -237,7 +238,7 @@ textoInputSexo: {
     color: "#FFF9F9",
 },
 placeholderSexo: {
-    color: "rgba(255,255,255,0.7)",
+    color: "#FFF9F9",
 },
 inputContainer: {
     marginBottom: 5,
