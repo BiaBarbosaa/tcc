@@ -31,6 +31,20 @@ function Home({ navigation }) {
   const [week, setWeek] = useState(0);
   const [value, setValue] = useState(new Date());
   const [habitos, setHabitos] = useState([]);
+  const [starredDays, setStarredDays] = useState({}); // guarda quais dias têm estrela
+
+  const toggleStar = (date) => {
+    const key = moment(date).format("YYYY-MM-DD");
+    setStarredDays(prev => ({
+      ...prev,
+      [key]: !prev[key]
+    }));
+  };
+
+  const hasStar = (date) => {
+    const key = moment(date).format("YYYY-MM-DD");
+    return !!starredDays[key];
+  };
 
   const irParaDiaAnterior = () => {
     handleDayChange(0);
@@ -282,8 +296,9 @@ function Home({ navigation }) {
             {weeks.map((dates, index) => (
               <View style={styles.itemRow} key={index}>
                 {dates.map((item, dateIndex) => {
-                  const isActive =
-                    value.toDateString() === item.date.toDateString();
+                  const isActive = value.toDateString() === item.date.toDateString();
+                  const starred = hasStar(item.date);
+
                   return (
                     <TouchableWithoutFeedback
                       key={dateIndex}
@@ -299,10 +314,20 @@ function Home({ navigation }) {
                           {item.weekday}
                         </Text>
                         <TouchableOpacity
-                          style={[styles.c, isActive && styles.cActive]}
-                          onPress={() => toggleCheck(item.id)}
+                          style={[
+                            styles.circuloDia,
+                            isActive && styles.circuloActive,
+                            starred && styles.circuloEstrela, 
+                          ]}
+                          onPress={(e) => {
+                            e.stopPropagation(); 
+                            toggleStar(item.date);
+                          }}
+                          activeOpacity={0.7}
                         >
-                           <Ionicons name="star" size={15} color="#9966CC" /> 
+                          {starred && (
+                            <Ionicons name="star" size={13} color="#9966CC" />
+                          )}
                         </TouchableOpacity>
                       </View>
                     </TouchableWithoutFeedback>
@@ -499,20 +524,22 @@ const styles = StyleSheet.create({
     // backgroundColor: '#f16ff5',
     // marginTop:3,
   },
-  c:{
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: "transparent", 
-    borderWidth: 4,
-    borderColor:"#9966CC",
-    justifyContent: 'center',
-    alignItems: 'center',
+  circuloDia: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 5,
+    borderColor: "#C4A6E1",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 6,
   },
-  cActive:{
-   
-    borderColor:"#FF6B9E",
-   
+  circuloActive: {
+    borderColor: "#FDADC8",        
+  },
+  circuloEstrela: {
+    // backgroundColor: "rgba(255, 215, 0, 0.25)", // fundo dourado suave
+    borderColor: "#9966CC",         
   },
   item: {
     flex: 1,
