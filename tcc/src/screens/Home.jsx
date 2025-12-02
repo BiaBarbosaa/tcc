@@ -183,71 +183,71 @@ function Home({ navigation }) {
     const corFundo = cores[index % cores.length];
     const marcado = checked[item.id];
 
-const corDoCirculo = (corFundo) => {
-  if (corFundo === "#FFAECA") return "#FF6B9E"; 
-  if (corFundo === "#C3E6F7") return "#89CFF0"; 
-  if (corFundo === "#C4A6E1") return "#9966CC"; 
-  return "#FFFFFF";
-};
+    const corDoCirculo = (corFundo) => {
+      if (corFundo === "#FFAECA") return "#FF6B9E";
+      if (corFundo === "#C3E6F7") return "#89CFF0";
+      if (corFundo === "#C4A6E1") return "#9966CC";
+      return "#FFFFFF";
+    };
 
-const corDoCheck = (corFundo) => {
-  if (corFundo === "#FFAECA") return "#FF6B9E"; 
-  if (corFundo === "#C3E6F7") return "#89CFF0"; 
-  if (corFundo === "#C4A6E1") return "#9966CC"; 
-  return "#FFFFFF";
-};
+    const corDoCheck = (corFundo) => {
+      if (corFundo === "#FFAECA") return "#FF6B9E";
+      if (corFundo === "#C3E6F7") return "#89CFF0";
+      if (corFundo === "#C4A6E1") return "#9966CC";
+      return "#FFFFFF";
+    };
 
-const iconeMapDB = {
-  livro: "icon_livro",
-  copo: "icon_copo",
-  halter: "icon_halter",
-  reciclagem: "icon_reciclagem",
-  camera: "icon_camera",
-  verdura: "icon_verdura",
-  dormir: "icon_dormir",
-  vassoura: "icon_vassoura",
-  fruta: "icon_fruta",
-  folha: "icon_folha",
-};
+    const iconeMapDB = {
+      livro: "icon_livro",
+      copo: "icon_copo",
+      halter: "icon_halter",
+      reciclagem: "icon_reciclagem",
+      camera: "icon_camera",
+      verdura: "icon_verdura",
+      dormir: "icon_dormir",
+      vassoura: "icon_vassoura",
+      fruta: "icon_fruta",
+      folha: "icon_folha",
+    };
     return (
-  <TouchableOpacity
-    style={[styles.habitoCard, { backgroundColor: corFundo }]}
-    activeOpacity={0.7}
-    onPress={() =>
-      navigation.navigate("EditarHabito", {
-        id: item.id,
-        habito: {
-          ...item,
-          icone: iconeMapDB[item.icone] || item.icone, 
-        },
-      })
-    }
-  >
-    <View style={styles.habitoContent}>
-      <View style={[styles.iconCircle, { backgroundColor: corDoCirculo(corFundo) }]}>
-        <Image
-          source={icones[item.icone]}
-          style={styles.iconInside}
-        />
-      </View>
-      <View style={styles.habitoInfo}>
-        <Text style={styles.habitoNome}>{item.titulo}</Text>
-      </View>
-
       <TouchableOpacity
-        style={[
-          styles.checkContainer,
-          { borderColor: corDoCheck(corFundo) }, 
-          marcado && { backgroundColor: corDoCirculo(corFundo), borderWidth: 0 },
-          !marcado && { backgroundColor: "transparent", borderWidth: 6 },
-          ]}
-          onPress={() => toggleCheck(item.id)}
+        style={[styles.habitoCard, { backgroundColor: corFundo }]}
+        activeOpacity={0.7}
+        onPress={() =>
+          navigation.navigate("EditarHabito", {
+            id: item.id,
+            habito: {
+              ...item,
+              icone: iconeMapDB[item.icone] || item.icone,
+            },
+          })
+        }
+      >
+        <View style={styles.habitoContent}>
+          <View style={[styles.iconCircle, { backgroundColor: corDoCirculo(corFundo) }]}>
+            <Image
+              source={icones[item.icone]}
+              style={styles.iconInside}
+            />
+          </View>
+          <View style={styles.habitoInfo}>
+            <Text style={styles.habitoNome}>{item.titulo}</Text>
+          </View>
+
+          <TouchableOpacity
+            style={[
+              styles.checkContainer,
+              { borderColor: corDoCheck(corFundo) },
+              marcado && { backgroundColor: corDoCirculo(corFundo), borderWidth: 0 },
+              !marcado && { backgroundColor: "transparent", borderWidth: 6 },
+            ]}
+            onPress={() => toggleCheck(item.id)}
           >
-          {marcado && <Ionicons name="checkmark-sharp" size={22} color="#fff" />}
+            {marcado && <Ionicons name="checkmark-sharp" size={22} color="#fff" />}
+          </TouchableOpacity>
+        </View>
       </TouchableOpacity>
-    </View>
-  </TouchableOpacity>
-);
+    );
   };
 
   return (
@@ -298,6 +298,21 @@ const iconeMapDB = {
                         >
                           {item.weekday}
                         </Text>
+                        <TouchableOpacity
+                          style={{
+                            width: 30,
+                            height: 30,
+                            borderRadius: 15,
+                            backgroundColor: "transparent", 
+                            borderWidth: 4,
+                            borderColor:"#9966CC",
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                          }}
+                          onPress={() => toggleCheck(item.id)}
+                        >
+                           <Ionicons name="star" size={15} color="#9966CC" /> 
+                        </TouchableOpacity>
                       </View>
                     </TouchableWithoutFeedback>
                   );
@@ -479,7 +494,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     //  backgroundColor: '#f5df6f',
-     // marginBottom:5,
+    // marginBottom:5,
 
   },
   footer: {
@@ -490,8 +505,8 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 16,
     paddingVertical: 4,
-   // backgroundColor: '#f16ff5',
-   // marginTop:3,
+    // backgroundColor: '#f16ff5',
+    // marginTop:3,
   },
   item: {
     flex: 1,
@@ -642,8 +657,8 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 18,
-  //  borderWidth: 50,
-  //   borderColor: "#b32323",
+    //  borderWidth: 50,
+    //   borderColor: "#b32323",
     alignItems: "center",
     justifyContent: "center",
   },

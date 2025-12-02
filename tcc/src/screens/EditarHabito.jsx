@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
   },
   iconeSelecionado: {
-    backgroundColor: "#7221c4ff",
+    backgroundColor: "#8f5bc4",
   },
   imagem: {
     width: 30,

@@ -73,7 +73,7 @@ function AdicionarHabito({ navigation }) {
     <SafeAreaProvider>
     <SafeAreaView style={{ flex: 1 }}>
       <KeyboardAwareScrollView
-        contentContainerStyle={{ paddingBottom: 40 }} 
+        contentContainerStyle={{ paddingBottom: 10 }} 
         extraScrollHeight={Platform.OS === "android" ? 120 : 20}
         enableOnAndroid={true}
         keyboardShouldPersistTaps="handled"
