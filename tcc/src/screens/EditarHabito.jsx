@@ -42,7 +42,6 @@ function EditarHabito({ navigation, route }) {
     axios
       .put(`http://10.0.2.2:3002/atualizarHabito/${id}`, data)
       .then(() => {
-        Alert.alert("Sucesso", "Hábito atualizado com sucesso!");
         navigation.navigate("Home");
       })
       .catch((error) => {
