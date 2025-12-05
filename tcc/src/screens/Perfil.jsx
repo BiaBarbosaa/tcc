@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {StyleSheet,Text,View,TextInput,TouchableOpacity,Alert,Image,} from "react-native";
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert, Image, } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
@@ -11,7 +11,7 @@ function Perfil({ navigation }) {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
-  const [sexo, setSexo] = useState("feminino"); 
+  const [sexo, setSexo] = useState("feminino");
   const imagens = {
     masculino: require("../../res/img/userMasculino.png"),
     feminino: require("../../res/img/userFeminino.png"),
@@ -19,50 +19,55 @@ function Perfil({ navigation }) {
 
   const [loading, setLoading] = useState(true);
 
-useEffect(() => {
-  const carregarUsuario = async () => {
-  try {
-    const usuarioId = await AsyncStorage.getItem("id");
-    if (usuarioId) {
+  useEffect(() => {
+    const carregarUsuario = async () => {
+      try {
+        setLoading(true);
+        const usuarioId = await AsyncStorage.getItem("id");
+        if (usuarioId) {
+          setId(usuarioId);
 
-      setId(usuarioId); 
+          const response = await axios.get(`http://10.0.2.2:3002/usuarios/${usuarioId}`);
+          const usuario = response.data;
 
-      const response = await axios.get(`http://10.0.2.2:3002/usuarios/${usuarioId}`);
-      const usuario = response.data;
+          setNome(usuario.nome || "");
+          setEmail(usuario.email || "");
+          setSenha("");
 
-      setNome(usuario.nome || "");
-      setEmail(usuario.email || "");
-      setSenha("");
+          const sexoFormatado =
+            usuario.sexo?.toLowerCase() === "masculino" ||
+              usuario.sexo?.toLowerCase() === "m"
+              ? "masculino"
+              : "feminino";
 
-      const sexoFormatado =
-        usuario.sexo?.toLowerCase() === "masculino" ||
-        usuario.sexo?.toLowerCase() === "m"
-          ? "masculino"
-          : "feminino";
+          setSexo(sexoFormatado);
+        }
+      } catch (error) {
+        console.error(error);
+        Alert.alert("Erro", "Não foi possível carregar os dados do perfil.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    carregarUsuario();
+    const unsubscribe = navigation.addListener('focus', () => {
+      carregarUsuario();
+    });
 
-      setSexo(sexoFormatado);
-    }
-  } catch (error) {
-    Alert.alert("Erro", "Não foi possível carregar os dados do perfil.");
-  } finally {
-    setLoading(false);
-  }
-};
-
-  carregarUsuario();
-}, []);
+    return unsubscribe;
+  }, [navigation]);
 
   const handleEditar = async () => {
-     if (!nome && !email && !senha) {
-       Alert.alert("Erro", "Preencha pelo menos um campo para editar.");
-       return;
-      }
+    if (!nome && !email && !senha) {
+      Alert.alert("Erro", "Preencha pelo menos um campo para editar.");
+      return;
+    }
 
     try {
       const data = {};
-       if (nome) data.nome = nome;
-       if (email) data.email = email;
-       if (senha) data.senha = senha;
+      if (nome) data.nome = nome;
+      if (email) data.email = email;
+      if (senha) data.senha = senha;
       await axios.put(`http://10.0.2.2:3002/usuarios/${id}/perfil`, data);
       setNome("");
       setEmail("");
@@ -78,23 +83,23 @@ useEffect(() => {
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1 }}>
         <LinearGradient
-                             colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
-                             start={{ x: 1, y: 0 }}
-                             end={{ x: 0, y: 1 }}
-                             style={styles.cabecalho}
-                           >
-                             <View style={styles.containerTitulo}>
-                               <View style={styles.containerDoIcon}>
-                               <TouchableOpacity style={styles.containerIcon}  onPress={() => navigation.navigate("Home")}>
-                               <Ionicons name="chevron-back" size={25} color="#666464" />
-                             </TouchableOpacity>
-                               </View>
-                               <View style={styles.containerDoTitulo}>
-                               <Text style={styles.titulo}>Seu Perfil</Text>
-                               </View>                      
-                             </View>                            
-                           </LinearGradient>
-       
+          colors={["#89CFF0", "#FF6B9E", "#9966CC"]}
+          start={{ x: 1, y: 0 }}
+          end={{ x: 0, y: 1 }}
+          style={styles.cabecalho}
+        >
+          <View style={styles.containerTitulo}>
+            <View style={styles.containerDoIcon}>
+              <TouchableOpacity style={styles.containerIcon} onPress={() => navigation.navigate("Home")}>
+                <Ionicons name="chevron-back" size={25} color="#666464" />
+              </TouchableOpacity>
+            </View>
+            <View style={styles.containerDoTitulo}>
+              <Text style={styles.titulo}>Seu Perfil</Text>
+            </View>
+          </View>
+        </LinearGradient>
+
 
         <View style={styles.containerConteudo}>
           <View style={styles.circulo}>
@@ -142,25 +147,25 @@ useEffect(() => {
 }
 
 const styles = StyleSheet.create({
-  containerTitulo:{
-    width:"100%",
-   // backgroundColor: '#303aff', 
-    height:"30%",
+  containerTitulo: {
+    width: "100%",
+    // backgroundColor: '#303aff', 
+    height: "30%",
     flexDirection: "row",
     flexWrap: "wrap",
   },
-  containerDoIcon:{
-    width:"20%",
+  containerDoIcon: {
+    width: "20%",
     //backgroundColor: '#30fff5', 
-    height:"100%",
-    marginLeft:20,
+    height: "100%",
+    marginLeft: 20,
   },
-  containerDoTitulo:{
-    width:"50%",
+  containerDoTitulo: {
+    width: "50%",
     //backgroundColor: '#30ff7c', 
-    height:"100%",
-    alignItems:"center",
-    justifyContent:"center"
+    height: "100%",
+    alignItems: "center",
+    justifyContent: "center"
   },
   containerIcon: {
     width: 40,
@@ -168,7 +173,7 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFF9F9', 
+    backgroundColor: '#FFF9F9',
   },
   cabecalho: {
     width: "100%",
