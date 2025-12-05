@@ -31,7 +31,7 @@ function Home({ navigation }) {
   const [week, setWeek] = useState(0);
   const [value, setValue] = useState(new Date());
   const [habitos, setHabitos] = useState([]);
-  const [starredDays, setStarredDays] = useState({}); // guarda quais dias têm estrela
+  const [starredDays, setStarredDays] = useState({}); 
 
   const toggleStar = (date) => {
     const key = moment(date).format("YYYY-MM-DD");
