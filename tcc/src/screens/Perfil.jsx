@@ -32,7 +32,7 @@ function Perfil({ navigation }) {
 
           setNome(usuario.nome || "");
           setEmail(usuario.email || "");
-          setSenha("");
+          setSenha("••••••••");
 
           const sexoFormatado =
             usuario.sexo?.toLowerCase() === "masculino" ||
@@ -211,8 +211,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginTop: 5,
-    //  backgroundColor: "#ff6b9f87",
-
+    // backgroundColor: "#ff6b9f87",
   },
   textoBotao: {
     fontSize: 18,
