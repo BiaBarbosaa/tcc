@@ -72,7 +72,7 @@ listarHabitoPorIDUsuario: async (usuario_id) => {
         }
     },
 
-    // LISTAR HÁBITO POR ID (correto)
+    // LISTAR HÁBITO POR ID 
     listarHabitoID: async (id) => {
         return await executeQuery(
             'SELECT id, titulo, frequencia, icone FROM cadastrar_habito WHERE id = ?',

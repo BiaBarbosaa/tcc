@@ -218,7 +218,7 @@ function AdicionarHabito({ navigation }) {
                       <Text
                         style={[
                           styles.textoDia,
-                          diasSelecionados.includes("domingo") && { color: "#fff", fontWeight: "bold" },
+                          diasSelecionados.includes("domingo") ,
                         ]}
                       >
                         Dom
@@ -235,7 +235,7 @@ function AdicionarHabito({ navigation }) {
                       <Text
                         style={[
                           styles.textoDia,
-                          diasSelecionados.includes("segunda") && { color: "#fff", fontWeight: "bold" },
+                          diasSelecionados.includes("segunda") ,
                         ]}
                       >
                         Seg
@@ -251,7 +251,7 @@ function AdicionarHabito({ navigation }) {
                       <Text
                         style={[
                           styles.textoDia,
-                          diasSelecionados.includes("terca") && { color: "#fff", fontWeight: "bold" },
+                          diasSelecionados.includes("terca") ,
                         ]}
                       >
                         Ter
@@ -268,7 +268,7 @@ function AdicionarHabito({ navigation }) {
                       <Text
                         style={[
                           styles.textoDia,
-                          diasSelecionados.includes("quarta") && { color: "#fff", fontWeight: "bold" },
+                          diasSelecionados.includes("quarta") ,
                         ]}
                       >
                         Qua
@@ -285,7 +285,7 @@ function AdicionarHabito({ navigation }) {
                       <Text
                         style={[
                           styles.textoDia,
-                          diasSelecionados.includes("quinta") && { color: "#fff", fontWeight: "bold" },
+                          diasSelecionados.includes("quinta") ,
                         ]}
                       >
                         Qui
@@ -303,10 +303,10 @@ function AdicionarHabito({ navigation }) {
                       <Text
                         style={[
                           styles.textoDia,
-                          diasSelecionados.includes("sexta") && { color: "#fff", fontWeight: "bold" },
+                          diasSelecionados.includes("sexta") ,
                         ]}
                       >
-                        SEXTA
+                        Sex
                       </Text>
                     </TouchableOpacity>
 
@@ -320,10 +320,10 @@ function AdicionarHabito({ navigation }) {
                       <Text
                         style={[
                           styles.textoDia,
-                          diasSelecionados.includes("sabado") && { color: "#fff", fontWeight: "bold" },
+                          diasSelecionados.includes("sabado") ,
                         ]}
                       >
-                        sabado
+                        Sab
                       </Text>
                     </TouchableOpacity>
                     
