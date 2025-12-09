@@ -1,4 +1,3 @@
-// Fontes: https://www.youtube.com/watch?v=zkNADBWGtBQ&list=PLWXwBPsA4Gx0XmaS6Zpc-kwpmRb1un7m8&index=9 // calendario
 import React, { useState, useRef, useMemo } from "react";
 import { StyleSheet, Dimensions, TouchableWithoutFeedback, SafeAreaView, View, Text, TouchableOpacity, FlatList, Image } from "react-native";
 import moment from "moment";
@@ -511,7 +510,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     //  backgroundColor: '#f5df6f',
     // marginBottom:5,
-
   },
   footer: {
     marginTop: 'auto',
@@ -538,7 +536,6 @@ const styles = StyleSheet.create({
     borderColor: "#FDADC8",        
   },
   circuloEstrela: {
-    // backgroundColor: "rgba(255, 215, 0, 0.25)", // fundo dourado suave
     borderColor: "#9966CC",         
   },
   item: {

@@ -4,7 +4,6 @@ import LinearGradient from 'react-native-linear-gradient'
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import Ionicons from "@react-native-vector-icons/ionicons";
 
-
 function Historico({ navigation }) {
     return (
         <SafeAreaProvider>
@@ -24,22 +23,14 @@ function Historico({ navigation }) {
                         <View style={styles.containerDoTitulo}>
                             <Text style={styles.titulo}>Histórico</Text>
                         </View>
-
-
                     </View>
-
                 </LinearGradient>
                 <View style={styles.containerConteudo}>
-
-
-
                 </View>
             </SafeAreaView>
         </SafeAreaProvider>
-
     );
 }
-
 const styles = StyleSheet.create({
     containerTitulo: {
         width: "100%",
@@ -84,5 +75,4 @@ const styles = StyleSheet.create({
         padding: 25,
     },
 });
-
 export default Historico;
